@@ -3061,6 +3061,21 @@ const MATCH={
   'Blitz':{'Dribble Drive':2,'Five-Out':1,'Motion':-.5,'Princeton':-1.5,'Inside-Out':-1}
 };
 const PACES={Slow:'Fewer possessions. Rewards IQ, saves legs.',Balanced:'No lean either way.',Fast:'More possessions. Rewards athletes and depth, costs legs.'};
+/* man rules only fire in a man defense. A zone, press or box parks them. */
+const MAN={
+  'Standard':{key:'standard',note:'Straight up. No built-in help and no built-in pressure.'},
+  'Pressure':{key:'pressure',note:'Up into the ball. More turnovers, more fouls, and a blow-by when she loses the first step.'},
+  'Gap':{key:'gap',note:'One pass away, in the gap. The paint is crowded. A catch-and-shoot three is open.'},
+  'Stay home':{key:'home',note:'No help. Shooters stay covered. A driver who wins her matchup is gone.'},
+  'No middle':{key:'nomid',note:'Force the baseline. Fewer lane touches. Corner threes and charges come with it.'}
+};
+const MAN_ON={'Man-to-Man':1,'Pack Line':1,'Switch Everything':1,'Blitz':1,'Matchup Zone':1};
+const MAN_VS={
+  Pressure:{Princeton:1.2,Motion:.7,'Five-Out':-.3,'Dribble Drive':-1.3},
+  Gap:{'Dribble Drive':1.5,'Inside-Out':1.3,'Five-Out':-1.5,Motion:-.3},
+  'Stay home':{'Five-Out':1.4,Motion:.7,'Dribble Drive':-1.5,'Inside-Out':-1.1},
+  'No middle':{'Dribble Drive':1.2,'Inside-Out':.7,'Five-Out':-.7,Princeton:-.5}
+};
 const vs=(def,off)=>(MATCH[def]||{})[off]||0;
 
 function ensure(g){
@@ -3079,6 +3094,7 @@ function ensure(g){
   if(!OFF[g.tactics.offense])g.tactics.offense='Motion';
   if(!DEF[g.tactics.defense])g.tactics.defense='Man-to-Man';
   if(!PACES[g.tactics.pace])g.tactics.pace='Balanced';
+  if(!MAN[g.tactics.man])g.tactics.man='Standard';
   for(const p of g.roster){
     prime(p);
     if(!Number.isFinite(p.morale))p.morale=70;
@@ -3170,16 +3186,22 @@ function centred(table,D){
   return Object.fromEntries(raw.map(([k,v])=>[k,v-mean]));
 }
 function fits(D){return {off:centred(OFF,D),def:centred(DEF,D)};}
+/* which man rule this roster's shape actually supports */
+function manPick(D){
+  const pdf=D.PDF||0,ath=D.ATH||0,idf=D.IDF||0,iq=D.IQ||0;
+  const opts=[['Pressure',pdf+ath],['Gap',idf+iq*.6],['Stay home',pdf-ath*.4],['No middle',iq*.7+idf*.4],['Standard',.4]];
+  return opts.sort((a,b)=>b[1]-a[1])[0][0];
+}
 const styleCache=new Map();
 function styleOf(school){
   if(styleCache.has(school))return styleCache.get(school);
   const prog=(DATA.programs||[]).find(p=>p.school===school);
-  let out={off:'Motion',def:'Man-to-Man',pace:'Balanced',top:[]};
+  let out={off:'Motion',def:'Man-to-Man',pace:'Balanced',man:'Standard',top:[]};
   if(prog&&prog.roster.length){
     const eight=prog.roster.slice().sort((a,b)=>b.ovr-a.ovr).slice(0,8).map((p,i)=>({p:prime({...p}),w:i<5?1:.25}));
     const v=vector(eight),f=fits(v.D);
     const best=o=>Object.entries(o).sort((a,b)=>b[1]-a[1])[0][0];
-    out={off:best(f.off),def:best(f.def),pace:v.D.ATH>1.5?'Fast':v.D.IQ>1.5?'Slow':'Balanced',
+    out={off:best(f.off),def:best(f.def),pace:v.D.ATH>1.5?'Fast':v.D.IQ>1.5?'Slow':'Balanced',man:manPick(v.D),
       top:eight.slice(0,3).map(x=>({name:x.p.name,pos:x.p.pos,ovr:x.p.ovr,arch:archetype(x.p)}))};
   }
   styleCache.set(school,out);return out;
@@ -3204,7 +3226,12 @@ function report(g,opp){
   const bench=(staff(g,'tac')-74)/12;
   const prep=c.prep?1.6:0;
   let matchup=0,style=null;
-  if(opp){style=styleOf(opp);matchup=vs(t.defense,style.off)-vs(style.def,t.offense);}
+  if(opp){
+    style=styleOf(opp);
+    matchup=vs(t.defense,style.off)-vs(style.def,t.offense);
+    if(MAN_ON[t.defense]&&t.man&&t.man!=='Standard')matchup+=(MAN_VS[t.man]||{})[style.off]||0;
+    if(style.man&&style.man!=='Standard'&&MAN_ON[style.def])matchup-=(MAN_VS[style.man]||{})[t.offense]||0;
+  }
   const edge=fo+fd+fam+pace+depth-tired+mood+bench+prep+matchup;
   return {unit:u,fits:f,T:u.T,off:u.T+fo+(c.fam.off-50)/25,def:u.T+fd+(c.fam.def-50)/25,
     parts:{system:fo+fd,familiarity:fam,pace,depth,fatigue:-tired,morale:mood,staff:bench,prep,matchup},
@@ -3215,6 +3242,11 @@ const edge=(g,opp)=>report(g,opp).edge;
 /* ---------------- settings ---------------- */
 function setTactic(g,kind,value){
   ensure(g);
+  if(kind==='man'){
+    if(!MAN[value])throw Error('Unknown man principle.');
+    g.tactics.man=value;
+    return;
+  }
   const table={offense:OFF,defense:DEF,pace:PACES}[kind];
   if(!table||!table[value])throw Error('Unknown tactic.');
   if(g.tactics[kind]===value)return;
@@ -3871,13 +3903,24 @@ function scout(g,opp){
   tips.push(oNow>0?`Their ${style.def} is built to stop your ${t.offense} (−${oNow}). ${worstO[0]} attacks it best.`
     :oNow<0?`Your ${t.offense} attacks their ${style.def} well (+${-oNow}).`
     :worstO[1]<0?`${worstO[0]} would be worth +${-worstO[1]} against their ${style.def}.`:`Their ${style.def} has no soft spot for you to target.`);
+  if(MAN_ON[t.defense]){
+    const best=Object.entries(MAN_VS).map(([k,row])=>[k,row[style.off]||0]).sort((a,b)=>b[1]-a[1])[0];
+    const now=(MAN_VS[t.man]||{})[style.off]||0;
+    if(best&&best[1]>=.7&&t.man!==best[0])tips.push(`${best[0]} man rules would be worth +${best[1]} against their ${style.off}.`);
+    else if(now>0)tips.push(`Your ${t.man} rules fit their ${style.off} (+${now}).`);
+    else if(now<0)tips.push(`${t.man} is the wrong man rule for their ${style.off} (${now}).`);
+  }
+  if(style.man&&style.man!=='Standard'&&MAN_ON[style.def]){
+    const hit=(MAN_VS[style.man]||{})[t.offense]||0;
+    if(hit)tips.push(`They play ${style.man} man. Your ${t.offense} ${hit>0?`runs into it (${-hit})`:`attacks it (+${-hit})`}.`);
+  }
   return {style,tips,net:dNow-oNow};
 }
 
 return {ATTRS,KEYS,POSW,OFF,DEF,PACES,FOCI,INTENSITY,FACTORS,FLABEL,NIL_TIERS,REGIONS,
   ensure,prime,ovrOf,potGrade,archetype,report,edge,styleOf,scout,nextGame,
   setTactic,setDepth,setPractice,setFocus,meet,staff,facility,mult,staffCost,facilityCost,upgradeStaff,upgradeFacility,
-  week,offseason,develop,grades,composite,race,pitch,setNil,needs,regionOf,recruitWeek,rand,vs,FIT,ARCHES,STOPS,DIST,STAGES,card,staffRead,opportunity,viable,utility,winProb,stageOf,dm,rivalGrades,BOARD_MAX,TOP_MAX,CX,CX_LABEL,archOf,view,setTier,act,offer,touch,visit,homeVisit,canClose,closeChance,close,sysFit,fitScore,explain,classReport,activeCount,checkIn};
+  week,offseason,develop,grades,composite,race,pitch,setNil,needs,regionOf,recruitWeek,rand,vs,FIT,ARCHES,STOPS,DIST,STAGES,card,staffRead,opportunity,viable,utility,winProb,stageOf,dm,rivalGrades,BOARD_MAX,TOP_MAX,CX,CX_LABEL,archOf,view,setTier,act,offer,touch,visit,homeVisit,canClose,closeChance,close,sysFit,fitScore,explain,classReport,activeCount,checkIn,MAN,MAN_VS,MAN_ON};
 })();
 </script>
 <!-- match.js -->
@@ -3912,6 +3955,7 @@ const ADJ={
   tempo:{label:'Tempo',opts:{push:['Push','Faster trips, better looks early, more turnovers, heavier legs.'],normal:['Normal',''],slow:['Slow','Longer trips, fewer turnovers, saves legs.']}},
   cover:{label:'Coverage',opts:{base:['Base',''],zone:['Zone','Clogs the lane and kills isolation. Gives up threes and the offensive glass.'],switch:['Switch','Takes away threes, gives up mismatches inside.'],drop:['Drop','Protects the rim, concedes pull-up threes.'],hedge:['Hedge','Forces turnovers, tiring, opens the roll.'],ice:['Ice','Pushes the ball to the sideline. More fouls.'],match:['Matchup','Man until a screen, then a zone. Smart teams are on time. Slow teams give up the three.'],one:['1-3-1','Junk zone. Stalls the post. Corner threes and second chances leak.'],box:['Box-and-1','Face-guard whoever you take away. The other four get clean looks.'],blitz:['Blitz','Trap the ball screen. Turnovers and fouls. A late trap is a layup.']}},
   boards:{label:'Glass',opts:{crash:['Crash','More offensive rebounds, exposed in transition.'],normal:['Normal',''],back:['Get back','Kills their transition, gives up second chances.']}},
+  man:{label:'Man rules',opts:{standard:['Standard',''],pressure:['Pressure','Up into the ball. Turnovers and fouls. A blow-by is a layup.'],gap:['Gap','Help early. The paint is crowded and a three is open.'],home:['Stay home','No help. Shooters stay covered. A driver with a step is gone.'],nomid:['No middle','Force baseline. Fewer lane touches. Corner threes and charges.']}},
   press:{label:'Full-court press',toggle:true,note:'Turnovers and tempo. Burns energy; good handlers beat it for layups.'},
   double:{label:'Double the post',toggle:true,note:'Shuts off the paint, leaves shooters open.'},
   foul:{label:'Foul to extend',toggle:true,note:'Late and trailing: stop the clock and make them earn it at the line.'}
@@ -3946,7 +3990,7 @@ function team(name,players,sys,edge){
   const W=[32,31,30,28,27,18,14,10,6,4],use=p.map((x,i)=>W[i]||2),wsum=use.reduce((a,b)=>a+b,0);
   const plan=use.map((w,i)=>{const t=w/wsum*200;return p[i].cap?Math.min(t,p[i].cap):t;});
   const h=hash(name);
-  return {name,p,on,start:on.slice(),depth:p.length,edge,sys,adj:{tempo:'normal',cover:'base',boards:'normal',press:false,double:false,foul:false},
+  return {name,p,on,start:on.slice(),depth:p.length,edge,sys,adj:{tempo:'normal',cover:'base',boards:'normal',man:'standard',press:false,double:false,foul:false},
     score:0,tf:0,to:4,shout:null,cd:0,t:tot(),hot:null,book:defaultBook(sys.off),detail:0,scout:{},mem:{},fam:{},cv:{},lastCall:'',
     plan,ent:{},queue:[],toCd:0,runAddr:-1,pkg:null,hp:{},gp:{feature:null,deny:null,target:null,covFam:{}},ai:{risk:(h%100)/100,adapt:((h>>8)%100)/100,conc:((h>>16)%100)/100}};
 }
@@ -3967,6 +4011,7 @@ function create(g,gm){
   if(X&&X.perk(g,'timeout'))us.to+=1;
   if(X&&X.perk(g,'voice'))us.quick=true;
   if(SCHEME[g.tactics.defense])us.adj.cover=SCHEME[g.tactics.defense];
+  us.adj.man=(Coach.MAN[g.tactics.man]||Coach.MAN.Standard).key;
   if(g.tactics.pace==='Fast')us.adj.tempo='push';
   if(g.tactics.pace==='Slow')us.adj.tempo='slow';
   if(g.tactics.defense==='Full-Court Press')us.adj.press=true;
@@ -3993,13 +4038,14 @@ function create(g,gm){
   }
   if(gm.neutral)us.edge-=0;
   /* they are in mid-season too: nobody arrives with completely fresh legs. */
-  us.book0=JSON.parse(JSON.stringify(us.book));us.cover0=us.adj.cover;us.tempo0=us.adj.tempo;
+  us.book0=JSON.parse(JSON.stringify(us.book));us.cover0=us.adj.cover;us.tempo0=us.adj.tempo;us.man0=us.adj.man;
   const worn=avg(us.p.slice(0,8),p=>p.en);
   for(const p of them.p)p.en=Math.min(p.en,Math.max(88,worn));
   if(st.pace==='Fast')them.adj.tempo='push';
   if(st.pace==='Slow')them.adj.tempo='slow';
   if(st.def==='Full-Court Press')them.adj.press=true;
   if(SCHEME[st.def])them.adj.cover=SCHEME[st.def];
+  them.adj.man=(Coach.MAN[st.man]||Coach.MAN.Standard).key;
   /* a box starts with a name on it, or the sim never face-guards anyone */
   if(us.adj.cover==='box'){const star=them.p.slice().sort((a,b)=>b.ovr-a.ovr)[0];if(star)us.gp.deny=star.id;}
   if(them.adj.cover==='box'){const star=us.p.slice().sort((a,b)=>b.ovr-a.ovr)[0];if(star)them.gp.deny=star.id;}
@@ -4210,6 +4256,16 @@ function possession(m){
     if(cov==='match')M-=clamp((dIQ-70)/16,-1.5,1.5);
     if(cov==='box'){if(D.gp.deny)M+=lead.p.id===D.gp.deny?-1.7:.3;else M+=.55;}
     if(cov==='blitz'&&(key==='pnr'||key==='zoom'))M+=rnd(m)<.42?1.6:-1.4;
+    const onBall=(eff(ld,'PDF')+eff(ld,'LAT'))/2,ball=(eff(lead.p,'PLY')+eff(lead.p,'ATH'))/2;
+    const zoned=cov==='zone'||cov==='one'||cov==='box',rule=zoned?'standard':(D.adj.man||'standard');
+    let ruleNote='';
+    if(rule==='pressure'){
+      work(ld,.22);
+      if(ball>onBall+4){M+=.55;ruleNote='blow-by';}
+      else if(onBall>ball+3){M-=.5;ruleNote='ball pressure';}
+    }else if(rule==='gap'&&(play.loc.rim>.4||key==='post')){M-=.95;ruleNote='gap help';}
+    else if(rule==='home'){M+=clamp((lead.score-dScore)/16,-1.2,1.5);ruleNote='no help';}
+    else if(rule==='nomid'&&play.loc.rim>.38){M-=.75;ruleNote='forced baseline';}
     M=clamp(M,-5,5);
     /* 4. execution */
     const en=avg(crew,c=>c.p.en);
@@ -4250,14 +4306,14 @@ function possession(m){
     const A=clamp(B+P+M+E+R-Dv,0,20),st=stateOf(A);
     time+=play.clock[0]+rnd(m)*(play.clock[2]-play.clock[0])*.25;
     O.lastCall=key;
-    const bd={play:key,cov,B:r1(B),P:r1(P),M:r1(M),E:r1(E),R:r1(R),D:Dv,A:r1(A),state:st,note};
+    const bd={play:key,cov,B:r1(B),P:r1(P),M:r1(M),E:r1(E),R:r1(R),D:Dv,A:r1(A),state:st,note:note||ruleNote};
     last.bd=bd;
     const fs=O.fam[key]=O.fam[key]||{n:0,pts:0,A:0,to:0};
     fs.n+=1;fs.A+=A;
     const cs=D.cv[cov]=D.cv[cov]||{n:0,pts:0};cs.n+=1;
     const score=n=>{fs.pts+=n;cs.pts+=n;};
     /* 7. turnover risk rides on the state */
-    let pTO=[.19,.088,.055,.04,.03][st]+(play.risk-.11)+(pressure-handle)*.0012+(O.adj.tempo==='push'?.012:O.adj.tempo==='slow'?-.012:0)+(cov==='hedge'?.02:cov==='blitz'?.034:0)+(cov==='match'&&dIQ>=74?-.01:0)+(sh==='settle'?-.03:0)+(dsh==='lock'?.012:0)+(book.risk==='threes'?.01:book.risk==='safe'?-.012:0)+(note==='counter botched'?.06:0);
+    let pTO=[.19,.088,.055,.04,.03][st]+(play.risk-.11)+(pressure-handle)*.0012+(O.adj.tempo==='push'?.012:O.adj.tempo==='slow'?-.012:0)+(cov==='hedge'?.02:cov==='blitz'?.034:0)+(cov==='match'&&dIQ>=74?-.01:0)+(rule==='pressure'?clamp((onBall-ball)/350+.018,.006,.04):0)+(sh==='settle'?-.03:0)+(dsh==='lock'?.012:0)+(book.risk==='threes'?.01:book.risk==='safe'?-.012:0)+(note==='counter botched'?.06:0);
     if(rnd(m)<clamp(pTO,.02,.42)){fs.to+=1;turnover(pickW(m,crew.map(c=>c.p),p=>130-eff(p,'PLY')),st===0?' as the play breaks down':'');return;}
     /* 8. decision: take it, or keep working */
     const left=30-time;
@@ -4285,9 +4341,9 @@ function possession(m){
       shooter=pick;si=of.indexOf(shooter);
     }
     const def=df[Math.min(si,df.length-1)];
-    const w3=play.loc.three*ready3(eff(shooter,'SHT'),left)*(book.risk==='threes'?1.3:book.risk==='safe'?.9:1)*(cov==='zone'?1.3:cov==='drop'?1.15:cov==='switch'?.8:cov==='one'?1.55:cov==='box'&&shooter.id!==D.gp.deny?1.22:cov==='match'?(dIQ>=73?.82:1.25):cov==='blitz'?1.12:1)*(D.adj.double?1.25:1);
-    const wR=play.loc.rim*Math.exp((eff(shooter,'FIN')-72)/10)*(sh==='attack'?1.35:1)*(cov==='zone'?.75:cov==='one'?.6:cov==='blitz'&&(key==='pnr'||key==='zoom')?1.3:1)*(D.adj.double?.75:1)*(st>=3?1.2:1);
-    const wM=play.loc.mid*(st<=1?1.9:1)*(book.risk==='threes'?.6:1);
+    const w3=play.loc.three*ready3(eff(shooter,'SHT'),left)*(book.risk==='threes'?1.3:book.risk==='safe'?.9:1)*(cov==='zone'?1.3:cov==='drop'?1.15:cov==='switch'?.8:cov==='one'?1.55:cov==='box'&&shooter.id!==D.gp.deny?1.22:cov==='match'?(dIQ>=73?.82:1.25):cov==='blitz'?1.12:1)*(rule==='gap'?1.26:rule==='home'?.8:rule==='nomid'?1.28:1)*(D.adj.double?1.25:1);
+    const wR=play.loc.rim*Math.exp((eff(shooter,'FIN')-72)/10)*(sh==='attack'?1.35:1)*(cov==='zone'?.75:cov==='one'?.6:cov==='blitz'&&(key==='pnr'||key==='zoom')?1.3:1)*(rule==='gap'?.8:rule==='home'?1.14:rule==='nomid'?.74:rule==='pressure'&&ball>onBall+3?1.24:1)*(D.adj.double?.75:1)*(st>=3?1.2:1);
+    const wM=play.loc.mid*(st<=1?1.9:1)*(book.risk==='threes'?.6:1)*(rule==='nomid'?1.22:1);
     const rr=rnd(m)*(w3+wR+wM),type=rr<w3?'three':rr<w3+wR?'rim':'mid';
     const rimD=avg(df,p=>eff(p,'IDF')*(ORDER[p.pos]>=3?1.5:.7))/1.02;
     const skill=type==='rim'?eff(shooter,'FIN'):eff(shooter,'SHT');
@@ -4297,6 +4353,10 @@ function possession(m){
     if(type==='three')p+=(cov==='switch'?-.02:cov==='drop'?.015:cov==='ice'?-.01:cov==='one'?.03:cov==='match'?(dIQ>=73?-.018:.022):0);
     if(type==='rim')p+=(cov==='drop'?-.025:cov==='switch'?.015:cov==='zone'?-.02:cov==='one'?-.03:cov==='blitz'?.02:0)+(pressEff&&key==='trans'?.03:0);
     if(cov==='box'&&D.gp.deny){if(shooter.id===D.gp.deny)p-=.08;else if(type==='three')p+=.01;}
+    if(rule==='gap'){if(type==='three')p+=.016;if(type==='rim')p-=.02;}
+    else if(rule==='home'){if(type==='three')p-=.02;if(type==='rim')p+=.022;}
+    else if(rule==='nomid'){if(type==='three')p+=.02;if(type==='mid')p+=.012;if(type==='rim')p-=.012;}
+    else if(rule==='pressure'&&type==='rim'&&ball>onBall+3)p+=.018;
     if(D.adj.boards==='crash')p+=.01;
     last.type=type;last.shooter=si;bd.opp=play.opp[type];bd.contest=Math.round(contest);bd.xp=r1(clamp(p,.05,.92)*(type==='three'?3:2));
     const ang=(rnd(m)-.5)*Math.PI*.95,rad=type==='three'?232+rnd(m)*22:type==='mid'?105+rnd(m)*70:16+rnd(m)*42;
@@ -4304,13 +4364,13 @@ function possession(m){
     const tag=st>=3?` (${bd.opp})`:'';
     const foulTag=q=>q.pf>=5?' (fouled out)':q.pf===4?' (4th foul)':'';
     /* a set-defense drive can be a charge: turnover, not a shot */
-    if(type==='rim'&&key!=='trans'&&rnd(m)<clamp(.028+(eff(def,'DDI')-eff(shooter,'ATH'))*.0018+(cov==='drop'?.015:cov==='one'?.012:0),.012,.09)){
+    if(type==='rim'&&key!=='trans'&&rnd(m)<clamp(.028+(eff(def,'DDI')-eff(shooter,'ATH'))*.0018+(cov==='drop'?.015:cov==='one'?.012:0)+(rule==='nomid'?.018:0),.012,.1)){
       spend();
       shooter.pf+=1;O.tf+=1;shooter.st.to+=1;O.t.to+=1;last.to=true;last.dead=true;fs.to+=1;
       say(m,other,`Charge. ${shooter.name} barrels into ${def.name}${foulTag(shooter)}.`);
       momentum(m,other,.3);m.ball=other;return;
     }
-    const pF=((type==='rim'?.115+contest*.0011:.024+contest*.0003)*(1+(72-def.a.DDI)/160))+(sh==='attack'?.035:0)+(cov==='ice'?.012:cov==='blitz'?.024:cov==='one'?.008:0)+(D.adj.press?.01:0);
+    const pF=((type==='rim'?.115+contest*.0011:.024+contest*.0003)*(1+(72-def.a.DDI)/160))+(sh==='attack'?.035:0)+(cov==='ice'?.012:cov==='blitz'?.024:cov==='one'?.008:0)+(rule==='pressure'?.016:0)+(D.adj.press?.01:0);
     const foulRoll=rnd(m);
     if(foulRoll<pF){
       spend();
@@ -4374,7 +4434,7 @@ function possession(m){
       m.ball=other;return;
     }
     /* rebound */
-    let pOR=.285+(avg(of,x=>eff(x,'REB'))-avg(df,x=>eff(x,'REB')))*.002+(O.adj.boards==='crash'?.07:O.adj.boards==='back'?-.06:0)+(dsh==='boxout'?-.08:0)+(cov==='zone'?.035:cov==='one'?.085:cov==='box'?.02:0);
+    let pOR=.285+(avg(of,x=>eff(x,'REB'))-avg(df,x=>eff(x,'REB')))*.002+(O.adj.boards==='crash'?.07:O.adj.boards==='back'?-.06:0)+(dsh==='boxout'?-.08:0)+(cov==='zone'?.035:cov==='one'?.085:cov==='box'?.02:0)+(rule==='gap'?-.03:0);
     tries+=1;
     if(rnd(m)<clamp(pOR,.1,.5)&&tries<3&&m.clock-time>0){
       const rb=pickW(m,of,x=>Math.exp((eff(x,'REB')-65)/30));rb.st.reb+=1;O.t.orb+=1;last.orb=(last.orb||0)+1;
@@ -4499,6 +4559,9 @@ function halfPlans(m){
     {key:'back',label:'Get back in transition',why:'Kills their break. Gives up your offensive rebounds.'},
     {key:'crash',label:'Crash the glass',why:`Offensive boards ${U.t.orb}–${T.t.orb}. Exposed to the break.`},
     {key:'pack',label:'Protect the paint',why:`They are ${T.t.rim}-${T.t.rimA} at the rim. Drop coverage concedes pull-up threes.`});
+  if(T.t.rimA>=6&&T.t.rim/T.t.rimA>=.55)def.push({key:'man:gap',label:'Gap help',why:'They are finishing at the rim. Help early. A shooter will be open.'});
+  if(T.t.tpa>=6&&T.t.tpm/T.t.tpa>=.36)def.push({key:'man:home',label:'Stay home',why:'They are making threes. Stop helping off shooters.'});
+  if(T.t.poss>=12&&T.t.to/T.t.poss<.15)def.push({key:'man:pressure',label:'Pressure the ball',why:'They are taking care of it. Get into the ball. Fouls and blow-bys come with it.'});
   return {off,def,chosen:U.hp||{}};
 }
 function setHalf(m,side,key){
@@ -4507,7 +4570,7 @@ function setHalf(m,side,key){
   if(side!=='off'&&side!=='def')throw Error('Unknown plan.');
   /* a new plan replaces the old one for that end; nothing stacks */
   if(side==='off'){g.feature=null;g.target=null;U.adj.tempo=U.tempo0;U.book=JSON.parse(JSON.stringify(U.book0));}
-  else{g.deny=null;g.covFam={};U.adj.boards='normal';U.adj.cover=U.cover0;}
+  else{g.deny=null;g.covFam={};U.adj.boards='normal';U.adj.cover=U.cover0;U.adj.man=U.man0||'standard';}
   if(U.hp[side]===key){U.hp[side]=null;return null;}
   U.hp[side]=key;
   const [k,a,b]=key.split(':');
@@ -4521,12 +4584,16 @@ function setHalf(m,side,key){
   if(k==='back')U.adj.boards='back';
   if(k==='crash')U.adj.boards='crash';
   if(k==='pack')U.adj.cover='drop';
+  if(k==='man'&&ADJ.man.opts[a])U.adj.man=a;
   return key;
 }
 function aiHalf(m){
   const T=m.them,U=m.us;
   const hot=Object.entries(U.fam).filter(([k,f])=>f.n>=4&&k!=='trans').sort((a,b)=>b[1].pts/b[1].n-a[1].pts/a[1].n)[0];
   if(hot&&hot[1].pts/hot[1].n>1&&T.ai.adapt>.35){const best=Object.entries(PLAYS[hot[0]].cov).sort((a,b)=>a[1]-b[1])[0][0];T.gp.covFam[PLAYS[hot[0]].family]=best;say(m,'them',`${T.name} adjust at the half: ${(ADJ.cover.opts[best]||[best])[0].toLowerCase()} against your ${PLAYS[hot[0]].short}.`);}
+  const zoned=T.adj.cover==='zone'||T.adj.cover==='one'||T.adj.cover==='box';
+  if(!zoned&&U.t.tpa>=6&&U.t.tpm/U.t.tpa>=.4&&T.adj.man!=='home'&&T.ai.adapt>.3){T.adj.man='home';say(m,'them',`${T.name} will stay home. No more helping off shooters.`);}
+  else if(!zoned&&U.t.rimA>=6&&U.t.rim/U.t.rimA>=.58&&T.adj.man!=='gap'&&T.ai.adapt>.3){T.adj.man='gap';say(m,'them',`${T.name} will gap. Early help, and a shooter left open.`);}
   const top=U.p.slice().sort((a,b)=>b.st.pts-a.st.pts)[0],all=U.score||1;
   if(top&&top.st.pts/all>.3&&T.ai.conc<.6){T.gp.deny=top.id;say(m,'them',`${T.name} are going to load up on ${top.name}.`);}
   const mine=T.p.slice().sort((a,b)=>b.st.pts-a.st.pts)[0];
@@ -4846,6 +4913,11 @@ function staffFeed(m){
   if(U.adj.cover==='blitz'&&avg(of,p=>p.en)<64)out.push('The blitz is fouling and tiring us. Drop it unless the ball screen is killing you.');
   if((U.adj.cover==='one'||U.adj.cover==='zone')&&T.t.tpa>=8&&T.t.tpm/T.t.tpa>=.38)out.push('They are shooting it over the zone. Switch it or match up.');
   if(U.adj.cover==='match'&&avg(of,p=>p.a.IQ)<68)out.push('The matchup is late. This group is not sharp enough — go back to man or pack.');
+  if((U.adj.cover==='zone'||U.adj.cover==='one'||U.adj.cover==='box')&&U.adj.man&&U.adj.man!=='standard')out.push('Man rules are parked while you are in a zone or a box.');
+  if(U.adj.man==='pressure'&&avg(of,p=>(p.a.PDF+p.a.ATH)/2)<68)out.push('We are pressuring the ball without the defenders for it. Blow-bys are coming.');
+  if(U.adj.man==='gap'&&T.t.tpa>=8&&T.t.tpm/T.t.tpa>=.4)out.push('Gap help is leaving shooters. Stay home.');
+  if(U.adj.man==='home'&&T.t.rimA>=8&&T.t.rim/T.t.rimA>=.62)out.push('Nobody is helping. A driver has a step and we are watching.');
+  if(U.adj.man==='nomid'&&T.t.tpa>=8&&T.t.tpm/T.t.tpa>=.4)out.push('They are shooting the corner you forced them into.');
   if(finalPeriod(m)&&m.clock<90&&U.score<T.score&&T.score-U.score<=9&&!U.adj.foul)out.push('We are out of time. Foul to extend.');
   if(U.t.orb<T.t.orb-4&&U.adj.boards!=='crash')out.push('They are beating us on the glass. Box out or crash.');
   if(m.mom<=-3&&!(U.shout&&U.shout.left>0))out.push('Body language is bad. A shout would help.');
@@ -7443,7 +7515,7 @@ function tacticsHTML(){
     <article class="card reveal"><header><h2>Game model</h2></header>
       <div class="rings">${ring(Core.strengthOf(G),'Talent')}${ring(rep.off,'Offense')}${ring(rep.def,'Defense')}</div>
       ${edgeTable(rep)}
-      <p class="hint">${opp?`Matchup is against ${esc(opp)} (${esc(st.off)} / ${esc(st.def)}).`:'No opponent this week, so no matchup line.'} Every point of edge is worth about three or four percentage points of win chance.</p>
+      <p class="hint">${opp?`Matchup is against ${esc(opp)} (${esc(st.off)} / ${esc(st.def)}${st.man&&st.man!=='Standard'?`, ${esc(st.man)} man`:''}).`:'No opponent this week, so no matchup line.'} Every point of edge is worth about three or four percentage points of win chance.</p>
     </article>
     <article class="card reveal"><header><h2>Practice plan</h2></header>
       ${practiceStrip()}
@@ -7455,6 +7527,8 @@ function tacticsHTML(){
   ${optGroup('offense',Coach.OFF,G.tactics.offense,k=>rep.fits.off[k]*Coach.FIT,k=>cxTag(k)+(st?vsTag(-MT(st.def,k)):''))}
   ${sec('Defense','number = fit for the players on your floor')}
   ${optGroup('defense',Coach.DEF,G.tactics.defense,k=>rep.fits.def[k]*Coach.FIT,k=>cxTag(k)+(st?vsTag(MT(k,st.off)):''))}
+  ${sec('Man-to-man rules',Coach.MAN_ON[G.tactics.defense]?'On in man, pack-line, switch, blitz and matchup. A zone, press or box parks them.':'Parked. These rules only apply in a man defense.')}
+  ${optGroup('man',Coach.MAN,G.tactics.man||'Standard',null,k=>st&&Coach.MAN_ON[G.tactics.defense]?vsTag((Coach.MAN_VS[k]||{})[st.off]||0):'')}
   <section class="split">
     <div>${sec('Pace')}${optGroup('pace',Coach.PACES,G.tactics.pace)}</div>
     <div>${sec('Rotation depth')}
@@ -7873,7 +7947,10 @@ function liveHTML(){
   const active=[];
   for(const [k,d] of Object.entries(Match.ADJ)){
     if(d.toggle){if(U.adj[k])active.push(d.note);}
-    else if(d.opts[U.adj[k]][1])active.push(`${d.opts[U.adj[k]][0]}: ${d.opts[U.adj[k]][1]}`);
+    else if(d.opts[U.adj[k]]&&d.opts[U.adj[k]][1]){
+      const parked=k==='man'&&(U.adj.cover==='zone'||U.adj.cover==='one'||U.adj.cover==='box');
+      active.push(parked?`${d.opts[U.adj[k]][0]} is parked while you are in a zone or a box.`:`${d.opts[U.adj[k]][0]}: ${d.opts[U.adj[k]][1]}`);
+    }
   }
   const momW=Math.abs(m.mom)/5*50;
   const post=m.done?`<section class="lpanel final"><p class="kicker">Final${m.ot?' · overtime':''}</p>

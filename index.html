@@ -3187,6 +3187,26 @@ function ensure(g){
     for(const p of pool)p.fan=true;
     if(pool.length)Core.log(g,`${pool.map(p=>p.name).join(', ')} have told your staff they want to play at ${g.school}. They will wait for you into the spring.`);
   }
+  /* existing careers pick up the same under-the-radar pool a new career is dealt.
+     Count, not a flag: a save that already has the eighty is left alone, and a
+     save that was flagged before the players landed still receives them. */
+  if(typeof World!=='undefined' && Array.isArray(g.prospects)){
+    const ids=new Set(g.prospects.map(p=>p.id));
+    const years=[...new Set(g.prospects.map(p=>String(p.cls)).filter(x=>/^\d{4}$/.test(x)))];
+    let added=0;
+    for(const cls of years){
+      const inCls=g.prospects.filter(p=>String(p.cls)===cls);
+      const have=inCls.filter(p=>p.fic&&!p.depth).length;
+      if(have>=80)continue;
+      const real=inCls.filter(p=>!p.fic).length;
+      for(const src of World.fill(+cls, real, real+80)){
+        if(ids.has(src.id))continue;
+        src.committed=false;src.signedElsewhere=false;src.offered=false;src.history=[];src.trustDebt=0;src.status='Target';
+        g.prospects.push(src);ids.add(src.id);added++;
+      }
+    }
+    if(added)Core.log(g,`${added} under-the-radar prospects were added to the classes you are recruiting.`);
+  }
   for(const p of [...g.prospects,...g.portal]){
     const portal=!Number.isFinite(+p.cls);
     prime(p,portal?p.cls:'FR');
@@ -8016,8 +8036,8 @@ function boardHTML(){
       <div class="grp"><span class="lbl">Pos</span>${chip('pos','all','Any')}${['PG','G','Wing','F','C'].map(p=>chip('pos',p,p)).join('')}</div>
       <div class="grp">${chip('view','open','Uncommitted')}${chip('view','all','Everyone')}</div>
     </div>
-    <p class="hint" style="margin:10px 0">${list.length} shown. The list is the published class plus an under-the-radar pool. You can only spend action points on recruits on your Active Board (max ${Coach.BOARD_MAX}).</p>
-    ${list.length?`<ul class="watch">${list.slice(0,400).map(watchRow).join('')}</ul>`:'<p class="empty">Nobody matches.</p>'}`;
+    <p class="hint" style="margin:10px 0">${Math.min(list.length,800)} of ${list.length} shown. The list is the published class plus an under-the-radar pool. Filter by class if you want a shorter board. You can only spend action points on recruits on your Active Board (max ${Coach.BOARD_MAX}).</p>
+    ${list.length?`<ul class="watch">${list.slice(0,800).map(watchRow).join('')}</ul>`:'<p class="empty">Nobody matches.</p>'}`;
   }else{
     const src=boardTier==='top'?top:boardTier==='portal'?G.portal:boardTier==='class'?mine:act;
     let list=src.slice();

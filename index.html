@@ -810,6 +810,10 @@ table.roster td:first-child{position:sticky;left:0;background:var(--surface);z-i
 }
 
 /* ================= v4: live match ================= */
+.lv-clock .shotclk{display:flex;align-items:baseline;justify-content:center;gap:5px;margin-top:1px;font:800 15px/1 var(--mono);letter-spacing:.02em;color:var(--gold-2);font-variant-numeric:tabular-nums}
+.lv-clock .shotclk em{font:700 8px/1 var(--body);font-style:normal;letter-spacing:.16em;color:var(--dim)}
+.lv-clock .shotclk.hot{color:var(--red)}
+.lv-clock .shotclk.hot em{color:var(--red)}
 .livebtn{border-color:color-mix(in srgb,var(--red) 60%,transparent);color:#ffb3ba;background:color-mix(in srgb,var(--red) 12%,var(--surface-2))}
 .livebtn:hover:not(:disabled){background:color-mix(in srgb,var(--red) 22%,var(--surface-2));border-color:var(--red)}
 .boxbtn{padding:4px 8px;font-size:10.5px;margin-left:6px;border:1px solid var(--line-2)!important}
@@ -3892,7 +3896,7 @@ const RULES={
   custom:{label:'Custom College',note:'Two 20-minute halves, media timeouts every four minutes, two shots on the seventh team foul of a half.',periods:2,len:1200,ot:300,foulLimit:5,bonus:7,timeouts:4,media:[960,720,480,240],shot:30}
 };
 const R=m=>RULES[m.rules]||RULES.ncaaw;
-const line=()=>({min:0,pts:0,reb:0,ast:0,stl:0,to:0,fgm:0,fga:0,tpm:0,tpa:0,ftm:0,fta:0});
+const line=()=>({min:0,pts:0,reb:0,ast:0,stl:0,to:0,fgm:0,fga:0,tpm:0,tpa:0,ftm:0,fta:0,blk:0});
 const tot=()=>({poss:0,to:0,orb:0,drb:0,fgm:0,fga:0,tpm:0,tpa:0,ftm:0,fta:0,rim:0,rimA:0});
 
 /* Sideline adjustments: they stay on until you turn them off. */
@@ -4116,6 +4120,7 @@ function possession(m){
     time=clamp(time,3,30);
     if(late&&m.clock<60&&margin>0)time=Math.max(time,24);
     time=Math.min(time,m.clock);m.clock-=time;
+    m.shotClock=Math.max(0,Math.round(30-time));
     for(const T of [O,D]){
       const hard=(T.adj.tempo==='push'?1.2:T.adj.tempo==='slow'?.85:1)*(T.adj.press?1.3:1);
       T.p.forEach((p,i)=>{
@@ -4245,6 +4250,16 @@ function possession(m){
     const left=30-time;
     const take=st>=3?1:st===2?(book.risk==='safe'?.8:book.risk==='threes'?.42:.6):st===1?(book.risk==='safe'?.34:.2):.06;
     if(left>7&&!hurry&&flow<2&&rnd(m)>take){flow+=1;prev=key;second=true;time+=1;continue;}
+    /* holding a late look without a set call risks the shot clock dying */
+    if(left>0&&left<=9&&!hurry&&st<3&&rnd(m)<(book.late&&book.late!=='best'?.018:.09))time+=left+.4;
+    if(time>=30){
+      spend();
+      const who=crew[0].p;
+      who.st.to+=1;O.t.to+=1;last.to=true;last.dead=true;last.shooter=Math.max(0,of.indexOf(who));
+      fs.to+=1;m.shotClock=0;
+      say(m,other,`Shot-clock violation. ${who.name} never got it off.`);
+      momentum(m,other,.25);m.ball=other;return;
+    }
     /* 9. the shot */
     let shooter,si;
     {
@@ -4273,13 +4288,53 @@ function possession(m){
     const ang=(rnd(m)-.5)*Math.PI*.95,rad=type==='three'?232+rnd(m)*22:type==='mid'?105+rnd(m)*70:16+rnd(m)*42;
     last.x=Math.round(887-Math.cos(ang)*rad);last.y=Math.round(250+Math.sin(ang)*rad);
     const tag=st>=3?` (${bd.opp})`:'';
+    const foulTag=q=>q.pf>=5?' (fouled out)':q.pf===4?' (4th foul)':'';
+    /* a set-defense drive can be a charge: turnover, not a shot */
+    if(type==='rim'&&key!=='trans'&&rnd(m)<clamp(.028+(eff(def,'DDI')-eff(shooter,'ATH'))*.0018+(cov==='drop'?.015:0),.012,.09)){
+      spend();
+      shooter.pf+=1;O.tf+=1;shooter.st.to+=1;O.t.to+=1;last.to=true;last.dead=true;fs.to+=1;
+      say(m,other,`Charge. ${shooter.name} barrels into ${def.name}${foulTag(shooter)}.`);
+      momentum(m,other,.3);m.ball=other;return;
+    }
     const pF=((type==='rim'?.115+contest*.0011:.024+contest*.0003)*(1+(72-def.a.DDI)/160))+(sh==='attack'?.035:0)+(cov==='ice'?.012:0)+(D.adj.press?.01:0);
-    if(rnd(m)<pF){
+    const foulRoll=rnd(m);
+    if(foulRoll<pF){
       spend();
       const fouler=type==='rim'?pickW(m,df,x=>ORDER[x.pos]>=3?2:1):def;
       fouler.pf+=1;D.tf+=1;last.ft=true;last.dead=true;if(type==='rim')work(shooter,.3);
+      /* and-1 / four-point play: a clean look that still draws the whistle counts */
+      const and1=foulRoll<pF*clamp(p*(type==='three'?.42:.7),.15,.78)&&st>=1;
+      if(and1){
+        const pts=type==='three'?3:2;
+        shooter.st.fga+=1;O.t.fga+=1;shooter.st.fgm+=1;shooter.st.pts+=pts;O.t.fgm+=1;
+        if(type==='three'){shooter.st.tpa+=1;O.t.tpa+=1;shooter.st.tpm+=1;O.t.tpm+=1;}
+        if(type==='rim'){O.t.rimA+=1;O.t.rim+=1;}
+        if(side==='us')m.shots.push([last.x,last.y,1,type==='three'?1:0]);
+        credit(m,side,pts);score(pts);O.hot=shooter.id;last.made=true;last.and1=true;
+        momentum(m,side,pts===3?.75:.5);
+        award(m,side,shooter,1,key,cov);
+        say(m,side,`${cap(play.short)}: ${shooter.name} finishes through ${fouler.name}${foulTag(fouler)}${tag}. ${pts===3?'Four-point play':'And-1'}.`,pts);
+        return;
+      }
       award(m,side,shooter,type==='three'?3:2,key,cov);
-      say(m,side,`${cap(play.short)}: ${shooter.name} draws the foul on ${fouler.name}${fouler.pf>=5?' (fouled out)':fouler.pf===4?' (4th foul)':''}. ${type==='three'?'Three':'Two'} shots.`);
+      say(m,side,`${cap(play.short)}: ${shooter.name} draws the foul on ${fouler.name}${foulTag(fouler)}. ${type==='three'?'Three':'Two'} shots.`);
+      return;
+    }
+    /* rim protectors can erase a look before it becomes a miss */
+    const blkP=type==='rim'?clamp((contest-40)*.007+(eff(def,'IDF')-skill)*.004+(ORDER[def.pos]>=3?.06:.02),0,.28):type==='mid'?clamp((contest-64)*.003,0,.06):0;
+    if(rnd(m)<blkP){
+      spend();
+      shooter.st.fga+=1;O.t.fga+=1;
+      if(type==='three'){shooter.st.tpa+=1;O.t.tpa+=1;}
+      if(type==='rim')O.t.rimA+=1;
+      def.st.blk=(def.st.blk||0)+1;last.blocked=true;last.live=true;
+      if(side==='us')m.shots.push([last.x,last.y,0,type==='three'?1:0]);
+      say(m,other,`${cap(play.short)}: ${def.name} blocks ${shooter.name}${type==='three'?' from three':type==='rim'?' at the rim':''}.`);
+      momentum(m,other,.35);
+      if(rnd(m)<.7){D.fb=true;m.ball=other;}
+      else{
+        const rb=pickW(m,df,x=>Math.exp((eff(x,'REB')-65)/30));rb.st.reb+=1;D.t.drb+=1;m.ball=other;
+      }
       return;
     }
     shooter.st.fga+=1;O.t.fga+=1;
@@ -4805,7 +4860,7 @@ function finish(m,g,gm){
   if(!m.done)simAll(m);
   gm.preset={us:m.us.score,them:m.them.score,ot:m.ot};
   gm.inj=m.us.p.filter(p=>p.inj).map(p=>({id:p.id,name:p.name,label:p.inj.label,weeks:p.inj.weeks}));
-  const pl=T=>T.p.filter(p=>p.st.min>0.4).map(p=>({id:p.id,name:p.name,pos:p.pos,min:Math.round(p.st.min),pts:p.st.pts,reb:p.st.reb,ast:p.st.ast,stl:p.st.stl,to:p.st.to,fg:[p.st.fgm,p.st.fga],tp:[p.st.tpm,p.st.tpa],ft:[p.st.ftm,p.st.fta],pf:p.pf})).sort((a,b)=>b.pts-a.pts);
+  const pl=T=>T.p.filter(p=>p.st.min>0.4).map(p=>({id:p.id,name:p.name,pos:p.pos,min:Math.round(p.st.min),pts:p.st.pts,reb:p.st.reb,ast:p.st.ast,stl:p.st.stl,blk:p.st.blk||0,to:p.st.to,fg:[p.st.fgm,p.st.fga],tp:[p.st.tpm,p.st.tpa],ft:[p.st.ftm,p.st.fta],pf:p.pf})).sort((a,b)=>b.pts-a.pts);
   const s=summary(m);
   const fams=T=>Object.entries(T.fam).map(([k,f])=>({k,n:f.n,pts:f.pts,to:f.to,A:r1(f.A/Math.max(1,f.n))})).sort((a,b)=>b.n-a.n);
   const covs=T=>Object.entries(T.cv).map(([k,f])=>({k,n:f.n,pts:f.pts}));
@@ -7784,10 +7839,10 @@ function shotChart(shots){
   </svg><figcaption>${made} of ${shots.length} from the field · ● made × missed</figcaption></figure>`;
 }
 function boxTable(list){
-  return `<div class="tablewrap"><table class="grid boxt"><thead><tr><th>Player</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>TO</th><th>FG</th><th>3PT</th><th>FT</th><th>PF</th></tr></thead><tbody>
-    ${list.map(p=>`<tr><td>${esc(p.name)}</td><td>${p.min}</td><td><b>${p.pts}</b></td><td>${p.reb}</td><td>${p.ast}</td><td>${p.stl}</td><td>${p.to}</td><td>${p.fg[0]}-${p.fg[1]}</td><td>${p.tp[0]}-${p.tp[1]}</td><td>${p.ft[0]}-${p.ft[1]}</td><td>${p.pf}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<div class="tablewrap"><table class="grid boxt"><thead><tr><th>Player</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>TO</th><th>FG</th><th>3PT</th><th>FT</th><th>PF</th></tr></thead><tbody>
+    ${list.map(p=>`<tr><td>${esc(p.name)}</td><td>${p.min}</td><td><b>${p.pts}</b></td><td>${p.reb}</td><td>${p.ast}</td><td>${p.stl}</td><td>${p.blk||0}</td><td>${p.to}</td><td>${p.fg[0]}-${p.fg[1]}</td><td>${p.tp[0]}-${p.tp[1]}</td><td>${p.ft[0]}-${p.ft[1]}</td><td>${p.pf}</td></tr>`).join('')}</tbody></table></div>`;
 }
-const liveLines=T=>T.p.filter(p=>p.st.min>.4).map(p=>({name:p.name,min:Math.round(p.st.min),pts:p.st.pts,reb:p.st.reb,ast:p.st.ast,stl:p.st.stl,to:p.st.to,fg:[p.st.fgm,p.st.fga],tp:[p.st.tpm,p.st.tpa],ft:[p.st.ftm,p.st.fta],pf:p.pf})).sort((a,b)=>b.pts-a.pts);
+const liveLines=T=>T.p.filter(p=>p.st.min>.4).map(p=>({name:p.name,min:Math.round(p.st.min),pts:p.st.pts,reb:p.st.reb,ast:p.st.ast,stl:p.st.stl,blk:p.st.blk||0,to:p.st.to,fg:[p.st.fgm,p.st.fga],tp:[p.st.tpm,p.st.tpa],ft:[p.st.ftm,p.st.fta],pf:p.pf})).sort((a,b)=>b.pts-a.pts);
 function liveHTML(){
   const m=G.live,U=m.us,T=m.them,s=Match.summary(m);
   const RL=Match.rules(m),period=m.ot?`OT${m.ot>1?m.ot:''}`:RL.periods===4?`Quarter ${m.per}`:m.half===1?'1st half':'2nd half';
@@ -7813,7 +7868,7 @@ function liveHTML(){
   return `<div class="matchview" style="${teamVars(G.school)}">
     <header class="lv-top">
       <div class="lv-team">${crest(U.name,true)}<div><b>${esc(U.name)}</b><small>Fouls ${U.tf}${bonus(U)} · TO ${U.to}</small></div><em>${U.score}</em></div>
-      <div class="lv-clock"><span>${period}</span><b>${Match.clockText(m)}</b><div class="momtrack"><i class="${m.mom>=0?'up':'down'}" style="width:${momW}%;${m.mom>=0?'right:50%':'left:50%'}"></i></div><small>win ${Math.round(winProb(m)*100)}% · momentum</small></div>
+      <div class="lv-clock"><span>${period}</span><b>${Match.clockText(m)}</b><span class="shotclk${(m.shotClock??30)<=5?' hot':''}">${m.shotClock==null?30:m.shotClock}<em>SHOT</em></span><div class="momtrack"><i class="${m.mom>=0?'up':'down'}" style="width:${momW}%;${m.mom>=0?'right:50%':'left:50%'}"></i></div><small>win ${Math.round(winProb(m)*100)}% · momentum</small></div>
       <div class="lv-team r"><em>${T.score}</em><div><b>${esc(T.name)}</b><small>Fouls ${T.tf}${bonus(T)} · TO ${T.to} · ${esc(T.sys.off)} / ${esc(T.sys.def)}</small></div>${crest(T.name,true)}</div>
     </header>
     <div class="lv-grid">
@@ -8089,7 +8144,7 @@ function playbookHTML(){
     <div class="tablewrap"><table class="grid pbt"><thead><tr><th>Call</th><th>Fit</th><th>How often</th><th>Reps</th><th>Pts / trip</th></tr></thead><tbody>${rows}</tbody></table></div>
     <div class="pbopts"><div><h3>Shot selection</h3>${seg('pb-risk',Match.RISKS,b.risk)}<p class="hint">${esc(Match.RISKS[b.risk][1]||'Takes the good look when it comes.')}</p></div>
       <div><h3>When they adjust</h3>${seg('pb-counter',Match.COUNTERS,b.counter)}<p class="hint">${esc(Match.COUNTERS[b.counter][1])}</p></div>
-      <div><h3>Late clock</h3>${seg('pb-late',late,b.late)}<p class="hint">The call when the shot clock is under nine.</p></div></div>
+      <div><h3>Late clock</h3>${seg('pb-late',late,b.late)}<p class="hint">The call when the shot clock is under nine. Leaving it on Flow is how you pick up shot-clock violations.</p></div></div>
     <div class="row"><button class="ghost" data-act="pb-reset">Reset to ${esc(G.tactics.offense)} defaults</button></div></article>`;
 }
 function playReport(){

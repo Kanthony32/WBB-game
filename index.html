@@ -78,6 +78,9 @@ button.primary:hover:not(:disabled)::after{transform:translateX(120%)}
 .chip:hover:not(:disabled){color:var(--ink-2)}
 .chip.active{background:color-mix(in srgb,var(--gold) 14%,transparent);border-color:var(--gold);color:var(--ink-2)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
+.murow{display:flex;flex-direction:column;gap:4px;margin:8px 0}
+.murow>b{font:700 12px/1.2 var(--body)}
+.murow small{font-weight:500;color:var(--muted);margin-left:4px}
 
 /* ---------- inputs ---------- */
 input,textarea{font:inherit;color:var(--ink-2);background:var(--bg-2);border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;transition:border-color var(--t1)}
@@ -2073,6 +2076,62 @@ const scenarios=[
      {key:'A',text:'"We will review your role honestly at the end of each season."',deltas:{trust:5,clarity:3},heard:'"That is better than being surprised."',teaching:'Role reviews are a promise you can keep with evidence.'},
      {key:'B',text:'"You are a cornerstone, nothing will change."',deltas:{interest:5,overpromise:22},heard:'"Cornerstone. I like that."',teaching:'Cornerstone is not a role, it is flattery.'},
      {key:'C',text:'"Your minutes will depend on who we bring in, and I will tell you why."',deltas:{trust:6,pressure:3},heard:'"Brutal, but honest."',teaching:'Honesty with pressure beats comfort with a lie.'}
+   ]},
+  {id:'style',
+   prompt:'"Will I have to change my game to fit what you run?"',
+   choices:[
+     {key:'A',text:'"We recruited your game. The offense will have a place for it."',deltas:{trust:5,interest:3},heard:'"That is what I wanted to hear."',teaching:'She is asking whether she is a piece or a project.'},
+     {key:'B',text:'"You will run the show. We will build it around you."',deltas:{interest:7,overpromise:24},heard:'"Then I am listening."',teaching:'Building the offense around one freshman is a promise the roster may not allow.'},
+     {key:'C',text:'"Here are the two actions you would run, and the one we would take away."',deltas:{trust:4,clarity:6},heard:'"Nobody else has been that specific."',teaching:'A concrete role in the system is more convincing than a guarantee.'}
+   ]},
+  {id:'portal',
+   prompt:'"If this is not what you said it would be, will you let me leave?"',
+   choices:[
+     {key:'A',text:'"If we are not the right place, I will not stand in your way."',deltas:{trust:6},heard:'"I hope I never need that."',teaching:'An honest exit costs you nothing until she actually wants one.'},
+     {key:'B',text:'"Sign here and you are staying four years. That is the deal."',deltas:{interest:-2,pressure:8},heard:'"That is a hard no from me."',teaching:'Trapping her is a reason to pick someone else.'},
+     {key:'C',text:'"We will tell you the truth in April, and you will decide with your family."',deltas:{trust:4,family:4,clarity:3},heard:'"My parents will want to hear that."',teaching:'A spring review is a process, not a threat.'}
+   ]},
+  {id:'living',
+   prompt:'"Where do the freshmen live, and who is actually around?"',
+   choices:[
+     {key:'A',text:'"You room with a returning player. I will tell you who, and you can call her."',deltas:{trust:4,interest:3,clarity:4},heard:'"I want that number."',teaching:'A name and a phone call beats a brochure.'},
+     {key:'B',text:'"The dorms are the best on campus. You will love it."',deltas:{interest:2},heard:'"Everyone says that."',teaching:'A vague amenity is not an answer.'},
+     {key:'C',text:'"Come see the building on your visit and meet the teammate who would host you."',deltas:{interest:4,trust:3},heard:'"Put that on the visit."',teaching:'Let her test the answer in person.'}
+   ]},
+  {id:'stability',
+   prompt:'"Are you going to be here for all four years?"',
+   choices:[
+     {key:'A',text:'"I am not looking. If that changes, you will hear it from me first."',deltas:{trust:6,clarity:2},heard:'"That is all I can ask."',teaching:'You cannot promise the future. You can promise you will not hide it.'},
+     {key:'B',text:'"I am not going anywhere. You have my word."',deltas:{interest:4,overpromise:20},heard:'"I am going to hold you to that."',teaching:'A four-year guarantee is a debt if a better job shows up.'},
+     {key:'C',text:'"The staff under me is staying, and they would coach you if I ever left."',deltas:{trust:3,clarity:5},heard:'"So I would not be starting over."',teaching:'Continuity is a staff, not one person.'}
+   ]},
+  {id:'medical',
+   prompt:'"I have an injury history. Who actually takes care of the players?"',
+   choices:[
+     {key:'A',text:'"Our trainer will call you this week and walk through your file."',deltas:{trust:5,clarity:5},heard:'"Please have her call my mom too."',teaching:'A medical answer needs a person, not a slogan.'},
+     {key:'B',text:'"We have the best medical staff in the country. You will be fine."',deltas:{interest:1,overpromise:16},heard:'"Fine is not a plan."',teaching:'Dismissing an injury history is how you lose a parent.'},
+     {key:'C',text:'"Bring the records on your visit. We will tell you what we can and cannot cover."',deltas:{trust:4,clarity:4,family:3},heard:'"Honest. I can work with that."',teaching:'Limits, said early, are more credible than a blank check.'}
+   ]},
+  {id:'friends',
+   prompt:'"My AAU teammate wants to come too. Is that real, or are you just saying it?"',
+   choices:[
+     {key:'A',text:'"We want her if she fits a need. I will not offer her just to land you."',deltas:{trust:6,clarity:2},heard:'"At least you did not lie."',teaching:'A package deal you cannot honor becomes two broken recruitments.'},
+     {key:'B',text:'"Tell her she has a scholarship. You two are a pair."',deltas:{interest:8,overpromise:30},heard:'"I am texting her right now."',teaching:'Offering a second player you have not evaluated is a promise with her name on it.'},
+     {key:'C',text:'"Have her come on the visit. If the fit is real, we will offer. If it is not, I will say so to both of you."',deltas:{trust:4,interest:3,clarity:4},heard:'"She will come."',teaching:'A visit is a decision, not a yes.'}
+   ]},
+  {id:'summer',
+   prompt:'"If I commit, what does the summer actually look like?"',
+   choices:[
+     {key:'A',text:'"June is skill work with me, twice a week. July you go home."',deltas:{trust:4,clarity:6,interest:2},heard:'"Twice a week. I can plan around that."',teaching:'A calendar is a better pitch than "we develop you."'},
+     {key:'B',text:'"You will be in the gym every day with the staff. We do not take summers off."',deltas:{interest:3,pressure:5},heard:'"Every day?"',teaching:'An endless summer reads as control, not development.'},
+     {key:'C',text:'"You and two returners will have a plan. I will send it before you decide."',deltas:{trust:5,clarity:4},heard:'"Send it. I will show my trainer."',teaching:'A written plan she can show someone else is hard to fake.'}
+   ]},
+  {id:'spot',
+   prompt:'"Are you recruiting me to play my position, or to fill whatever hole you have?"',
+   choices:[
+     {key:'A',text:'"Your position. If that changes, the reason will be your game, not our roster math."',deltas:{trust:5,clarity:3},heard:'"Do not move me to make a lineup work."',teaching:'She has heard the "we see you as a wing" speech before.'},
+     {key:'B',text:'"You will start at your spot and only your spot."',deltas:{interest:6,overpromise:22},heard:'"Write that down."',teaching:'A position guarantee ignores the players already on scholarship.'},
+     {key:'C',text:'"Here is the depth chart, with names. This is the spot, and this is who you would have to pass."',deltas:{trust:4,clarity:6,pressure:2},heard:'"Okay. I know who I am competing with."',teaching:'A named depth chart is the opposite of a sales pitch.'}
    ]}
 ];
 
@@ -2290,6 +2349,7 @@ function normalize(g){
   g.prospects=g.prospects||[];g.portal=g.portal||[];g.schedule=g.schedule||[];
   g.ui3=g.ui3||{};g.ui3.shortlist=g.ui3.shortlist||[];g.promises=g.promises||[];g.alumni=g.alumni||[];g.portalExits=g.portalExits||[];g.chemistrySnapshot=g.chemistrySnapshot||{broken:0,repaired:0,kept:0,exits:0,w:0,l:0};g.record={w:0,l:0,...(g.record||{})};g.incomingTransfers=g.incomingTransfers||[];g.recruitLog=g.recruitLog||{};g.news=g.news||[];g.transactions=g.transactions||[];g.history=g.history||[];g.inbox=g.inbox||[];g.tournaments=g.tournaments||{};g.portal=g.portal||[];g.staff=g.staff||[];g.facilities=g.facilities||[];g.rivalPrograms=g.rivalPrograms||{};g.worldSeed=g.worldSeed||hash(g.school);g.tactics={offense:'Motion',defense:'Man-to-Man',pace:'Balanced',...(g.tactics||{})};
   g.lineup=(Array.isArray(g.lineup)?g.lineup:[]).filter(id=>Array.isArray(g.roster)&&g.roster.some(p=>p&&p.id===id)).slice(0,5);
+  g.questions=Array.isArray(g.questions)?g.questions:[];
   /* a career always opens with five named starters, so the roster tells the truth. */
   if(!g.lineup.length&&Array.isArray(g.roster)&&g.roster.length){
     g.lineup=g.roster.filter(p=>!p.injured).slice().sort((a,b)=>b.ovr-a.ovr).slice(0,5).map(p=>p.id);
@@ -2378,7 +2438,7 @@ function board(season,portal=false,prev=[]){
   const fresh=src=>{const p=clone(src);p.committed=false;p.signedElsewhere=false;p.offered=false;p.history=[];p.trustDebt=0;p.status='Target';delete p.recruit2;return p;};
   for(const cls of [YB+season,YB+1+season]){
     const real=YB<2026&&DATA.HIST&&DATA.HIST.classes&&DATA.HIST.classes[cls]?histClass(cls):DATA.prospects.filter(p=>+p.cls===cls);
-    const gen=[...World.fill(cls,real.length,World.CLASS_SIZE),...(cls===YB+season?World.depth(cls,(DATA.programs||[]).length):[])];
+    const gen=[...World.fill(cls,real.length,real.length+80),...(cls===YB+season?World.depth(cls,(DATA.programs||[]).length):[])];
     for(const src of [...real,...gen]){
       const old=prev.find(x=>x.id===src.id);
       if(old){if(old.committed||old.arrivedSeason)continue;out.push(old);}
@@ -2459,12 +2519,29 @@ function action(g,id,kind){
 /* [FIX 6] opening a second conversation used to discard an unanswered one. */
 function conversation(g,id){
   if(g.recruitConversation&&!g.recruitConversation.answered)throw Error('Answer the open conversation before starting another.');
+  const waiting=(g.questions||[]).find(q=>q.pid===id&&!q.answered);
+  if(waiting)throw Error('She already asked you something. Answer that first — it is free.');
   const cost=COSTS.conversation;
   if(g.budget<cost.amt)throw Error(`Not enough program budget for the ${cost.label.toLowerCase()} (${money(cost.amt)} needed).`);
   const p=contact(g,id,'conversation');
   tx(g,-cost.amt,`${cost.label} with ${p.name}`);
-  g.recruitConversation={id,scenarioId:p.scenarioId||scenarioFor(p),answered:false};
+  g.recruitConversation={id,scenarioId:nextScenario(p),answered:false};
   log(g,`Conversation with ${p.name} opened (1 AP, ${money(cost.amt)} for the ${cost.label.toLowerCase()}).`);
+}
+function nextScenario(p){
+  const rp=p.rp||{},all=(DATA.scenarios||[]).map(s=>s.id),asked=new Set(rp.asked||[]);
+  const pool=(rp.qpool||[]).filter(id=>all.includes(id));
+  return pool.find(id=>!asked.has(id))||all.find(id=>!asked.has(id))||scenarioFor(p);
+}
+/* she texted. Answering does not cost an action point. */
+function openQuestion(g,qid){
+  const q=(g.questions||[]).find(x=>x.id===qid&&!x.answered);
+  if(!q)throw Error('That question has already been answered.');
+  if(g.recruitConversation&&!g.recruitConversation.answered&&g.recruitConversation.qid!==qid)throw Error('Answer the open conversation before starting another.');
+  const p=playerBy(g,q.pid);
+  if(!p)throw Error('Recruit not found.');
+  g.recruitConversation={id:q.pid,scenarioId:q.scenarioId,answered:false,qid:q.id,inbound:true};
+  return p;
 }
 
 function answer(g,key){
@@ -2483,6 +2560,8 @@ function answer(g,key){
   if(over)p.trustDebt=clamp(p.trustDebt+over*.35);
   p.history.push({season:g.season,week:g.week,action:'Conversation',choice:key,scenarioId:s.id,note:ch.teaching});
   c.answered=true;c.feedback=ch.teaching;c.heard=ch.heard;
+  if(p.rp){p.rp.asked=p.rp.asked||[];if(!p.rp.asked.includes(s.id))p.rp.asked.push(s.id);}
+  if(c.qid){const q=(g.questions||[]).find(x=>x.id===c.qid);if(q)q.answered=true;}
   /* [FIX 5] the promise comes from the choice's data, not from the letter 'B'. */
   const promiseKind=ch.promise||(over>=20?(s.id==='nil'?'nil-guarantee':'minutes'):null);
   if(promiseKind)promise(g,p.id,promiseKind,true);
@@ -2773,7 +2852,7 @@ function rollover(g){
   return {season:g.season,finances:fin,graduated:graduated.length,arrivals:arrivals.length,forfeited:fin.forfeited,promises:{kept:promises.kept.length,broken:promises.broken.length,deferred:promises.deferred.length}};
 }
 
-return {yb,setYear,seasonYear,seasonLabel,nilLocked,histClass,SAVE_FORMAT,SAVE_VERSION,saveFile,loadSave,setStarter,rotationOf,strengthOf,DECISION_WINDOW,PROMISE_TERMS,settlePromises,promiseVerdict,CARRYOVER_RATE,CARRYOVER_CAP,CHEMISTRY,chemistry,applyChemistry,enterPortal,rollover,finances,CAP,WEEKS,money,COSTS,pos,phase,log,tx,normalize,schedule,board,create,arrival,projected,slotCount,playerBy,findPerson,contact,action,EFFECTS,conversation,answer,eligibility,offer,promise,templates,task,spend,delta,wk,weekLabel,scenarioFor};
+return {yb,setYear,seasonYear,seasonLabel,nilLocked,histClass,SAVE_FORMAT,SAVE_VERSION,saveFile,loadSave,setStarter,rotationOf,strengthOf,DECISION_WINDOW,PROMISE_TERMS,settlePromises,promiseVerdict,CARRYOVER_RATE,CARRYOVER_CAP,CHEMISTRY,chemistry,applyChemistry,enterPortal,rollover,finances,CAP,WEEKS,money,COSTS,pos,phase,log,tx,normalize,schedule,board,create,arrival,projected,slotCount,playerBy,findPerson,contact,action,EFFECTS,conversation,answer,openQuestion,eligibility,offer,promise,templates,task,spend,delta,wk,weekLabel,scenarioFor};
 })();
 
 </script>
@@ -3599,9 +3678,22 @@ function checkIn(g,id){
 const DIST={local:['Wants to stay close','Strong preference for easy family access.'],regional:['Regional','Comfortable a few hours away.'],flex:['Travel-flexible','Distance matters, but can be managed.'],national:['National','Distance does not matter to her.'],indep:['Wants some distance','Prefers to be away from home.']};
 const DEALS={role:['a credible role','time',52],major:['her major and academic support','acad',50],range:['a manageable trip home','home',45],afford:['a workable financial package','nil',45]};
 const INFL=[['Decides mostly on her own',.8,.15,.05],['Decides with her family',.55,.35,.1],['Leans on a mentor',.6,.1,.3]];
+/* six questions she might actually ask, stable for the career */
+function questionPool(g,p){
+  const rp=p.rp;if(!rp)return [];
+  const all=(typeof DATA!=='undefined'&&DATA.scenarios||[]).map(s=>s.id);
+  if(!all.length)return [];
+  const seed=(g.coach&&g.coach.seed)||1;
+  if(!rp.qpool||rp.qpool.length<4||rp.qpool.some(id=>!all.includes(id))){
+    rp.qpool=all.slice().sort((a,b)=>unit01(seed+'|'+p.id+'|q|'+a)-unit01(seed+'|'+p.id+'|q|'+b)).slice(0,Math.min(6,all.length));
+  }
+  rp.asked=rp.asked||[];
+  return rp.qpool;
+}
 function dm(g,p){
   const rp=p.rp;
   if(!p.meters)p.meters={trust:45,interest:45,fit:60,clarity:0,pressure:0,nilRisk:20,family:0,adviser:0};
+  questionPool(g,p);
   if(rp.dm===2)return rp;
   const seed=(g.coach&&g.coach.seed)||1,u=k=>unit01(seed+'|'+p.id+'|dm|'+k);
   /* a full preference profile: every factor has a weight, not just the top two */
@@ -3796,6 +3888,31 @@ function recruitWeek(g){
     if(pick.us){commit(g,p,'after comparing her finalists');if(due){rp.soft=false;p.status='Signed';}commits.push(p);}
     else{lose(g,p,pick.school);took(pick.school,p);lost.push(p);}
   }
+  /* recruits on the board text questions. Ignoring one for two weeks costs interest. */
+  g.questions=g.questions||[];
+  let sent=0;
+  const board=g.prospects.filter(p=>p.rp&&!p.committed&&!p.signedElsewhere&&(p.offered||p.rp.tier==='top'||p.rp.tier==='active'));
+  for(const p of board){
+    if(sent>=3)break;
+    if(g.questions.some(q=>q.pid===p.id&&!q.answered))continue;
+    const rp=dm(g,p),left=(rp.qpool||[]).filter(id=>!(rp.asked||[]).includes(id));
+    if(!left.length)continue;
+    const chance=p.offered?.62:p.rp.tier==='top'?.5:.4;
+    if(rand(g)>chance)continue;
+    const scenarioId=left[Math.floor(rand(g)*left.length)];
+    g.questions.unshift({id:`q${abs}-${p.id}`,pid:p.id,name:p.name,scenarioId,season:g.season,week:g.week,answered:false});
+    Core.log(g,`${p.name} texted a question.`);
+    sent++;
+  }
+  for(const q of g.questions){
+    if(q.answered||q.cooled)continue;
+    const age=(g.season-q.season)*Core.WEEKS+(g.week-q.week);
+    if(age>=2){
+      const p=g.prospects.find(x=>x.id===q.pid)||g.portal.find(x=>x.id===q.pid);
+      if(p&&!p.committed&&!p.signedElsewhere){Core.delta(p,{interest:-3,trust:-1});Core.log(g,`${p.name} noticed you never answered her question.`);}
+      q.cooled=true;
+    }
+  }
   return {commits,lost,flips};
 }
 function canClose(g,p){
@@ -3970,6 +4087,13 @@ const SHOUTS={
   nomiddle:['No middle','Keep them out of the lane.'],
   again:['Run it again','Go back to what just worked.']
 };
+/* aimed at one player on the floor, for three of her trips */
+const PERSONAL={
+  green:['Shoot it','She looks for her shot. A bad look becomes a turnover.'],
+  easy:['Play easy','She stops forcing it. Fewer shots, fewer turnovers.'],
+  lock:['Lock yours','She smothers the player you put her on. She will foul.'],
+  hands:['Active hands','She gambles for a steal. Sometimes she just reaches.']
+};
 
 /* the playbook needs a few things the eight core ratings only imply */
 function derive(at){
@@ -3992,7 +4116,7 @@ function team(name,players,sys,edge){
   const h=hash(name);
   return {name,p,on,start:on.slice(),depth:p.length,edge,sys,adj:{tempo:'normal',cover:'base',boards:'normal',man:'standard',press:false,double:false,foul:false},
     score:0,tf:0,to:4,shout:null,cd:0,t:tot(),hot:null,book:defaultBook(sys.off),detail:0,scout:{},mem:{},fam:{},cv:{},lastCall:'',
-    plan,ent:{},queue:[],toCd:0,runAddr:-1,pkg:null,hp:{},gp:{feature:null,deny:null,target:null,covFam:{}},ai:{risk:(h%100)/100,adapt:((h>>8)%100)/100,conc:((h>>16)%100)/100}};
+    plan,ent:{},queue:[],toCd:0,runAddr:-1,pkg:null,hp:{},gp:{feature:null,deny:null,target:null,covFam:{},match:{}},ai:{risk:(h%100)/100,adapt:((h>>8)%100)/100,conc:((h>>16)%100)/100}};
 }
 function create(g,gm){
   Coach.ensure(g);
@@ -4049,6 +4173,7 @@ function create(g,gm){
   /* a box starts with a name on it, or the sim never face-guards anyone */
   if(us.adj.cover==='box'){const star=them.p.slice().sort((a,b)=>b.ovr-a.ovr)[0];if(star)us.gp.deny=star.id;}
   if(them.adj.cover==='box'){const star=us.p.slice().sort((a,b)=>b.ovr-a.ovr)[0];if(star)them.gp.deny=star.id;}
+  autoMatch(them,us.on.map(i=>us.p[i]));
   const seed=(hash(g.school+gm.opp+g.season)^Math.floor(Coach.rand(g)*4294967296))>>>0||7;
   const rules=RULES[g.rules]?g.rules:'ncaaw';
   const m={v:4,ft:null,injMul:(typeof Leg!=='undefined'?Leg.injMult(g):1),rules,per:1,seed,opp:gm.opp,home:!!gm.home,half:1,clock:RULES[rules].len,ot:0,done:false,hist:[],media:{},pause:'',mode:(g.coach&&g.coach.liveMode)||'coach',stop:null,restart:null,canSub:true,runId:0,injOn:!g.injOff,mom:0,us,them,log:[],feed:[],shots:[],last:null,auto:true,run:{side:'',pts:0},trips:0};
@@ -4057,6 +4182,27 @@ function create(g,gm){
   return m;
 }
 const floor=T=>T.on.map(i=>T.p[i]).sort((a,b)=>(ORDER[a.pos]??2)-(ORDER[b.pos]??2));
+/* an assigned matchup holds unless the coverage switches or zones it away */
+function matched(m,D,df,of,offender,cov){
+  const map=D.gp&&D.gp.match,id=map&&map[offender.id],g=id&&df.find(p=>p.id===id);
+  if(g&&cov!=='zone'&&cov!=='one'&&!(cov==='switch'&&rnd(m)<.5))return g;
+  const li=Math.max(0,of.indexOf(offender));
+  return df[Math.min(li,df.length-1)];
+}
+/* their staff puts its best defender for the job on each scorer */
+function autoMatch(D,offenders){
+  D.gp.match=D.gp.match||{};
+  if(D.adj.cover==='zone'||D.adj.cover==='one'){D.gp.match={};return;}
+  const df=D.on.map(i=>D.p[i]),used=new Set(),match={};
+  const ranked=offenders.slice().sort((a,b)=>(b.st?b.st.pts:0)-(a.st?a.st.pts:0)||b.ovr-a.ovr);
+  for(const o of ranked){
+    const want=(ORDER[o.pos]??2)>=3?'IDF':'PDF';
+    const pool=df.filter(p=>!used.has(p.id)).sort((a,b)=>eff(b,want)-eff(a,want));
+    if(!pool.length)break;
+    used.add(pool[0].id);match[o.id]=pool[0].id;
+  }
+  D.gp.match=match;
+}
 const eff=(p,k)=>p.a[k]-(100-p.en)*.12;
 const work=(p,x)=>{p.en=clamp(p.en-x*1.35*(1.3-p.a.ATH/170)*(1+(p.acc||0)/160),15,100);};
 /* three-point readiness is a usage band, not a permission: anyone can take one late in the clock */
@@ -4166,6 +4312,7 @@ function cast(m,of,play,feat){
 function possession(m){
   const side=m.ball,O=m[side],D=m[side==='us'?'them':'us'],other=side==='us'?'them':'us';
   const of=floor(O),df=floor(D),sh=O.shout&&O.shout.left>0?O.shout.key:'',dsh=D.shout&&D.shout.left>0?D.shout.key:'';
+  const op=O.personal&&O.personal.left>0?O.personal:null,dp=D.personal&&D.personal.left>0?D.personal:null;
   const late=finalPeriod(m),margin=O.score-D.score,book=O.book;
   const stop=late&&m.clock<75&&D.score<O.score&&O.score-D.score<=9&&(D===m.them?m.clock<45:D.adj.foul);
   const last={off:side,to:false,ft:false,made:false,type:'',shooter:0,passer:-1,x:0,y:0,bd:null};
@@ -4199,7 +4346,7 @@ function possession(m){
   const pressEff=D.adj.press?clamp(.6+(avg(df,p=>eff(p,'ATH'))-avg(of,p=>eff(p,'PLY')))*.03,.2,1.3):0;
   const turnover=(who,why)=>{
     spend();who.st.to+=1;O.t.to+=1;last.to=true;last.shooter=Math.max(0,of.indexOf(who));
-    if(rnd(m)<.55){const st=pickW(m,df,p=>eff(p,'PDF'));st.st.stl+=1;last.live=true;say(m,other,`${st.name} steals it from ${who.name}${why}.`);D.fb=true;}
+    if(rnd(m)<.55){const hands=dp&&dp.key==='hands'&&df.find(p=>p.id===dp.id);const st=hands||pickW(m,df,p=>eff(p,'PDF'));st.st.stl+=1;last.live=true;say(m,other,`${st.name} steals it from ${who.name}${why}.`);D.fb=true;}
     else{last.dead=true;say(m,other,`Turnover, ${who.name}${why}.`);}
     momentum(m,other,.4);m.ball=other;
   };
@@ -4238,7 +4385,7 @@ function possession(m){
     /* 2. personnel fit */
     const P=clamp((avg(crew,c=>c.score-c.p.ovr)+2.6)/3.5,-2,2);
     /* 3. matchup and coverage */
-    const lead=crew[0],li=of.indexOf(lead.p),ld=df[Math.min(li,df.length-1)];
+    const lead=crew[0],li=of.indexOf(lead.p),ld=matched(m,D,df,of,lead.p,cov);
     const dScore=.6*(lead.kind==='i'?eff(ld,'IDF'):(eff(ld,'PDF')+eff(ld,'LAT'))/2)+.4*help;
     /* workload is charged to the people doing the work, once per action */
     work(lead.p,.5+(pressEff?.3:0));for(const c of crew)if(c!==lead)work(c.p,.24);
@@ -4266,6 +4413,13 @@ function possession(m){
     }else if(rule==='gap'&&(play.loc.rim>.4||key==='post')){M-=.95;ruleNote='gap help';}
     else if(rule==='home'){M+=clamp((lead.score-dScore)/16,-1.2,1.5);ruleNote='no help';}
     else if(rule==='nomid'&&play.loc.rim>.38){M-=.75;ruleNote='forced baseline';}
+    const gap=(ORDER[lead.p.pos]??2)-(ORDER[ld.pos]??2);
+    let muNote='';
+    if(D.gp&&D.gp.match&&D.gp.match[lead.p.id]===ld.id&&Math.abs(gap)>=2){
+      if(gap>=2){M+=key==='post'||play.loc.rim>.45?1.05:.35;muNote='giving up size';}
+      else if(play.loc.rim>.4){M-=.55;muNote='length on the ball';}
+    }
+    if(dp&&dp.key==='lock'&&ld.id===dp.id){M-=.7;muNote=muNote||'locked in';}
     M=clamp(M,-5,5);
     /* 4. execution */
     const en=avg(crew,c=>c.p.en);
@@ -4306,14 +4460,14 @@ function possession(m){
     const A=clamp(B+P+M+E+R-Dv,0,20),st=stateOf(A);
     time+=play.clock[0]+rnd(m)*(play.clock[2]-play.clock[0])*.25;
     O.lastCall=key;
-    const bd={play:key,cov,B:r1(B),P:r1(P),M:r1(M),E:r1(E),R:r1(R),D:Dv,A:r1(A),state:st,note:note||ruleNote};
+    const bd={play:key,cov,guard:ld.name.split(' ').slice(-1)[0],B:r1(B),P:r1(P),M:r1(M),E:r1(E),R:r1(R),D:Dv,A:r1(A),state:st,note:note||ruleNote||muNote};
     last.bd=bd;
     const fs=O.fam[key]=O.fam[key]||{n:0,pts:0,A:0,to:0};
     fs.n+=1;fs.A+=A;
     const cs=D.cv[cov]=D.cv[cov]||{n:0,pts:0};cs.n+=1;
     const score=n=>{fs.pts+=n;cs.pts+=n;};
     /* 7. turnover risk rides on the state */
-    let pTO=[.19,.088,.055,.04,.03][st]+(play.risk-.11)+(pressure-handle)*.0012+(O.adj.tempo==='push'?.012:O.adj.tempo==='slow'?-.012:0)+(cov==='hedge'?.02:cov==='blitz'?.034:0)+(cov==='match'&&dIQ>=74?-.01:0)+(rule==='pressure'?clamp((onBall-ball)/350+.018,.006,.04):0)+(sh==='settle'?-.03:0)+(dsh==='lock'?.012:0)+(book.risk==='threes'?.01:book.risk==='safe'?-.012:0)+(note==='counter botched'?.06:0);
+    let pTO=[.19,.088,.055,.04,.03][st]+(play.risk-.11)+(pressure-handle)*.0012+(O.adj.tempo==='push'?.012:O.adj.tempo==='slow'?-.012:0)+(cov==='hedge'?.02:cov==='blitz'?.034:0)+(cov==='match'&&dIQ>=74?-.01:0)+(rule==='pressure'?clamp((onBall-ball)/350+.018,.006,.04):0)+(op&&op.key==='easy'?-.028:0)+(op&&op.key==='green'&&st<2?.03:0)+(dp&&dp.key==='hands'?.032:0)+(sh==='settle'?-.03:0)+(dsh==='lock'?.012:0)+(book.risk==='threes'?.01:book.risk==='safe'?-.012:0)+(note==='counter botched'?.06:0);
     if(rnd(m)<clamp(pTO,.02,.42)){fs.to+=1;turnover(pickW(m,crew.map(c=>c.p),p=>130-eff(p,'PLY')),st===0?' as the play breaks down':'');return;}
     /* 8. decision: take it, or keep working */
     const left=30-time;
@@ -4338,11 +4492,14 @@ function possession(m){
       if(O.hot&&rnd(m)<.1){const h=of.find(p=>p.id===O.hot);if(h)pick=h;}
       if(O.gp.feature&&rnd(m)<.2){const h=of.find(p=>p.id===O.gp.feature);if(h)pick=h;}
       if(D.gp.deny&&pick.id===D.gp.deny&&rnd(m)<(cov==='box'?.78:.4)){const alt=of.filter(p=>p.id!==D.gp.deny);if(alt.length)pick=pickW(m,alt,p=>Math.exp((p.ovr-70)/12));}
+      if(op&&op.key==='green'){const h=of.find(p=>p.id===op.id);if(h&&rnd(m)<.55)pick=h;}
+      if(op&&op.key==='easy'&&pick&&pick.id===op.id&&rnd(m)<.5){const alt=of.filter(p=>p.id!==op.id);if(alt.length)pick=pickW(m,alt,p=>Math.exp((eff(p,'SHT')-70)/10));}
       shooter=pick;si=of.indexOf(shooter);
     }
-    const def=df[Math.min(si,df.length-1)];
-    const w3=play.loc.three*ready3(eff(shooter,'SHT'),left)*(book.risk==='threes'?1.3:book.risk==='safe'?.9:1)*(cov==='zone'?1.3:cov==='drop'?1.15:cov==='switch'?.8:cov==='one'?1.55:cov==='box'&&shooter.id!==D.gp.deny?1.22:cov==='match'?(dIQ>=73?.82:1.25):cov==='blitz'?1.12:1)*(rule==='gap'?1.26:rule==='home'?.8:rule==='nomid'?1.28:1)*(D.adj.double?1.25:1);
-    const wR=play.loc.rim*Math.exp((eff(shooter,'FIN')-72)/10)*(sh==='attack'?1.35:1)*(cov==='zone'?.75:cov==='one'?.6:cov==='blitz'&&(key==='pnr'||key==='zoom')?1.3:1)*(rule==='gap'?.8:rule==='home'?1.14:rule==='nomid'?.74:rule==='pressure'&&ball>onBall+3?1.24:1)*(D.adj.double?.75:1)*(st>=3?1.2:1);
+    const def=matched(m,D,df,of,shooter,cov);
+    const sgap=(ORDER[shooter.pos]??2)-(ORDER[def.pos]??2);
+    const w3=play.loc.three*ready3(eff(shooter,'SHT'),left)*(book.risk==='threes'?1.3:book.risk==='safe'?.9:1)*(cov==='zone'?1.3:cov==='drop'?1.15:cov==='switch'?.8:cov==='one'?1.55:cov==='box'&&shooter.id!==D.gp.deny?1.22:cov==='match'?(dIQ>=73?.82:1.25):cov==='blitz'?1.12:1)*(rule==='gap'?1.26:rule==='home'?.8:rule==='nomid'?1.28:1)*(sgap<=-2?1.22:1)*(D.adj.double?1.25:1);
+    const wR=play.loc.rim*Math.exp((eff(shooter,'FIN')-72)/10)*(sh==='attack'?1.35:1)*(cov==='zone'?.75:cov==='one'?.6:cov==='blitz'&&(key==='pnr'||key==='zoom')?1.3:1)*(rule==='gap'?.8:rule==='home'?1.14:rule==='nomid'?.74:rule==='pressure'&&ball>onBall+3?1.24:1)*(sgap>=2?1.2:sgap<=-2?.82:1)*(D.adj.double?.75:1)*(st>=3?1.2:1);
     const wM=play.loc.mid*(st<=1?1.9:1)*(book.risk==='threes'?.6:1)*(rule==='nomid'?1.22:1);
     const rr=rnd(m)*(w3+wR+wM),type=rr<w3?'three':rr<w3+wR?'rim':'mid';
     const rimD=avg(df,p=>eff(p,'IDF')*(ORDER[p.pos]>=3?1.5:.7))/1.02;
@@ -4357,6 +4514,10 @@ function possession(m){
     else if(rule==='home'){if(type==='three')p-=.02;if(type==='rim')p+=.022;}
     else if(rule==='nomid'){if(type==='three')p+=.02;if(type==='mid')p+=.012;if(type==='rim')p-=.012;}
     else if(rule==='pressure'&&type==='rim'&&ball>onBall+3)p+=.018;
+    if(sgap>=2&&type==='rim')p+=.02;
+    if(sgap<=-2&&type==='three')p+=.016;
+    if(op&&op.key==='green'&&shooter.id===op.id&&st>=2)p+=.02;
+    if(dp&&dp.key==='lock'&&def.id===dp.id)p-=.03;
     if(D.adj.boards==='crash')p+=.01;
     last.type=type;last.shooter=si;bd.opp=play.opp[type];bd.contest=Math.round(contest);bd.xp=r1(clamp(p,.05,.92)*(type==='three'?3:2));
     const ang=(rnd(m)-.5)*Math.PI*.95,rad=type==='three'?232+rnd(m)*22:type==='mid'?105+rnd(m)*70:16+rnd(m)*42;
@@ -4370,7 +4531,7 @@ function possession(m){
       say(m,other,`Charge. ${shooter.name} barrels into ${def.name}${foulTag(shooter)}.`);
       momentum(m,other,.3);m.ball=other;return;
     }
-    const pF=((type==='rim'?.115+contest*.0011:.024+contest*.0003)*(1+(72-def.a.DDI)/160))+(sh==='attack'?.035:0)+(cov==='ice'?.012:cov==='blitz'?.024:cov==='one'?.008:0)+(rule==='pressure'?.016:0)+(D.adj.press?.01:0);
+    const pF=((type==='rim'?.115+contest*.0011:.024+contest*.0003)*(1+(72-def.a.DDI)/160))+(sh==='attack'?.035:0)+(cov==='ice'?.012:cov==='blitz'?.024:cov==='one'?.008:0)+(rule==='pressure'?.016:0)+(dp&&(dp.key==='lock'||dp.key==='hands')&&(def.id===dp.id||ld.id===dp.id)?.02:0)+(D.adj.press?.01:0);
     const foulRoll=rnd(m);
     if(foulRoll<pF){
       spend();
@@ -4598,6 +4759,7 @@ function aiHalf(m){
   if(top&&top.st.pts/all>.3&&T.ai.conc<.6){T.gp.deny=top.id;say(m,'them',`${T.name} are going to load up on ${top.name}.`);}
   const mine=T.p.slice().sort((a,b)=>b.st.pts-a.st.pts)[0];
   if(mine&&T.ai.conc>.55)T.gp.feature=mine.id;
+  if(T.adj.cover!=='zone'&&T.adj.cover!=='one')autoMatch(T,floor(U));
 }
 
 const elapsed=m=>{const r=R(m),tot=r.periods*r.len;return m.ot?1:clamp(((m.per-1)*r.len+(r.len-m.clock))/tot,0,1);};
@@ -4807,6 +4969,7 @@ function step(m){
   for(const T of [m.us,m.them]){
     /* an instruction lasts for the trips it is about, then expires */
     if(T.shout&&T.shout.left>0){const mine=L.off===(T===m.us?'us':'them');if((T.shout.side==='own')===mine)T.shout.left-=1;}
+    if(T.personal&&T.personal.left>0){const mine=L.off===(T===m.us?'us':'them');if(((T.personal.side||'own')==='own')===mine)T.personal.left-=1;}
     if(T.cd>0)T.cd-=.5;
     if(T.toCd>0)T.toCd-=1;
   }
@@ -4839,10 +5002,21 @@ function setAdj(m,key,val){
   staffFeed(m);
 }
 const SHOUT_SIDE={lock:'opp',boxout:'opp',nomiddle:'opp',attack:'own',settle:'own',again:'own',next:'own'};
-function shout(m,key){
-  if(!SHOUTS[key])throw Error('Unknown shout.');
+function shout(m,key,pid){
   const U=m.us;
   if(U.cd>0)throw Error('Let the last message land first.');
+  if(pid){
+    if(!PERSONAL[key])throw Error('Unknown shout.');
+    const p=U.p.find(x=>x.id===pid),i=U.p.indexOf(p);
+    if(!p||!U.on.includes(i))throw Error('She is not on the floor.');
+    U.personal={id:pid,key,left:3,side:key==='lock'||key==='hands'?'opp':'own'};
+    U.shout=null;U.cd=U.quick?3:5;
+    const note=PERSONAL[key][1];
+    say(m,'us',`You to ${p.name}: "${PERSONAL[key][0]}!" (next three ${U.personal.side==='opp'?'defensive':'offensive'} trips)`);
+    return note;
+  }
+  if(!SHOUTS[key])throw Error('Unknown shout.');
+  U.personal=null;
   /* a repeat refreshes the instruction; a new one replaces it. Nothing stacks. */
   U.shout={key,left:3,side:SHOUT_SIDE[key]||'own'};U.cd=U.quick?3:5;
   const of=floor(U),fr=of.filter(p=>p.cls==='FR').length,sr=of.filter(p=>p.cls==='SR').length;
@@ -4891,6 +5065,19 @@ function setPlan(m,key,id){
   g[key]=g[key]===id?null:id;
   staffFeed(m);
 }
+function setMatch(m,offId,defId){
+  const g=m.us.gp;g.match=g.match||{};
+  const df=floor(m.us),of=floor(m.them);
+  if(!of.some(p=>p.id===offId)||!df.some(p=>p.id===defId))throw Error('Both players have to be on the floor.');
+  if(g.match[offId]===defId)delete g.match[offId];
+  else{
+    for(const k of Object.keys(g.match))if(g.match[k]===defId)delete g.match[k];
+    g.match[offId]=defId;
+  }
+  const off=of.find(p=>p.id===offId),def=df.find(p=>p.id===defId);
+  staffFeed(m);
+  return g.match[offId]?`${def.name.split(' ').slice(-1)[0]} on ${off.name.split(' ').slice(-1)[0]}.`:'Matchup cleared. Position rules again.';
+}
 function setMode(m,mode){if(['full','coach','fast'].includes(mode))m.mode=mode;}
 const MODES={full:['Full control','Stops at every whistle.'],coach:['Coach mode','Stops for timeouts, breaks, injuries, foul trouble and tight finishes.'],fast:['Fast sim','Stops only at the breaks and the final minute of a close game.']};
 const READY=[[55,'Emergency'],[65,'Limited'],[75,'Functional'],[85,'Reliable'],[101,'Featured']];
@@ -4918,6 +5105,15 @@ function staffFeed(m){
   if(U.adj.man==='gap'&&T.t.tpa>=8&&T.t.tpm/T.t.tpa>=.4)out.push('Gap help is leaving shooters. Stay home.');
   if(U.adj.man==='home'&&T.t.rimA>=8&&T.t.rim/T.t.rimA>=.62)out.push('Nobody is helping. A driver has a step and we are watching.');
   if(U.adj.man==='nomid'&&T.t.tpa>=8&&T.t.tpm/T.t.tpa>=.4)out.push('They are shooting the corner you forced them into.');
+  if((U.adj.cover==='zone'||U.adj.cover==='one')&&U.gp.match&&Object.keys(U.gp.match).length)out.push('Individual matchups are parked while you are in a zone.');
+  {const df=floor(U),of=floor(T),map=U.gp.match||{};
+    for(const [oid,did] of Object.entries(map)){
+      const o=of.find(p=>p.id===oid),d=df.find(p=>p.id===did);
+      if(!o||!d)continue;
+      const gap=(ORDER[o.pos]??2)-(ORDER[d.pos]??2);
+      if(gap>=2)out.push(`${d.name.split(' ').slice(-1)[0]} is giving up size on ${o.name.split(' ').slice(-1)[0]}.`);
+      else if(gap<=-2)out.push(`${d.name.split(' ').slice(-1)[0]} on ${o.name.split(' ').slice(-1)[0]} will be late to a three.`);
+    }}
   if(finalPeriod(m)&&m.clock<90&&U.score<T.score&&T.score-U.score<=9&&!U.adj.foul)out.push('We are out of time. Foul to extend.');
   if(U.t.orb<T.t.orb-4&&U.adj.boards!=='crash')out.push('They are beating us on the glass. Box out or crash.');
   if(m.mom<=-3&&!(U.shout&&U.shout.left>0))out.push('Body language is bad. A shout would help.');
@@ -4965,7 +5161,7 @@ function finish(m,g,gm){
   for(const k of Object.keys(m.us.t)){g.an.us[k]=(g.an.us[k]||0)+m.us.t[k];g.an.them[k]=(g.an.them[k]||0)+m.them.t[k];}
   return gm;
 }
-return {RULES,MODES,PLAYS,CALLS,RISKS,COUNTERS,STATES,REPS_MAX,defaultBook,checkBook,repsUsed,ADJ,SHOUTS,create,step,simAll,simUntil,setAdj,call,shout,timeout,sub,setPlan,setMode,setPackage,halfPlans,setHalf,PKG,bestFive,finish,summary,factors,floor,clockText,
+return {RULES,MODES,PLAYS,CALLS,RISKS,COUNTERS,STATES,REPS_MAX,defaultBook,checkBook,repsUsed,ADJ,SHOUTS,PERSONAL,create,step,simAll,simUntil,setAdj,call,shout,timeout,sub,setPlan,setMatch,setMode,setPackage,halfPlans,setHalf,PKG,bestFive,finish,summary,factors,floor,clockText,
   derive,readiness,diagnose,lineupNotes,diag,timeoutValue,rules:R,finalPeriod};
 })();
 
@@ -6552,7 +6748,7 @@ return {DIFF,CTRL,TV,ALLOC0,ALLOC_NOTE,ROUNDS,ensure,D,setDiff,setCtrl,rivalsOf,
 (()=>{
 'use strict';
 const $=s=>document.querySelector(s);
-let liveStepAnim=false,livePrev={},livePick=null,liveTimer=0,livePlaying=false,liveTab='feed',boxModal=null;
+let liveStepAnim=false,livePrev={},livePick=null,liveWho='',liveTimer=0,livePlaying=false,liveTab='feed',boxModal=null;
 let G=null,tab='hub',playerModal=null,boardTier='active',watchFind='',watchCls='all',visitModal=null,toastTimer=0,CID=null,careerFind='',pickConf='all',coachDraft='Coach';
 let boardView='open',boardPos='all',boardSort='race',pendingDelete=null,saveModal=null;
 let lastScreen='',lastModal='',prevCounts={},introTimer=0;
@@ -7134,9 +7330,9 @@ function conversationHTML(){
         ${s.choices.map(ch=>`<button data-act="answer" data-key="${esc(ch.key)}"><b>${esc(ch.key)}</b>${esc(ch.text)}</button>`).join('')}
       </div>`;
   return {key:'cv'+c.id+(c.answered?'a':''),html:`<div class="modal" role="dialog" aria-modal="true" aria-label="Conversation">
-    <p class="kicker">Recruiting conversation · scripted game scenario</p>
+    <p class="kicker">${c.inbound?'She asked':'Recruiting conversation'} · scripted game scenario</p>
     <h2>${esc(person.name)}</h2>
-    <p class="meta">1 AP already spent on this conversation</p>
+    <p class="meta">${c.inbound?'She reached out. Answering is free.':'1 AP already spent on this conversation'}</p>
     ${body}
   </div>`};
 }
@@ -7470,6 +7666,13 @@ function alerts(){
   if(c.fam.def<40)out.push(['info',`Defense familiarity is ${c.fam.def}. Practice time on the defense will lift it.`,'tactics']);
   return out;
 }
+function questionsHTML(){
+  const qs=(G.questions||[]).filter(q=>!q.answered);
+  if(!qs.length)return '';
+  return `<article class="card reveal"><header><h2>They asked</h2><span class="badge gold">${qs.length}</span></header>
+    <ul class="alerts">${qs.slice(0,6).map(q=>`<li class="warn"><button class="ghost" data-act="open-q" data-id="${esc(q.id)}">${esc(q.name)} has a question<span>›</span></button></li>`).join('')}</ul>
+    <p class="hint">She texted you. Answering is free. Leave it for two weeks and she notices.</p></article>`;
+}
 function practiceStrip(){
   const pr=G.coach.practice;
   return `<div class="seg" role="group" aria-label="Practice focus">${Object.entries(Coach.FOCI).map(([k,f])=>`<button class="${pr.focus===k?'active':''}" data-act="practice" data-field="focus" data-val="${k}" title="${esc(f.note)}">${esc(f.label)}</button>`).join('')}</div>
@@ -7482,6 +7685,7 @@ function hubHTML(){
     ${nextGameCard()}
     ${Prog.canEdit(G)&&G.week<=4?`<article class="card reveal"><header><h2>Your non-conference schedule is open</h2><span class="badge gold">Until week 5</span></header><p class="meta">Book eight games: who, where, and how much they pay or cost.</p><div class="row"><button class="primary" data-act="tab" data-tab="schedule">Build the schedule ▸</button></div></article>`:''}${realignCard()}${retentionCard()}${carouselCard()}${dayCard()}
     ${fitCard()}
+    ${questionsHTML()}
     <article class="card reveal"><header><h2>Team</h2>${formStrip()}</header>
       <div class="rings">${ring(Core.strengthOf(G),'Talent')}${ring(rep.off,'Offense',esc(G.tactics.offense))}${ring(rep.def,'Defense',esc(G.tactics.defense))}</div>
       ${edgeTable(rep)}
@@ -7733,6 +7937,8 @@ function playerCard(p){
   const gr=Coach.grades(G,p);
   const canClose=Coach.canClose(G,p);
   const talk=`<button ${maxed||G.budget<Core.COSTS.conversation.amt?'disabled':''} data-act="talk" data-id="${p.id}">Talk<small>${money(Core.COSTS.conversation.amt)}</small></button>`;
+  const asked=(G.questions||[]).find(q=>q.pid===p.id&&!q.answered);
+  const talkOrAsk=asked?`<button class="primary" data-act="open-q" data-id="${esc(asked.id)}">Answer her<small>free</small></button>`:talk;
   const offer=canClose
     ?`<button class="primary" ${G.ap<1?'disabled':''} data-act="close-rec" data-id="${p.id}" title="Uses every action point you have left this week">Ask for her decision<small>${esc(Coach.staffRead(G,p).label)} · all AP</small></button>`
     :`<button class="primary" ${G.ap<1||issue||p.offered?'disabled':''} data-act="offer" data-id="${p.id}" ${issue?`title="${esc(issue)}"`:''}>${p.offered?'Offered':'Offer'}<small>${money(Core.COSTS.offer.amt)}</small></button>`;
@@ -7763,7 +7969,7 @@ function playerCard(p){
       ${soft?`<p class="warn">Soft commit. ${quiet>=2?`${quiet} weeks without contact — rivals are circling.`:'Check in every couple of weeks or a rival can flip her.'}</p>
         <div class="acts-main"><span></span><button ${G.ap<1?'disabled':''} data-act="checkin" data-id="${p.id}">Check in<small>1 AP</small></button></div>`:''}
       ${closed?'':`<div class="acts">${btn('scout',rp.scout>=3?'Intel':'Scout',rp.scout>=3,'action',rp.scout>=3?'3/3':'')}${btn('call','Call')}${btn('education','Academics')}${btn('visit','Campus',rp.visited,'visit-open',rp.visited?'done':'')}${btn('parent','Home',rp.home||!p.offered,'home-open',rp.home?'done':!p.offered?'offer 1st':'$1.8k')}</div>
-      <div class="acts-main">${talk}${offer}</div>
+      <div class="acts-main">${talkOrAsk}${offer}</div>
       <div class="acts-menus">${pitch}${nil}${promises}</div>`}
       ${tierBtns}
     </div>
@@ -7810,8 +8016,8 @@ function boardHTML(){
       <div class="grp"><span class="lbl">Pos</span>${chip('pos','all','Any')}${['PG','G','Wing','F','C'].map(p=>chip('pos',p,p)).join('')}</div>
       <div class="grp">${chip('view','open','Uncommitted')}${chip('view','all','Everyone')}</div>
     </div>
-    <p class="hint" style="margin:10px 0">${list.length} shown. You can only spend action points on recruits on your Active Board (max ${Coach.BOARD_MAX}).</p>
-    ${list.length?`<ul class="watch">${list.slice(0,150).map(watchRow).join('')}</ul>`:'<p class="empty">Nobody matches.</p>'}`;
+    <p class="hint" style="margin:10px 0">${list.length} shown. The list is the published class plus an under-the-radar pool. You can only spend action points on recruits on your Active Board (max ${Coach.BOARD_MAX}).</p>
+    ${list.length?`<ul class="watch">${list.slice(0,400).map(watchRow).join('')}</ul>`:'<p class="empty">Nobody matches.</p>'}`;
   }else{
     const src=boardTier==='top'?top:boardTier==='portal'?G.portal:boardTier==='class'?mine:act;
     let list=src.slice();
@@ -7970,7 +8176,7 @@ function liveHTML(){
       <section class="lv-main">
         ${courtSVG(m)}
         <p class="lv-cap">${m.log[0]?esc(m.log[0].text):''}</p>
-        ${m.last&&m.last.bd?(b=>`<div class="bd ${m.last.off}"><span class="bdcall">${m.last.off==='us'?'We ran':'They ran'} <b>${esc(Match.PLAYS[b.play].name)}</b> vs <b>${esc((Match.ADJ.cover.opts[b.cov]||[b.cov])[0])}</b></span><span class="bdA s${b.state}"><b>${b.A}</b> ${esc(Match.STATES[b.state][1])}</span>${[['Base',b.B],['Fit',b.P],['Matchup',b.M],['Execution',b.E],['Bounce',b.R],['Adjusted',-b.D]].map(([l,v])=>`<i class="${v>0.3&&l!=='Base'?'up':v<-0.3?'dn':''}">${l} ${l==='Base'?v:sgn(v)}</i>`).join('')}${b.note?`<em>${esc(b.note)}</em>`:''}</div>`)(m.last.bd):''}
+        ${m.last&&m.last.bd?(b=>`<div class="bd ${m.last.off}"><span class="bdcall">${m.last.off==='us'?'We ran':'They ran'} <b>${esc(Match.PLAYS[b.play].name)}</b> vs <b>${esc((Match.ADJ.cover.opts[b.cov]||[b.cov])[0])}</b></span><span class="bdA s${b.state}"><b>${b.A}</b> ${esc(Match.STATES[b.state][1])}</span>${[['Base',b.B],['Fit',b.P],['Matchup',b.M],['Execution',b.E],['Bounce',b.R],['Adjusted',-b.D]].map(([l,v])=>`<i class="${v>0.3&&l!=='Base'?'up':v<-0.3?'dn':''}">${l} ${l==='Base'?v:sgn(v)}</i>`).join('')}${b.guard?`<em>${esc(b.guard)} on the ball</em>`:''}${b.note?`<em>${esc(b.note)}</em>`:''}</div>`)(m.last.bd):''}
         ${m.pause&&!m.done?`<div class="lv-pause"><b>${esc(m.pause)}</b><span>${m.stop&&m.stop.rec?'Everyone gets one breather. ':''}Substitutions are legal now${m.restart?` · ${m.restart.team==='us'?esc(U.name):esc(T.name)} ball, ${esc(m.restart.type)}`:''}.</span></div>`:''}
         ${m.pause==='Halftime'&&!m.done?(hp=>`<section class="lpanel halfp"><h3>Halftime <small>one plan for each end; pick again to change your mind</small></h3>
           <div class="halfcols"><div><h4>Offense</h4>${hp.off.map(o=>`<button class="hplan${hp.chosen.off===o.key?' on':''}" data-act="live-half" data-side="off" data-key="${esc(o.key)}"><b>${esc(o.label)}</b><small>${esc(o.why)}</small></button>`).join('')}</div>
@@ -8000,11 +8206,16 @@ function liveHTML(){
         <section class="lpanel"><h3>Game plan <small>stays until you change it</small></h3>
           <div class="lgrp"><span>Feature</span><div class="chips">${U.on.map(i=>U.p[i]).map(p=>`<button class="chip${U.gp.feature===p.id?' active':''}" data-act="live-plan" data-key="feature" data-id="${esc(p.id)}">${esc(p.name.split(' ').slice(-1)[0])}</button>`).join('')}</div></div>
           <div class="lgrp"><span>Take away</span><div class="chips">${T.on.map(i=>T.p[i]).map(p=>`<button class="chip${U.gp.deny===p.id?' active':''}" data-act="live-plan" data-key="deny" data-id="${esc(p.id)}">${esc(p.name.split(' ').slice(-1)[0])} ${p.st.pts}</button>`).join('')}</div></div>
-          <p class="hint">Feature: she gets more touches. Take away: you load up on one player, and the other four get cleaner looks.</p></section>
+          <p class="hint">Feature: she gets more touches. Take away: you load up on one player, and the other four get cleaner looks.</p>
+          ${T.on.map(i=>T.p[i]).map(op=>{const cur=(U.gp.match||{})[op.id];return `<div class="murow"><b>${esc(op.name.split(' ').slice(-1)[0])}<small>${esc(op.pos)} · ${op.st.pts} pts</small></b><div class="chips">${U.on.map(j=>U.p[j]).map(dp=>`<button class="chip${cur===dp.id?' active':''}" data-act="live-match" data-off="${esc(op.id)}" data-def="${esc(dp.id)}">${esc(dp.name.split(' ').slice(-1)[0])}</button>`).join('')}</div></div>`;}).join('')}
+          <p class="hint">Tap who guards whom. A small on a big gives up the post. A big on a guard is late to the three. A switch or a zone breaks the assignment.</p></section>
         <section class="lpanel"><h3>Sideline adjustments</h3>${groups}<div class="ltogs">${togs}</div>
           ${active.length?`<ul class="lnotes">${active.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="hint">Nothing changed from your base plan. Adjustments stay on until you turn them off.</p>'}</section>
         <section class="lpanel"><h3>Shouts ${U.cd>0?`<small>ready in ${Math.ceil(U.cd)} trips</small>`:''}</h3>
-          <div class="lshouts">${Object.entries(Match.SHOUTS).map(([k,[l,n]])=>`<button class="${sh===k?'on':''}" data-act="live-shout" data-key="${k}" ${U.cd>0||m.done?'disabled':''} title="${esc(n)}">${esc(l)}</button>`).join('')}</div></section>
+          <div class="lshouts">${Object.entries(Match.SHOUTS).map(([k,[l,n]])=>`<button class="${sh===k?'on':''}" data-act="live-shout" data-key="${k}" ${U.cd>0||m.done?'disabled':''} title="${esc(n)}">${esc(l)}</button>`).join('')}</div>
+          <div class="lgrp" style="margin-top:8px"><span>To</span><div class="chips"><button class="chip${!liveWho?' active':''}" data-act="live-who" data-id="">Team</button>${U.on.map(i=>U.p[i]).map(p=>`<button class="chip${liveWho===p.id?' active':''}" data-act="live-who" data-id="${esc(p.id)}">${esc(p.name.split(' ').slice(-1)[0])}</button>`).join('')}</div></div>
+          <div class="lshouts">${Object.entries(Match.PERSONAL).map(([k,[l,n]])=>`<button class="${U.personal&&U.personal.left>0&&U.personal.key===k&&U.personal.id===liveWho?'on':''}" data-act="live-shout" data-key="${k}" data-who="${esc(liveWho)}" ${!liveWho||U.cd>0||m.done?'disabled':''} title="${esc(n)}">${esc(l)}</button>`).join('')}</div>
+          ${U.personal&&U.personal.left>0?`<p class="hint">${esc((U.p.find(p=>p.id===U.personal.id)||{}).name||'She')} has “${esc(Match.PERSONAL[U.personal.key][0])}” for ${U.personal.left} more ${U.personal.side==='opp'?'defensive':'offensive'} trip${U.personal.left===1?'':'s'}.</p>`:''}</section>
         <section class="lpanel feedp"><h3>Staff feed</h3>${m.feed.length?`<ul class="lfeed">${m.feed.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="hint">Nothing from the bench right now.</p>'}</section>
         <section class="lpanel"><h3>On the floor <button class="ghost lauto${m.auto?' on':''}" data-act="live-auto">Auto subs ${m.auto?'on':'off'}</button></h3>
           <div class="seg ltabs">${Object.entries(Match.MODES).map(([k,[l,n]])=>`<button class="${m.mode===k?'active':''}" data-act="live-mode" data-val="${k}" title="${esc(n)}">${esc(l)}</button>`).join('')}</div>
@@ -8959,7 +9170,9 @@ function onClick(e){
       else if(act==='live-half'){Match.setHalf(m,el.dataset.side,el.dataset.key);const keep=m.pause;save();render();return;}
       else if(act==='live-to'){Match.timeout(m);}
       else if(act==='live-adj'){Match.setAdj(m,el.dataset.key,el.dataset.val);}
-      else if(act==='live-shout'){const note=Match.shout(m,el.dataset.key);toast(note);}
+      else if(act==='live-shout'){const note=el.dataset.who?Match.shout(m,el.dataset.key,el.dataset.who):Match.shout(m,el.dataset.key);toast(note);}
+      else if(act==='live-who'){liveWho=el.dataset.id||'';}
+      else if(act==='live-match'){toast(Match.setMatch(m,el.dataset.off,el.dataset.def));}
       else if(act==='live-auto'){m.auto=!m.auto;}
       else if(act==='live-call'){Match.call(m,el.dataset.key);}
       else if(act==='live-tab'){liveTab=el.dataset.val;}
@@ -9018,6 +9231,7 @@ function onClick(e){
   if(act==='checkin')return run(()=>Coach.checkIn(G,el.dataset.id));
   if(act==='action')return run(()=>Coach.act(G,el.dataset.id,el.dataset.kind));
   if(act==='talk')return run(()=>{Core.conversation(G,el.dataset.id);Coach.touch(G,el.dataset.id,.3);});
+  if(act==='open-q')return run(()=>Core.openQuestion(G,el.dataset.id));
   if(act==='answer')return run(()=>Core.answer(G,el.dataset.key));
   if(act==='offer')return run(()=>Coach.offer(G,el.dataset.id));
   if(act==='promise')return run(()=>Core.promise(G,el.dataset.id,el.dataset.kind));

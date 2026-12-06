@@ -3042,7 +3042,11 @@ const DEF={
   'Pack Line':{w:{IDF:.35,IQ:.30,REB:.20,PDF:.15},note:'Walls off the paint. Gives up open threes.'},
   '2-3 Zone':{w:{IDF:.30,REB:.25,IQ:.30,ATH:.15},note:'Protects the rim and hides weak perimeter defenders.'},
   'Full-Court Press':{w:{ATH:.45,PDF:.35,IQ:.20},note:'Turnovers and tempo. Tiring, and beaten by good handles.'},
-  'Switch Everything':{w:{ATH:.30,PDF:.30,IDF:.20,IQ:.20},note:'Kills shooters. Gets bullied inside.'}
+  'Switch Everything':{w:{ATH:.30,PDF:.30,IDF:.20,IQ:.20},note:'Kills shooters. Gets bullied inside.'},
+  'Matchup Zone':{w:{IQ:.45,PDF:.25,ATH:.15,IDF:.15},note:'Man rules until a screen, then a zone. High-IQ teams arrive on time. Late matches give up a three.'},
+  '1-3-1':{w:{IQ:.30,ATH:.25,PDF:.25,IDF:.20},note:'Junk zone. Stalls the post and the lane. Bleeds corner threes and the offensive glass.'},
+  'Box-and-1':{w:{PDF:.40,IQ:.30,ATH:.20,IDF:.10},note:'Face-guard their best player and zone the other four. The other four get clean looks.'},
+  'Blitz':{w:{ATH:.35,PDF:.30,IQ:.25,IDF:.10},note:'Trap the ball screen. Live-ball turnovers and fouls. A late trap is a layup.'}
 };
 /* points the DEFENSE gains against each offense */
 const MATCH={
@@ -3050,7 +3054,11 @@ const MATCH={
   'Pack Line':{'Dribble Drive':2,'Inside-Out':1.5,'Five-Out':-2,'Princeton':-.5},
   '2-3 Zone':{'Dribble Drive':1.5,'Inside-Out':2,'Five-Out':-2.5,'Motion':-.5,'Princeton':.5},
   'Full-Court Press':{'Princeton':2,'Inside-Out':1.5,'Dribble Drive':-2,'Five-Out':-.5},
-  'Switch Everything':{'Five-Out':2,'Motion':1.5,'Inside-Out':-2.5,'Princeton':1}
+  'Switch Everything':{'Five-Out':2,'Motion':1.5,'Inside-Out':-2.5,'Princeton':1},
+  'Matchup Zone':{'Motion':1.5,'Princeton':2,'Five-Out':.5,'Dribble Drive':-.5},
+  '1-3-1':{'Inside-Out':2.5,'Dribble Drive':1,'Princeton':1,'Five-Out':-2.5,'Motion':-1},
+  'Box-and-1':{'Dribble Drive':1.5,'Five-Out':1,'Motion':.5,'Inside-Out':-1,'Princeton':-.5},
+  'Blitz':{'Dribble Drive':2,'Five-Out':1,'Motion':-.5,'Princeton':-1.5,'Inside-Out':-1}
 };
 const PACES={Slow:'Fewer possessions. Rewards IQ, saves legs.',Balanced:'No lean either way.',Fast:'More possessions. Rewards athletes and depth, costs legs.'};
 const vs=(def,off)=>(MATCH[def]||{})[off]||0;
@@ -3415,7 +3423,7 @@ const ARCHES={
 const STOPS=[['practice','Practice with the team'],['film','Film session with you'],['campus','Campus tour'],['nil','NIL / collective meeting'],['dinner','Dinner with the team'],['academic','Academic meeting'],['game','Game-day experience'],['city','City and family time']];
 const BOARD_MAX=25,TOP_MAX=5;
 const RIVAL_MOVES=['hosted her on campus','sent a coach to watch her play','made a home visit','improved their NIL offer','checked in twice this week','brought her to a home game'];
-const CX={'Motion':1,'Five-Out':2,'Inside-Out':1,'Dribble Drive':2,'Princeton':3,'Man-to-Man':1,'Pack Line':1,'2-3 Zone':2,'Full-Court Press':3,'Switch Everything':2};
+const CX={'Motion':1,'Five-Out':2,'Inside-Out':1,'Dribble Drive':2,'Princeton':3,'Man-to-Man':1,'Pack Line':1,'2-3 Zone':2,'Full-Court Press':3,'Switch Everything':2,'Matchup Zone':3,'1-3-1':3,'Box-and-1':2,'Blitz':2};
 const CX_LABEL={1:'Simple',2:'Moderate',3:'Complex'},CX_LEARN={1:1.3,2:1,3:.7},CX_PAY={1:.8,2:1,3:1.35};
 
 function profile(g,p,portal){
@@ -3902,7 +3910,7 @@ const tot=()=>({poss:0,to:0,orb:0,drb:0,fgm:0,fga:0,tpm:0,tpa:0,ftm:0,fta:0,rim:
 /* Sideline adjustments: they stay on until you turn them off. */
 const ADJ={
   tempo:{label:'Tempo',opts:{push:['Push','Faster trips, better looks early, more turnovers, heavier legs.'],normal:['Normal',''],slow:['Slow','Longer trips, fewer turnovers, saves legs.']}},
-  cover:{label:'Coverage',opts:{base:['Base',''],zone:['Zone','Clogs the lane and kills isolation. Gives up threes and the offensive glass.'],switch:['Switch','Takes away threes, gives up mismatches inside.'],drop:['Drop','Protects the rim, concedes pull-up threes.'],hedge:['Hedge','Forces turnovers, tiring, opens the roll.'],ice:['Ice','Pushes the ball to the sideline. More fouls.']}},
+  cover:{label:'Coverage',opts:{base:['Base',''],zone:['Zone','Clogs the lane and kills isolation. Gives up threes and the offensive glass.'],switch:['Switch','Takes away threes, gives up mismatches inside.'],drop:['Drop','Protects the rim, concedes pull-up threes.'],hedge:['Hedge','Forces turnovers, tiring, opens the roll.'],ice:['Ice','Pushes the ball to the sideline. More fouls.'],match:['Matchup','Man until a screen, then a zone. Smart teams are on time. Slow teams give up the three.'],one:['1-3-1','Junk zone. Stalls the post. Corner threes and second chances leak.'],box:['Box-and-1','Face-guard whoever you take away. The other four get clean looks.'],blitz:['Blitz','Trap the ball screen. Turnovers and fouls. A late trap is a layup.']}},
   boards:{label:'Glass',opts:{crash:['Crash','More offensive rebounds, exposed in transition.'],normal:['Normal',''],back:['Get back','Kills their transition, gives up second chances.']}},
   press:{label:'Full-court press',toggle:true,note:'Turnovers and tempo. Burns energy; good handlers beat it for layups.'},
   double:{label:'Double the post',toggle:true,note:'Shuts off the paint, leaves shooters open.'},
@@ -3958,12 +3966,10 @@ function create(g,gm){
   us.to=(RULES[g.rules]||RULES.ncaaw).timeouts;
   if(X&&X.perk(g,'timeout'))us.to+=1;
   if(X&&X.perk(g,'voice'))us.quick=true;
-  if(g.tactics.defense==='2-3 Zone')us.adj.cover='zone';
+  if(SCHEME[g.tactics.defense])us.adj.cover=SCHEME[g.tactics.defense];
   if(g.tactics.pace==='Fast')us.adj.tempo='push';
   if(g.tactics.pace==='Slow')us.adj.tempo='slow';
   if(g.tactics.defense==='Full-Court Press')us.adj.press=true;
-  if(g.tactics.defense==='Switch Everything')us.adj.cover='switch';
-  if(g.tactics.defense==='Pack Line')us.adj.cover='drop';
   const prog=(DATA.programs||[]).find(p=>p.school===gm.opp);
   let theirs=prog?prog.roster.slice().sort((a,b)=>b.ovr-a.ovr).slice(0,9):[];
   if(theirs.length<5){
@@ -3993,8 +3999,10 @@ function create(g,gm){
   if(st.pace==='Fast')them.adj.tempo='push';
   if(st.pace==='Slow')them.adj.tempo='slow';
   if(st.def==='Full-Court Press')them.adj.press=true;
-  if(st.def==='Switch Everything')them.adj.cover='switch';
-  if(st.def==='Pack Line')them.adj.cover='drop';
+  if(SCHEME[st.def])them.adj.cover=SCHEME[st.def];
+  /* a box starts with a name on it, or the sim never face-guards anyone */
+  if(us.adj.cover==='box'){const star=them.p.slice().sort((a,b)=>b.ovr-a.ovr)[0];if(star)us.gp.deny=star.id;}
+  if(them.adj.cover==='box'){const star=us.p.slice().sort((a,b)=>b.ovr-a.ovr)[0];if(star)them.gp.deny=star.id;}
   const seed=(hash(g.school+gm.opp+g.season)^Math.floor(Coach.rand(g)*4294967296))>>>0||7;
   const rules=RULES[g.rules]?g.rules:'ncaaw';
   const m={v:4,ft:null,injMul:(typeof Leg!=='undefined'?Leg.injMult(g):1),rules,per:1,seed,opp:gm.opp,home:!!gm.home,half:1,clock:RULES[rules].len,ot:0,done:false,hist:[],media:{},pause:'',mode:(g.coach&&g.coach.liveMode)||'coach',stop:null,restart:null,canSub:true,runId:0,injOn:!g.injOff,mom:0,us,them,log:[],feed:[],shots:[],last:null,auto:true,run:{side:'',pts:0},trips:0};
@@ -4035,35 +4043,35 @@ const PARITY=5;
 const PLAYS={
   pnr:{name:'High ball screen',short:'ball screen',family:'screen',base:5,clock:[5,8,13],risk:.11,
     roles:[['handler',['PLY','IQ','SHT'],'p'],['screener',['SCR','FIN','ATH'],'i']],fin:[.5,.3],
-    cov:{base:0,switch:-1,drop:1,hedge:0,ice:-1,zone:-2},loc:{three:.34,mid:.2,rim:.46},
+    cov:{base:0,switch:-1,drop:1,hedge:0,ice:-1,zone:-2,match:-.5,one:-.8,box:.2,blitz:-1.6},loc:{three:.34,mid:.2,rim:.46},
     opp:{rim:'roll window',three:'pull-up window',mid:'short roll'},counter:'slip the screen'},
   zoom:{name:'Zoom action',short:'Zoom handoff',family:'handoff',base:5,clock:[4,7,12],risk:.12,
     roles:[['receiver',['SHT','MOV','PLY'],'p'],['handoff hub',['IQ','PLY','SCR'],'i']],fin:[.6,.2],
-    cov:{base:1,switch:-2,drop:1,hedge:-1,ice:0,zone:-1},loc:{three:.46,mid:.22,rim:.32},
+    cov:{base:1,switch:-2,drop:1,hedge:-1,ice:0,zone:-1,match:-.4,one:1.1,box:.4,blitz:-1.1},loc:{three:.46,mid:.22,rim:.32},
     opp:{rim:'driving lane',three:'catch-and-shoot three',mid:'pull-up window'},counter:'keep and backdoor'},
   iso:{name:'Isolation',short:'isolation',family:'iso',base:5,clock:[4,6,9],risk:.09,
     roles:[['scorer',['FIN','ATH','PLY'],'p']],fin:[.85],
-    cov:{base:0,switch:2,drop:0,hedge:0,ice:0,zone:-3},loc:{three:.22,mid:.3,rim:.48},
+    cov:{base:0,switch:2,drop:0,hedge:0,ice:0,zone:-3,match:.3,one:-1.4,box:-.3,blitz:.4},loc:{three:.22,mid:.3,rim:.48},
     opp:{rim:'driving lane',three:'step-back three',mid:'pull-up window'},counter:'hunt the mismatch'},
   post:{name:'Post entry',short:'post touch',family:'post',base:5,clock:[5,8,12],risk:.13,
     roles:[['post',['FIN','REB','IQ'],'i'],['feeder',['PLY','IQ','SHT'],'p']],fin:[.7,.12],
-    cov:{base:1,switch:2,drop:0,hedge:0,ice:0,zone:-1},loc:{three:.14,mid:.16,rim:.7},
+    cov:{base:1,switch:2,drop:0,hedge:0,ice:0,zone:-1,match:0,one:-2.2,box:.3,blitz:.2},loc:{three:.14,mid:.16,rim:.7},
     opp:{rim:'post mismatch',three:'inside-out three',mid:'turnaround'},counter:'pass out of the double'},
   spot:{name:'Drive and kick',short:'drive-and-kick',family:'spot',base:5,clock:[4,7,11],risk:.12,
     roles:[['driver',['ATH','PLY','FIN'],'p'],['shooter',['SHT','MOV','SHT'],'p'],['corner shooter',['SHT','SHT','SDI'],'p']],fin:[.34,.3,.26],
-    cov:{base:0,switch:-1,drop:-1,hedge:1,ice:0,zone:1},loc:{three:.52,mid:.1,rim:.38},
+    cov:{base:0,switch:-1,drop:-1,hedge:1,ice:0,zone:1,match:.2,one:1.7,box:.7,blitz:1.3},loc:{three:.52,mid:.1,rim:.38},
     opp:{rim:'driving lane',three:'corner three',mid:'floater'},counter:'attack the closeout'},
   horns:{name:'Horns / elbow',short:'elbow action',family:'elbow',base:5,clock:[6,9,14],risk:.13,
     roles:[['elbow hub',['IQ','PLY','SHT'],'i'],['cutter',['ATH','FIN','IQ'],'p'],['shooter',['SHT','SHT','IQ'],'p']],fin:[.26,.36,.3],
-    cov:{base:1,switch:0,drop:0,hedge:1,ice:1,zone:0},loc:{three:.36,mid:.22,rim:.42},
+    cov:{base:1,switch:0,drop:0,hedge:1,ice:1,zone:0,match:-.3,one:.5,box:.3,blitz:.2},loc:{three:.36,mid:.22,rim:.42},
     opp:{rim:'backdoor cut',three:'open catch-and-shoot',mid:'elbow jumper'},counter:'reverse and rescreen'},
   motion:{name:'Motion cutting',short:'motion',family:'motion',base:5,clock:[7,10,15],risk:.14,
     roles:[['passer',['IQ','PLY','IQ'],'p'],['cutter',['MOV','FIN','ATH'],'p'],['shooter',['SHT','MOV','SHT'],'p'],['screener',['SCR','IQ','REB'],'i']],fin:[.14,.32,.3,.18],
-    cov:{base:0,switch:-2,drop:1,hedge:1,ice:0,zone:-1},loc:{three:.38,mid:.18,rim:.44},
+    cov:{base:0,switch:-2,drop:1,hedge:1,ice:0,zone:-1,match:-.7,one:.5,box:.5,blitz:.9},loc:{three:.38,mid:.18,rim:.44},
     opp:{rim:'backdoor cut',three:'open catch-and-shoot',mid:'curl jumper'},counter:'slip the switch'},
   trans:{name:'Transition',short:'the break',family:'transition',base:9,clock:[3,5,7],risk:.1,
     roles:[['pusher',['ATH','PLY','FIN'],'p'],['runner',['ATH','FIN','SHT'],'p']],fin:[.5,.42],
-    cov:{base:0,switch:0,drop:0,hedge:0,ice:0,zone:0},loc:{three:.26,mid:.04,rim:.7},
+    cov:{base:0,switch:0,drop:0,hedge:0,ice:0,zone:0,match:0,one:.4,box:.2,blitz:.6},loc:{three:.26,mid:.04,rim:.7},
     opp:{rim:'transition layup',three:'trail three',mid:'pull-up'},counter:''}
 };
 const CALLS=['pnr','zoom','iso','post','spot','horns','motion'];
@@ -4095,7 +4103,8 @@ function checkBook(b,off){
   return b;
 }
 const repsUsed=b=>CALLS.reduce((s,k)=>s+(b.reps[k]||0),0);
-const covOf=T=>T.adj.cover==='base'&&T.sys.def==='2-3 Zone'?'zone':T.adj.cover;
+const SCHEME={'2-3 Zone':'zone','Pack Line':'drop','Switch Everything':'switch','Matchup Zone':'match','1-3-1':'one','Box-and-1':'box','Blitz':'blitz'};
+const covOf=T=>T.adj.cover==='base'?(SCHEME[T.sys.def]||'base'):T.adj.cover;
 function cast(m,of,play,feat){
   /* fill each role with a different player; better fits usually win the job */
   const used=new Set(),out=[];
@@ -4187,7 +4196,7 @@ function possession(m){
     const dScore=.6*(lead.kind==='i'?eff(ld,'IDF'):(eff(ld,'PDF')+eff(ld,'LAT'))/2)+.4*help;
     /* workload is charged to the people doing the work, once per action */
     work(lead.p,.5+(pressEff?.3:0));for(const c of crew)if(c!==lead)work(c.p,.24);
-    work(ld,.4+(cov==='hedge'?.3:cov==='switch'?.1:0));
+    work(ld,.4+(cov==='hedge'?.3:cov==='switch'?.1:cov==='blitz'?.5:cov==='one'?.16:0));
     if(key==='trans'){for(const p of of)work(p,.2);for(const p of df)work(p,.22);}
     let M=(play.cov[cov]||0)+clamp((lead.score-dScore)/30,-2.5,2.5)+(O.edge-D.edge)*.07+m.mom*(side==='us'?.12:-.12);
     if(D.adj.double)M+=key==='post'?-3:1;
@@ -4197,6 +4206,10 @@ function possession(m){
     if(dsh==='lock')M-=.6;
     if(sh==='attack'&&play.loc.rim>.4)M+=.6;
     if(key==='trans')M+=D.adj.boards==='back'?-2:O.adj.tempo==='push'?1:0;
+    /* advanced schemes: the hole is the point */
+    if(cov==='match')M-=clamp((dIQ-70)/16,-1.5,1.5);
+    if(cov==='box'){if(D.gp.deny)M+=lead.p.id===D.gp.deny?-1.7:.3;else M+=.55;}
+    if(cov==='blitz'&&(key==='pnr'||key==='zoom'))M+=rnd(m)<.42?1.6:-1.4;
     M=clamp(M,-5,5);
     /* 4. execution */
     const en=avg(crew,c=>c.p.en);
@@ -4244,7 +4257,7 @@ function possession(m){
     const cs=D.cv[cov]=D.cv[cov]||{n:0,pts:0};cs.n+=1;
     const score=n=>{fs.pts+=n;cs.pts+=n;};
     /* 7. turnover risk rides on the state */
-    let pTO=[.19,.088,.055,.04,.03][st]+(play.risk-.11)+(pressure-handle)*.0012+(O.adj.tempo==='push'?.012:O.adj.tempo==='slow'?-.012:0)+(D.adj.cover==='hedge'?.02:0)+(sh==='settle'?-.03:0)+(dsh==='lock'?.012:0)+(book.risk==='threes'?.01:book.risk==='safe'?-.012:0)+(note==='counter botched'?.06:0);
+    let pTO=[.19,.088,.055,.04,.03][st]+(play.risk-.11)+(pressure-handle)*.0012+(O.adj.tempo==='push'?.012:O.adj.tempo==='slow'?-.012:0)+(cov==='hedge'?.02:cov==='blitz'?.034:0)+(cov==='match'&&dIQ>=74?-.01:0)+(sh==='settle'?-.03:0)+(dsh==='lock'?.012:0)+(book.risk==='threes'?.01:book.risk==='safe'?-.012:0)+(note==='counter botched'?.06:0);
     if(rnd(m)<clamp(pTO,.02,.42)){fs.to+=1;turnover(pickW(m,crew.map(c=>c.p),p=>130-eff(p,'PLY')),st===0?' as the play breaks down':'');return;}
     /* 8. decision: take it, or keep working */
     const left=30-time;
@@ -4268,12 +4281,12 @@ function possession(m){
       if(!pick){const rest=of.filter(p=>!crew.some(c=>c.p===p));pick=rest.length?pickW(m,rest,p=>Math.exp((eff(p,'SHT')-70)/9)):crew[0].p;}
       if(O.hot&&rnd(m)<.1){const h=of.find(p=>p.id===O.hot);if(h)pick=h;}
       if(O.gp.feature&&rnd(m)<.2){const h=of.find(p=>p.id===O.gp.feature);if(h)pick=h;}
-      if(D.gp.deny&&pick.id===D.gp.deny&&rnd(m)<.4){const alt=of.filter(p=>p.id!==D.gp.deny);if(alt.length)pick=pickW(m,alt,p=>Math.exp((p.ovr-70)/12));}
+      if(D.gp.deny&&pick.id===D.gp.deny&&rnd(m)<(cov==='box'?.78:.4)){const alt=of.filter(p=>p.id!==D.gp.deny);if(alt.length)pick=pickW(m,alt,p=>Math.exp((p.ovr-70)/12));}
       shooter=pick;si=of.indexOf(shooter);
     }
     const def=df[Math.min(si,df.length-1)];
-    const w3=play.loc.three*ready3(eff(shooter,'SHT'),left)*(book.risk==='threes'?1.3:book.risk==='safe'?.9:1)*(cov==='zone'?1.3:cov==='drop'?1.15:cov==='switch'?.8:1)*(D.adj.double?1.25:1);
-    const wR=play.loc.rim*Math.exp((eff(shooter,'FIN')-72)/10)*(sh==='attack'?1.35:1)*(cov==='zone'?.75:1)*(D.adj.double?.75:1)*(st>=3?1.2:1);
+    const w3=play.loc.three*ready3(eff(shooter,'SHT'),left)*(book.risk==='threes'?1.3:book.risk==='safe'?.9:1)*(cov==='zone'?1.3:cov==='drop'?1.15:cov==='switch'?.8:cov==='one'?1.55:cov==='box'&&shooter.id!==D.gp.deny?1.22:cov==='match'?(dIQ>=73?.82:1.25):cov==='blitz'?1.12:1)*(D.adj.double?1.25:1);
+    const wR=play.loc.rim*Math.exp((eff(shooter,'FIN')-72)/10)*(sh==='attack'?1.35:1)*(cov==='zone'?.75:cov==='one'?.6:cov==='blitz'&&(key==='pnr'||key==='zoom')?1.3:1)*(D.adj.double?.75:1)*(st>=3?1.2:1);
     const wM=play.loc.mid*(st<=1?1.9:1)*(book.risk==='threes'?.6:1);
     const rr=rnd(m)*(w3+wR+wM),type=rr<w3?'three':rr<w3+wR?'rim':'mid';
     const rimD=avg(df,p=>eff(p,'IDF')*(ORDER[p.pos]>=3?1.5:.7))/1.02;
@@ -4281,8 +4294,9 @@ function possession(m){
     const guard=type==='rim'?(rimD*.6+eff(def,'IDF')*.4):eff(def,'PDF');
     const contest=clamp(80-A*4.2+(rnd(m)-.5)*14,4,96);
     let p=(type==='three'?.318:type==='mid'?.365:.525)+(skill-guard)*K-(contest-50)*(type==='rim'?.0034:.0026)+(O.edge-D.edge)*K;
-    if(type==='three')p+=(cov==='switch'?-.02:cov==='drop'?.015:cov==='ice'?-.01:0);
-    if(type==='rim')p+=(cov==='drop'?-.025:cov==='switch'?.015:cov==='zone'?-.02:0)+(pressEff&&key==='trans'?.03:0);
+    if(type==='three')p+=(cov==='switch'?-.02:cov==='drop'?.015:cov==='ice'?-.01:cov==='one'?.03:cov==='match'?(dIQ>=73?-.018:.022):0);
+    if(type==='rim')p+=(cov==='drop'?-.025:cov==='switch'?.015:cov==='zone'?-.02:cov==='one'?-.03:cov==='blitz'?.02:0)+(pressEff&&key==='trans'?.03:0);
+    if(cov==='box'&&D.gp.deny){if(shooter.id===D.gp.deny)p-=.08;else if(type==='three')p+=.01;}
     if(D.adj.boards==='crash')p+=.01;
     last.type=type;last.shooter=si;bd.opp=play.opp[type];bd.contest=Math.round(contest);bd.xp=r1(clamp(p,.05,.92)*(type==='three'?3:2));
     const ang=(rnd(m)-.5)*Math.PI*.95,rad=type==='three'?232+rnd(m)*22:type==='mid'?105+rnd(m)*70:16+rnd(m)*42;
@@ -4290,13 +4304,13 @@ function possession(m){
     const tag=st>=3?` (${bd.opp})`:'';
     const foulTag=q=>q.pf>=5?' (fouled out)':q.pf===4?' (4th foul)':'';
     /* a set-defense drive can be a charge: turnover, not a shot */
-    if(type==='rim'&&key!=='trans'&&rnd(m)<clamp(.028+(eff(def,'DDI')-eff(shooter,'ATH'))*.0018+(cov==='drop'?.015:0),.012,.09)){
+    if(type==='rim'&&key!=='trans'&&rnd(m)<clamp(.028+(eff(def,'DDI')-eff(shooter,'ATH'))*.0018+(cov==='drop'?.015:cov==='one'?.012:0),.012,.09)){
       spend();
       shooter.pf+=1;O.tf+=1;shooter.st.to+=1;O.t.to+=1;last.to=true;last.dead=true;fs.to+=1;
       say(m,other,`Charge. ${shooter.name} barrels into ${def.name}${foulTag(shooter)}.`);
       momentum(m,other,.3);m.ball=other;return;
     }
-    const pF=((type==='rim'?.115+contest*.0011:.024+contest*.0003)*(1+(72-def.a.DDI)/160))+(sh==='attack'?.035:0)+(cov==='ice'?.012:0)+(D.adj.press?.01:0);
+    const pF=((type==='rim'?.115+contest*.0011:.024+contest*.0003)*(1+(72-def.a.DDI)/160))+(sh==='attack'?.035:0)+(cov==='ice'?.012:cov==='blitz'?.024:cov==='one'?.008:0)+(D.adj.press?.01:0);
     const foulRoll=rnd(m);
     if(foulRoll<pF){
       spend();
@@ -4360,7 +4374,7 @@ function possession(m){
       m.ball=other;return;
     }
     /* rebound */
-    let pOR=.285+(avg(of,x=>eff(x,'REB'))-avg(df,x=>eff(x,'REB')))*.002+(O.adj.boards==='crash'?.07:O.adj.boards==='back'?-.06:0)+(dsh==='boxout'?-.08:0)+(cov==='zone'?.035:0);
+    let pOR=.285+(avg(of,x=>eff(x,'REB'))-avg(df,x=>eff(x,'REB')))*.002+(O.adj.boards==='crash'?.07:O.adj.boards==='back'?-.06:0)+(dsh==='boxout'?-.08:0)+(cov==='zone'?.035:cov==='one'?.085:cov==='box'?.02:0);
     tries+=1;
     if(rnd(m)<clamp(pOR,.1,.5)&&tries<3&&m.clock-time>0){
       const rb=pickW(m,of,x=>Math.exp((eff(x,'REB')-65)/30));rb.st.reb+=1;O.t.orb+=1;last.orb=(last.orb||0)+1;
@@ -4828,6 +4842,10 @@ function staffFeed(m){
   {const w=lineupNotes(of,floor(T)).filter(d=>d.level==='weak')[0];if(w)out.push(w.text);}
   {const dg=diag(m);if(dg.tip)out.push(dg.tip);}
   if(U.adj.press&&avg(of,p=>p.en)<62)out.push('The press is wearing us out. Call it off.');
+  if(U.adj.cover==='box'&&!U.gp.deny)out.push('Box-and-1 with nobody named. Take away their best player, or this is just a soft zone.');
+  if(U.adj.cover==='blitz'&&avg(of,p=>p.en)<64)out.push('The blitz is fouling and tiring us. Drop it unless the ball screen is killing you.');
+  if((U.adj.cover==='one'||U.adj.cover==='zone')&&T.t.tpa>=8&&T.t.tpm/T.t.tpa>=.38)out.push('They are shooting it over the zone. Switch it or match up.');
+  if(U.adj.cover==='match'&&avg(of,p=>p.a.IQ)<68)out.push('The matchup is late. This group is not sharp enough — go back to man or pack.');
   if(finalPeriod(m)&&m.clock<90&&U.score<T.score&&T.score-U.score<=9&&!U.adj.foul)out.push('We are out of time. Foul to extend.');
   if(U.t.orb<T.t.orb-4&&U.adj.boards!=='crash')out.push('They are beating us on the glass. Box out or crash.');
   if(m.mom<=-3&&!(U.shout&&U.shout.left>0))out.push('Body language is bad. A shout would help.');

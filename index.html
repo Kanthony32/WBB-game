@@ -938,6 +938,11 @@ table.boxt td:not(:first-child),table.boxt th:not(:first-child){text-align:right
 .days li.now{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--bg-2));opacity:1}.days li.now span{color:var(--gold)}
 .days li.game b{color:var(--team-2)}
 .daycard,.retcard{grid-column:1/-1}
+.dayclock{font:800 26px/1 var(--display);letter-spacing:.01em;margin:2px 0 0}
+.daywhen{margin:4px 0 0;color:var(--muted);font-size:13px}
+.inbox.morning{margin-top:12px}
+.inbox.morning li p{margin:0;color:var(--ink-2);line-height:1.4}
+.inbox.morning button{margin-top:8px}
 .retlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
 .retlist li{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:12px}
 .rhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.rhead b{font:700 16px var(--display)}.rhead small{color:var(--muted);font-size:12px;flex:1}
@@ -5642,6 +5647,16 @@ function plan(g){
   const def=game?['practice','film','recover','practice','recruit']:['practice','recruit','skill','team','recover','practice'];
   return DAYS.map((d,i)=>({day:d,i,type:i===6?'off':(i===5&&game)?'game':'pick',done:c.log[i]||null,def:def[i]||null,now:i===c.day}));
 }
+function dayResult(g,key){
+  const fam=g.coach.fam,c=g.pg.cal,ng=typeof Coach!=='undefined'?Coach.nextGame(g):null;
+  if(key==='practice')return `Practice worked both ends: offense ${Math.round(fam.off)}, defense ${Math.round(fam.def)}. Legs will be heavier tonight.`;
+  if(key==='film')return ng?`Film on ${ng.opp}, session ${c.film} of 2. The staff will recognise their sets sooner.`:`Film session ${c.film} of 2. No opponent on the sheet yet, so it went to your own sets.`;
+  if(key==='recover')return 'Recovery day. The training room sent everyone home with fresher legs.';
+  if(key==='recruit')return `The afternoon went to the phone. You have ${g.ap} action point${g.ap===1?'':'s'} to spend before tonight.`;
+  if(key==='team')return `No basketball today, just the team. Chemistry is ${Math.round(g.chemistry)}, and the room is a little lighter.`;
+  if(key==='skill')return 'The four youngest stayed after practice. The gains are small, and they stick.';
+  return '';
+}
 function doDay(g,key){
   const c=ensure(g).cal,p=plan(g)[c.day];
   if(!p||p.type!=='pick')throw Error('Nothing to schedule today.');
@@ -5655,6 +5670,7 @@ function doDay(g,key){
   if(key==='recruit')g.ap+=1;
   if(key==='team'){for(const x of g.roster)x.morale=clamp((x.morale??70)+2,0,100);g.chemistry=clamp(g.chemistry+1,0,100);}
   if(key==='skill'){const ord={FR:0,SO:1,JR:2,SR:3};g.roster.filter(x=>!x.injured).sort((a,b)=>(ord[a.cls]??2)-(ord[b.cls]??2)||b.pot-a.pot).slice(0,4).forEach(x=>{x.xp=(x.xp||0)+.22*devMult(g);});}
+  c.note=dayResult(g,key);
   return a.label;
 }
 /* the staff runs whatever you left unscheduled */
@@ -5670,6 +5686,42 @@ function finishDays(g){
   }
 }
 function skipDay(g){const c=ensure(g).cal,p=plan(g)[c.day];if(p&&p.type!=='pick'&&c.day<6){c.log[c.day]=p.type;c.day+=1;}}
+/* the morning the hub opens on: a date, a clock, and yesterday's result */
+function morning(g){
+  const c=ensure(g).cal,y=Core.seasonYear(g);
+  const start=new Date(Date.UTC(y,9,5));
+  start.setUTCDate(start.getUTCDate()-((start.getUTCDay()+6)%7));
+  const t=new Date(start);t.setUTCDate(t.getUTCDate()+(g.week-1)*7+(c.day||0));
+  const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const DAYFULL=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  const p=plan(g)[c.day];
+  const time=!p||p.type==='off'?'9:00 a.m.':p.type==='game'?'9:00 a.m.':'7:00 a.m.';
+  return {day:DAYS[c.day]||'Mon',full:DAYFULL[c.day]||'Monday',date:`${months[t.getUTCMonth()]} ${t.getUTCDate()}`,year:t.getUTCFullYear(),time,phase:Core.phase(g),note:c.note||''};
+}
+/* two or three notes that can still change the day. Quiet mornings stay quiet. */
+function inbox(g){
+  ensure(g);
+  const items=[];
+  const qs=(g.questions||[]).filter(q=>!q.answered);
+  if(qs.length)items.push({k:'rec',who:qs[0].name,text:`${qs[0].name} texted overnight. She is waiting on an answer, and it does not cost an action point.`,act:'open-q',id:qs[0].id});
+  const md=g.pg.media;
+  if(md&&md.season===g.season&&md.q&&!md.q.answered)items.push({k:'media',who:'Local desk',text:`The local desk wants a quote: ${md.q.text}`,act:'tab',tab:'media'});
+  const hurt=(g.roster||[]).filter(p=>p.injured);
+  const low=(g.roster||[]).filter(p=>!p.injured&&(p.morale??70)<62).sort((a,b)=>(a.morale??70)-(b.morale??70));
+  const tired=(g.roster||[]).filter(p=>!p.injured&&(p.fatigue||0)>=45).sort((a,b)=>(b.fatigue||0)-(a.fatigue||0));
+  if(hurt.length)items.push({k:'player',who:hurt[0].name,text:`${hurt[0].name} is in the training room, out about ${hurt[0].injuredWeeks} week${hurt[0].injuredWeeks===1?'':'s'}. Do not count on her today.`,act:'tab',tab:'roster'});
+  else if(low.length)items.push({k:'player',who:low[0].name,text:`${low[0].name} is quiet. Morale is ${Math.round(low[0].morale)}. A real role would land better than another hard practice.`,act:'tab',tab:'roster'});
+  else if(tired.length)items.push({k:'player',who:tired[0].name,text:`${tired[0].name}'s legs are heavy, fatigue ${Math.round(tired[0].fatigue)}. Recovery today gives her more than another practice.`,act:'tab',tab:'tactics'});
+  if(items.length<3){
+    const ng=typeof Coach!=='undefined'?Coach.nextGame(g):null,def=asst(g,'def'),rec=asst(g,'rec');
+    if(ng&&g.week<=20&&def){
+      let tip='';
+      try{tip=(Coach.scout(g,ng.opp).tips||[])[0]||'';}catch(e){tip='';}
+      if(tip)items.push({k:'staff',who:def.name,text:`${def.name} left a note on ${ng.opp}. ${tip}`,act:'tab',tab:'tactics'});
+    }else if(rec&&qs.length)items.push({k:'staff',who:rec.name,text:`${rec.name}: ${qs.length} recruit${qs.length===1?' is':'s are'} waiting on a text. Answer before the week gets away.`,act:'tab',tab:'board'});
+  }
+  return items.slice(0,3);
+}
 
 /* ---------------- league, bracketology, Selection Sunday ---------------- */
 const progs=()=>DATA.programs||[];
@@ -6180,7 +6232,7 @@ function qa(g){
 
 return {polls,rankOf,security,period,calendar,PRESS,press,high,qa,mediaWeek,
   BG,TREE,ROLES,REGIONS,DAYS,ACTS,PITCH,ASKS,RGN,need,ensure,perk,asst,create,gain,canLearn,learn,detail,ddetail,filmBonus,devMult,closeBonus,plan,doDay,finishDays,skipDay,hasGame,
-  resume,project,confField,select,retPitch,NC,SITES,PLANS,deal,setGame,setSite,ncPool,autofill,slateSummary,ncSlots,canEdit,siteOf,nilCost,matchOffer,letGo,hire,payroll,takeJob,seasonEnd,newSeason,week,tourneyXp,regionOfState,salary};
+  resume,project,confField,select,retPitch,NC,SITES,PLANS,deal,setGame,setSite,ncPool,autofill,slateSummary,ncSlots,canEdit,siteOf,nilCost,matchOffer,letGo,hire,payroll,takeJob,seasonEnd,newSeason,week,tourneyXp,regionOfState,salary,morning,inbox};
 })();
 </script>
 <!-- world.js -->
@@ -7565,11 +7617,11 @@ function headerHTML(){
   return `<header class="top"><span class="top-mono" aria-hidden="true">${esc(initials(G.school))}</span><div class="top-grid">
     <div class="id">${crest(G.school,true)}
       <div style="min-width:0"><h1>${esc(G.school)}</h1>
-      <p class="meta"><span class="phase${live?' live':''}">${esc(ph)}</span><span>${esc(G.manager)}</span><span>${esc(Core.seasonLabel(G))}</span>${G.career==='asst'?'<span class="badge">Assistant</span>':''}<span>Week ${G.week}/${Sim.WEEKS}</span><b>${G.record.w}–${G.record.l}</b></p></div>
+      <p class="meta"><span class="phase${live?' live':''}">${esc(ph)}</span><span>${esc(G.manager)}</span><span>${esc(Core.seasonLabel(G))}</span>${G.career==='asst'?'<span class="badge">Assistant</span>':''}<span>${esc(Prog.morning(G).day)} ${esc(Prog.morning(G).time)}</span><span>Week ${G.week}/${Sim.WEEKS}</span><b>${G.record.w}–${G.record.l}</b></p></div>
     </div>
     <div class="controls">
       ${waiting?`<button class="primary" data-act="game">${Sim.pendingGame(G)?'Sim next game ▸':'Continue ▸'}</button>${Sim.pendingGame(G)&&G.career!=='asst'?'<button class="livebtn" data-act="t-live">● Coach it live</button>':''}`
-        :`<button class="primary" data-act="week" ${G.week>=Sim.WEEKS?'disabled':''}>Advance week ▸</button>`}
+        :`<button class="${(G.pg&&Prog.plan(G)[G.pg.cal.day]&&Prog.plan(G)[G.pg.cal.day].type==='pick')?'':'primary'}" data-act="week" ${G.week>=Sim.WEEKS?'disabled':''}>${(G.pg&&Prog.plan(G)[G.pg.cal.day]&&Prog.plan(G)[G.pg.cal.day].type==='game')?'Sim the game ▸':(G.pg&&Prog.plan(G)[G.pg.cal.day]&&Prog.plan(G)[G.pg.cal.day].type==='pick')?'Finish the week':'Next week ▸'}</button>`}
       ${canCoachLive()?`<button class="livebtn" data-act="live-start">● Coach it live</button>`:''}
       <button data-act="sim" ${G.week>=24?'disabled':''}>Sim to offseason</button>
       <button data-act="rollover" ${canRoll?'':'disabled'} title="${canRoll?'Close the season':'Available from week 23'}">Next season</button>
@@ -8325,13 +8377,18 @@ function creatorHTML(){
 function dayCard(){
   const pg=PGS(),c=pg.cal,pl=Prog.plan(G),today=pl[c.day];
   if(G.week>=Sim.WEEKS||Sim.queuedTournament(G))return '';
+  const mo=Prog.morning(G),box=Prog.inbox(G);
   const lab=p=>p.done?(Prog.ACTS[p.done]?Prog.ACTS[p.done].label:p.done==='game'?'Game':'Off'):p.type==='game'?'Game day':p.type==='off'?'Off day':'—';
+  const mail=box.length?`<ul class="inbox morning">${box.map(it=>`<li><span class="when">${esc(it.who)}</span><p>${esc(it.text)}</p>${it.act==='open-q'?`<button class="ghost" data-act="open-q" data-id="${esc(it.id)}">Answer her</button>`:it.act==='tab'?`<button class="ghost" data-act="tab" data-tab="${esc(it.tab)}">Open</button>`:''}</li>`).join('')}</ul>`:`<p class="meta">Quiet morning. Nothing in the inbox that cannot wait.</p>`;
   let body='';
-  if(!today||today.type==='off')body=`<p class="meta">The week is planned. Advance when you are ready.</p><div class="row"><button class="primary" data-act="week">Advance week ▸</button></div>`;
-  else if(today.type==='game')body=`<p class="meta">Game day${c.film?` · film prep level ${c.film}`:''}.</p><div class="row">${canCoachLive()?`<button class="primary" data-act="live-start">Coach it live ▸</button>`:''}<button data-act="week">Sim the game ▸</button></div>`;
-  else body=`<p class="meta"><b>${today.day}.</b> Pick what the program does today. Anything you leave, your staff schedules.</p>
-    <div class="acts">${Object.entries(Prog.ACTS).map(([k,a])=>{const full=a.max&&(c.n[k]||0)>=a.max;return `<button data-act="day" data-key="${k}" ${full?'disabled':''} title="${esc(a.note)}"><b>${esc(a.label)}</b><small>${esc(a.note)}</small></button>`;}).join('')}</div>`;
-  return `<article class="card daycard reveal"><header><h2>This week, day by day</h2><span class="badge">${G.ap} AP</span></header>
+  if(!today||today.type==='off')body=`<p class="meta">Sunday off. The week is in the books.</p><div class="row"><button class="primary" data-act="week">Continue to Monday ▸</button></div>`;
+  else if(today.type==='game')body=`<p class="meta">Game day${c.film?` · film prep ${c.film} of 2`:''}. Tip is tonight. The week closes after the game.</p><div class="row">${canCoachLive()?`<button class="primary" data-act="live-start">Coach it live ▸</button>`:''}<button data-act="week">Sim the game ▸</button></div>`;
+  else body=`<p class="meta">Pick what the program does today. Tomorrow morning opens when you do. Anything you leave, the staff will run.</p>
+    <div class="acts">${Object.entries(Prog.ACTS).map(([k,a])=>{const full=a.max&&(c.n[k]||0)>=a.max;return `<button data-act="day" data-key="${k}" ${full?'disabled':''} title="${esc(a.note)}"><b>${esc(a.label)}</b><small>${esc(a.note)}</small></button>`;}).join('')}</div>
+    <div class="row"><button class="ghost" data-act="week">Staff, finish the week</button></div>`;
+  return `<article class="card daycard reveal"><header><div><p class="kicker">${esc(mo.phase)} · ${esc(mo.date)}</p><h2 class="dayclock">${esc(mo.full)}, ${esc(mo.time)}</h2></div><span class="badge">${G.ap} AP</span></header>
+    ${mo.note?`<p class="whyline">${esc(mo.note)}</p>`:''}
+    ${mail}
     <ol class="days">${pl.map(p=>`<li class="${p.now?'now':''}${p.done?' done':''} ${p.type}"><span>${p.day}</span><b>${esc(lab(p))}</b></li>`).join('')}</ol>${body}</article>`;
 }
 function pendingCard(){
@@ -9073,7 +9130,7 @@ function onClick(e){
   if(act==='cc-diff'){const n=$('#cc-name');if(n)G.manager=n.value||G.manager;ccDiff=el.dataset.key;render();return;}
   if(act==='cc-focus'){const n=$('#cc-name');if(n)G.manager=n.value||G.manager;ccFocus=el.dataset.key;render();return;}
   if(act==='cc-go'){const n=$('#cc-name');return run(()=>{Prog.create(G,(n&&n.value)||G.manager||'Coach',ccBg);Leg.setDiff(G,ccDiff);if(G.career==='asst'&&!G.asst)Leg.asstStart(G,ccFocus);},G.career==='asst'?'You are on the staff. Earn the rating; the offers follow.':'Your staff is waiting on the practice floor.');}
-  if(act==='day'){try{const l=Prog.doDay(G,el.dataset.key);save();render();toast(`${l}: done.`);}catch(e){toast(e.message,true);}return;}
+  if(act==='day'){try{Prog.doDay(G,el.dataset.key);save();render();scrollTo({top:0});}catch(e){toast(e.message,true);}return;}
   if(act==='ret'){try{const msg=Prog.retPitch(G,el.dataset.id,el.dataset.key);save();render();toast(msg);}catch(e){toast(e.message,true);}return;}
   if(act==='skill')return run(()=>Prog.learn(G,el.dataset.key),'Skill learned.');
   if(act==='asst-match'){try{const msg=Prog.matchOffer(G,el.dataset.id);save();render();toast(msg);}catch(e){toast(e.message,true);}return;}

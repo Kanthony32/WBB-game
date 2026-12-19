@@ -1097,7 +1097,7 @@ a.btn.primary{background:#c8202e;color:#fff}
 </style>
 </head>
 <body>
-<div id="app"></div>
+<div id="app"><div style="min-height:100svh;display:grid;place-items:center;text-align:center;padding:32px 20px"><div><p class="kicker">Women's college basketball</p><h1 style="font-size:clamp(64px,16vw,120px);line-height:.84;text-transform:uppercase;margin:12px 0">Program<br><span style="color:#f5b72e">Builder</span></h1><p class="meta">Opening the gym…</p></div></div></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <!-- real-data.js -->
 <script>
@@ -3325,7 +3325,7 @@ function styleOf(school){
   if(styleCache.has(school))return styleCache.get(school);
   const prog=(DATA.programs||[]).find(p=>p.school===school);
   let out={off:'Motion',def:'Man-to-Man',pace:'Balanced',man:'Standard',top:[]};
-  if(prog&&prog.roster.length){
+  if(prog&&Array.isArray(prog.roster)&&prog.roster.length){
     const eight=prog.roster.slice().sort((a,b)=>b.ovr-a.ovr).slice(0,8).map((p,i)=>({p:prime({...p}),w:i<5?1:.25}));
     const v=vector(eight),f=fits(v.D);
     const best=o=>Object.entries(o).sort((a,b)=>b[1]-a[1])[0][0];
@@ -8795,7 +8795,10 @@ function creatorHTML(){
 function dayCard(){
   const pg=PGS(),c=pg.cal,pl=Prog.plan(G),today=pl[c.day];
   if(G.week>=Sim.WEEKS||Sim.queuedTournament(G))return '';
-  const mo=Prog.morning(G),meet=Prog.meeting(G),box=meet?[]:Prog.inbox(G);
+  const mo=Prog.morning(G);
+  let meet=null,box=[];
+  try{meet=Prog.meeting(G);}catch(e){meet=null;}
+  try{box=meet?[]:Prog.inbox(G);}catch(e){box=[];}
   const lab=p=>p.done?(Prog.ACTS[p.done]?Prog.ACTS[p.done].label:p.done==='game'?'Game':'Off'):p.type==='game'?'Game day':p.type==='off'?'Off day':'—';
   const mail=box.length?`<ul class="inbox morning">${box.map(it=>`<li><span class="when">${esc(it.who)}</span><p>${esc(it.text)}</p>${it.act==='open-q'?`<button class="ghost" data-act="open-q" data-id="${esc(it.id)}">Answer her</button>`:it.act==='room'?`<button class="ghost" data-act="room-open" data-id="${esc(it.id)}">Sit down</button>`:it.act==='tab'?`<button class="ghost" data-act="tab" data-tab="${esc(it.tab)}">Open</button>`:''}</li>`).join('')}</ul>`:`<p class="meta">Quiet morning. Nothing in the inbox that cannot wait.</p>`;
   const meetHTML=meet?`<div class="row"><button class="primary" data-act="meet-take">Take their plan</button><button data-act="meet-stay">Stay the course</button></div>
@@ -9780,7 +9783,19 @@ function onKey(e){
   document.addEventListener('keydown',onKey);
   addEventListener('scroll',onScroll,{passive:true});
   addEventListener('resize',onScroll,{passive:true});
-  render();
+  try{render();}
+  catch(e){
+    G=null;CID=null;
+    try{
+      const raw=localStorage.getItem('program-builder-careers-v1');
+      if(raw){const idx=JSON.parse(raw);if(idx&&typeof idx==='object'){idx.active=null;localStorage.setItem('program-builder-careers-v1',JSON.stringify(idx));}}
+    }catch(_){}
+    try{render();toast('That career could not open, so you are back at the start screen.',true);}
+    catch(e2){
+      const app=document.getElementById('app');
+      if(app)app.innerHTML='<div style="padding:48px 20px;max-width:520px;margin:0 auto"><p class="kicker">Program Builder</p><h1>The gym did not open</h1><p>'+String((e2&&e2.message)||e2||(e&&e.message)||e)+'</p></div>';
+    }
+  }
 })();
 })();
 

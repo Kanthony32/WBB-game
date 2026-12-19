@@ -943,6 +943,11 @@ table.boxt td:not(:first-child),table.boxt th:not(:first-child){text-align:right
 .inbox.morning{margin-top:12px}
 .inbox.morning li p{margin:0;color:var(--ink-2);line-height:1.4}
 .inbox.morning button{margin-top:8px}
+.modal.room h2{font:800 28px/1 var(--display);margin:4px 0 0}
+.roomopts{display:grid;gap:8px;margin-top:14px}
+.roomopts button{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;text-transform:none;letter-spacing:0;height:auto;padding:12px;white-space:normal;width:100%}
+.roomopts button b{font:700 16px var(--display);letter-spacing:.02em;color:var(--ink)}
+.roomopts button small{font:400 12.5px/1.35 var(--body);color:var(--muted);opacity:1}
 .retlist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
 .retlist li{background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:12px}
 .rhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.rhead b{font:700 16px var(--display)}.rhead small{color:var(--muted);font-size:12px;flex:1}
@@ -2599,11 +2604,14 @@ const templates={
   development:{label:'Individual development plan',due:2,cost:1200,pool:'budget'},
   review:{label:'Honest role review',due:2,cost:600,pool:'budget'},
   minutes:{label:'20 MPG across first five appearances',due:0,cost:0,pool:'budget'},
+  rotation:{label:'A rotation role, 12 minutes a game',due:8,cost:0,pool:'budget'},
   'nil-guarantee':{label:'Unsupported guaranteed NIL income',due:2,cost:8000,pool:'nil'}
 };
 
 function promise(g,id,kind,automatic=false){
-  const p=playerBy(g,id),t=templates[kind];
+  let p=playerBy(g,id);
+  if(kind==='rotation'){const on=(g.roster||[]).find(x=>x.id===id);if(on)p=on;}
+  const t=templates[kind];
   if(!p||!t)throw Error('Invalid promise.');
   /* [FIX 5] an automatic duplicate returns the existing promise instead of
      silently pretending to create a second one. */
@@ -2616,6 +2624,8 @@ function promise(g,id,kind,automatic=false){
   if(!automatic)spend(g);
   const funded=!cost||g[field]>=cost;
   const pr={id:`pr-${g.season}-${g.week}-${g.promises.length}`,personId:id,name:p.name,kind,label:t.label,status:'Open',createdSeason:g.season,createdWeek:g.week,due:wk(g)+t.due,arrivalSeason:g.roster.some(x=>x.id===id)?g.season:arrival(g,p),evidence:[],cost,pool,funded};
+  /* a rotation promise is judged on minutes after it was made, at the end of this season */
+  if(kind==='rotation'){pr.due=g.season*WEEKS+WEEKS;pr.baseMin=(p.tot&&p.tot.min)||0;pr.baseGames=p.games||0;}
   g.promises.push(pr);
   if(cost&&funded)tx(g,-cost,`${t.label} for ${p.name}`,pool);
   if(p.meters)delta(p,{interest:kind==='minutes'?8:3});
@@ -2659,10 +2669,23 @@ function task(g,id,kind){
 /* [SETTLEMENT] Open promises are judged when the season closes. Each kind has
    its own test, and anything that cannot be judged yet is carried forward
    instead of being failed for lack of opportunity. */
-const PROMISE_TERMS={development:{evidence:2},review:{evidence:2},minutes:{appearances:5},'nil-guarantee':{funded:true}};
+const PROMISE_TERMS={development:{evidence:2},review:{evidence:2},minutes:{appearances:5},rotation:{mpg:12,minGames:3},'nil-guarantee':{funded:true}};
 function promiseVerdict(g,pr){
   const term=PROMISE_TERMS[pr.kind]||{evidence:1},person=findPerson(g,pr.personId);
   if(term.funded)return {kept:!!pr.funded,reason:pr.funded?'the NIL commitment was funded':'the NIL commitment was never funded'};
+  if(term.mpg){
+    if(!person)return {kept:false,reason:'she is no longer in the program'};
+    let baseG=pr.baseGames||0,baseM=pr.baseMin||0;
+    if((person.games||0)<baseG){baseG=0;baseM=0;}
+    const games=(person.games||0)-baseG;
+    if(games<(term.minGames||3)){
+      if(person.cls==='SR'&&!person.rs)return {kept:true,reason:'the season ended before there were enough games to judge it'};
+      return {defer:true};
+    }
+    const min=((person.tot&&person.tot.min)||0)-baseM;
+    const mpg=min/Math.max(1,games);
+    return {kept:mpg+0.05>=term.mpg,reason:`${mpg.toFixed(1)} minutes a game since the promise, against ${term.mpg}`};
+  }
   if(term.appearances){const apps=person?.games||0;return {kept:apps>=term.appearances,reason:`${apps} appearance(s) against a target of ${term.appearances}`};}
   const ev=(pr.evidence||[]).length,need=term.evidence||1;
   return {kept:ev>=need,reason:`${ev} of ${need} pieces of evidence`};
@@ -2675,6 +2698,7 @@ function settlePromises(g){
     if(Number.isFinite(pr.arrivalSeason)&&pr.arrivalSeason>g.season){out.deferred.push(pr);continue;}
     if(Number.isFinite(pr.due)&&wk(g)<pr.due){out.deferred.push(pr);continue;}
     const v=promiseVerdict(g,pr),person=findPerson(g,pr.personId);
+    if(v.defer){out.deferred.push(pr);continue;}
     pr.status=v.kept?'Kept':'Broken';
     pr.settledSeason=g.season;pr.settledWeek=g.week;pr.settledReason=v.reason;
     if(person)person.trustDebt=clamp((person.trustDebt||0)+(v.kept?-3:6));
@@ -5770,6 +5794,278 @@ function holdMeeting(g,take){
   c.note=`Staff plan locked: ${bits.join(', ')}.${m.changes.defense||m.changes.offense?' Familiarity reset on the new system.':''}`;
   return c.note;
 }
+/* ---------------- locker room ----------------
+   Two talks you start each week (1 AP). A player who asks does not use one,
+   and ignoring her until the week turns costs morale. The words matter. */
+function roomOf(g){
+  const pg=ensure(g);
+  if(!pg.room||pg.room.season!==g.season||pg.room.week!==g.week){
+    pg.room={season:g.season,week:g.week,left:2,met:{},asks:[],seeded:false,talk:null};
+  }
+  return pg.room;
+}
+function stand(g,p){
+  const rot=Core.rotationOf(g),row=rot.find(x=>x.id===p.id);
+  const games=(g.an&&g.an.n)||0;
+  const mpg=games&&p.tot?p.tot.min/games:0;
+  const place=row&&row.on?'starting':row?'in the rotation':'out of the rotation';
+  const line=games<2?`The season is young. She is ${place}.`:`She is ${place}, at ${mpg.toFixed(1)} minutes a game.`;
+  return {place,mpg,games,row,line,buried:place!=='starting'&&(place==='out of the rotation'||(games>=3&&mpg<12))};
+}
+function kindFor(g,p){
+  const ret=g.pg&&g.pg.ret;
+  if(ret&&ret.season===g.season&&g.week>=24){
+    const r=(ret.list||[]).find(x=>x.id===p.id&&x.status==='open');
+    if(r)return 'portal';
+  }
+  const st=stand(g,p);
+  if((p.morale??70)<64)return 'effort';
+  if(st.buried)return 'minutes';
+  if((p.trustDebt||0)>=3)return 'role';
+  return 'role';
+}
+function roomCandidates(g){
+  const rm=g.pg&&g.pg.room,met=(rm&&rm.met)||{},stamp=`${g.season}:${g.week}`,out=[];
+  for(const p of g.roster||[]){
+    if(p.rs||p.injured)continue;
+    if(met[p.id]||(g.coach&&g.coach.met&&g.coach.met[p.id]===stamp))continue;
+    const st=stand(g,p);
+    const ret=g.pg&&g.pg.ret&&g.pg.ret.season===g.season&&(g.pg.ret.list||[]).find(r=>r.id===p.id&&r.status==='open');
+    let kind=null,score=0,urgent=false;
+    if(ret&&ret.risk>=30){kind='portal';score=100+ret.risk;urgent=ret.risk>=55;}
+    else if((p.morale??70)<56){kind='effort';score=80+(56-(p.morale??70));urgent=(p.morale??70)<40;}
+    else if(st.games>=4&&st.mpg<11&&st.place!=='starting'&&p.ovr>=69){kind='minutes';score=60+(11-st.mpg)+(p.ovr-70);}
+    else if(st.games<4&&st.place==='out of the rotation'&&p.ovr>=78){kind='minutes';score=48+(p.ovr-78);}
+    else if((p.trustDebt||0)>=5){kind='role';score=40+(p.trustDebt||0)*2;}
+    if(kind)out.push({id:p.id,kind,score,urgent});
+  }
+  out.sort((a,b)=>b.score-a.score||(a.id<b.id?-1:1));
+  return out;
+}
+function seedRoom(g){
+  const rm=roomOf(g);
+  if(rm.seeded)return rm;
+  rm.seeded=true;
+  const cands=roomCandidates(g);
+  if(!cands.length)return rm;
+  const a=cands[0];
+  const day=a.urgent?0:(1+(hs(g.season+'|'+g.week+'|'+a.id+'|ask')%3));
+  rm.asks.push({id:a.id,kind:a.kind,day,shown:false,done:false});
+  if(cands[1]){
+    const b=cands[1];
+    rm.asks.push({id:b.id,kind:b.kind,day:Math.min(5,day+2+(hs(b.id+'|'+g.week+'|b')%2)),shown:false,done:false});
+  }
+  return rm;
+}
+/* the ask she has already made, if this morning is late enough to hear it */
+function dueAsk(g){
+  const rm=seedRoom(g),day=(g.pg.cal&&g.pg.cal.day)||0;
+  const next=(rm.asks||[]).find(a=>!a.done);
+  if(!next||next.day>day)return null;
+  const p=g.roster.find(x=>x.id===next.id);
+  if(!p){next.done=true;return dueAsk(g);}
+  next.shown=true;
+  return next;
+}
+function settleRoom(g){
+  const rm=g.pg&&g.pg.room;
+  if(!rm||(rm.season===g.season&&rm.week===g.week))return;
+  let hit=0;
+  for(const a of rm.asks||[]){
+    if(a.done||!a.shown)continue;
+    const p=(g.roster||[]).find(x=>x.id===a.id);
+    if(!p)continue;
+    p.morale=clamp(Math.round((p.morale??70)-5),5,100);
+    p.trustDebt=clamp((p.trustDebt||0)+1,0,30);
+    if(a.kind==='portal'&&g.pg.ret){
+      const r=(g.pg.ret.list||[]).find(x=>x.id===p.id&&x.status==='open');
+      if(r)r.risk=Math.round(clamp(r.risk+6,1,95));
+    }
+    hit+=1;
+    Core.log(g,`${p.name} asked for a minute. You never sat down. She noticed.`);
+  }
+  if(hit)g.chemistry=clamp(g.chemistry-1,0,100);
+}
+function callIn(g,id){
+  const rm=roomOf(g);
+  if(rm.talk)throw Error('Finish the conversation you are already in.');
+  const p=g.roster.find(x=>x.id===id);
+  if(!p)throw Error('That player is not on the roster.');
+  const stamp=`${g.season}:${g.week}`;
+  if(rm.met[id]||(g.coach.met&&g.coach.met[id]===stamp))throw Error('You already sat down with her this week.');
+  if(rm.left<1)throw Error('You have already called in two players this week.');
+  Core.spend(g);
+  rm.left-=1;
+  g.coach.met=g.coach.met||{};
+  g.coach.met[id]=stamp;
+  rm.met[id]=1;
+  const ask=(rm.asks||[]).find(a=>a.id===id&&!a.done);
+  rm.talk={id,kind:ask?ask.kind:kindFor(g,p),from:'you'};
+  return p;
+}
+function openRoom(g,id){
+  const rm=seedRoom(g);
+  if(rm.talk){if(rm.talk.id===id)return;throw Error('Finish the conversation you are already in.');}
+  const day=(g.pg.cal&&g.pg.cal.day)||0;
+  const ask=(rm.asks||[]).find(a=>a.id===id&&!a.done&&a.day<=day);
+  if(!ask)throw Error('She is not waiting on you.');
+  ask.shown=true;
+  rm.talk={id,kind:ask.kind,from:'her'};
+}
+function closeRoom(g){
+  const rm=g.pg&&g.pg.room;
+  if(!rm||!rm.talk||rm.talk.from==='you')return;
+  rm.talk=null;
+}
+function finishTalk(g,p,line){
+  const rm=g.pg.room;
+  const ask=(rm.asks||[]).find(a=>a.id===p.id&&!a.done);
+  if(ask)ask.done=true;
+  g.coach.met=g.coach.met||{};
+  g.coach.met[p.id]=`${g.season}:${g.week}`;
+  rm.met[p.id]=1;
+  rm.talk=null;
+  if(g.pg.cal)g.pg.cal.note=line;
+  Core.log(g,line);
+  return line;
+}
+function mood(p,mor,debt){
+  p.morale=clamp(Math.round((p.morale??70)+(mor||0)),5,100);
+  if(debt)p.trustDebt=clamp((p.trustDebt||0)+debt,0,30);
+}
+function flatReason(g,p,st){
+  if(st.buried||(st.games>=3&&st.mpg<12&&st.place!=='starting'))return 'the minutes';
+  if((p.fatigue||0)>=42)return 'her legs';
+  const n=g.record.w+g.record.l;
+  if(n>=3&&g.record.w/n<.45)return 'the losing';
+  if((p.trustDebt||0)>=3)return 'something you told her and have not done';
+  return 'nothing she can name. She is just flat';
+}
+function portalPitchKey(g,r){
+  if(!r.known)return 'role';
+  if(r.ask==='nil'&&!Core.nilLocked(g))return 'nil';
+  if(r.ask==='dev')return 'dev';
+  return 'role';
+}
+function roomPortal(g,p,t,key){
+  const ret=g.pg.ret,r=ret&&(ret.list||[]).find(x=>x.id===p.id);
+  if(!r||r.status!=='open')return finishTalk(g,p,`${p.name} is not looking around anymore.`);
+  if(key==='enough')return finishTalk(g,p,`You leave it there with ${p.name}. She has not decided.`);
+  if(key==='hear'){const msg=retPitch(g,p.id,'talk');t.line=msg;return msg;}
+  if(key==='keep'){
+    const msg=retPitch(g,p.id,portalPitchKey(g,r));
+    if(r.status!=='open')return finishTalk(g,p,msg);
+    t.line=msg;return msg;
+  }
+  if(key==='release')return finishTalk(g,p,retPitch(g,p.id,'release'));
+  throw Error('Unknown answer.');
+}
+function answerRoom(g,key){
+  const rm=roomOf(g),t=rm.talk;
+  if(!t)throw Error('Nobody is in the office.');
+  const p=g.roster.find(x=>x.id===t.id);
+  if(!p){rm.talk=null;throw Error('She is no longer on the roster.');}
+  if(t.kind==='portal')return roomPortal(g,p,t,key);
+  const st=stand(g,p);
+  if(t.kind==='minutes'){
+    if(key==='truth'){
+      if(st.place==='starting'||st.mpg>=18){mood(p,5,-1);return finishTalk(g,p,`You tell ${p.name} the truth: she is in the middle of this team. She needed to hear it.`);}
+      if(st.place==='in the rotation'){mood(p,2,-1);return finishTalk(g,p,`You tell ${p.name} she is in the rotation, not the five. She nods. It was straight.`);}
+      mood(p,-2,-1);return finishTalk(g,p,`You tell ${p.name} she is behind the rotation. It stings. She trusts you more for not dressing it up.`);
+    }
+    if(key==='promise'){
+      const open=(g.promises||[]).find(x=>x.personId===p.id&&x.kind==='rotation'&&x.status==='Open');
+      if(open){mood(p,2,0);return finishTalk(g,p,`You remind ${p.name} the promise is already on the board. She is still waiting on the minutes.`);}
+      Core.promise(g,p.id,'rotation',true);
+      const made=(g.promises||[]).find(x=>x.personId===p.id&&x.kind==='rotation'&&x.status==='Open');
+      if(made){made.baseMin=(p.tot&&p.tot.min)||0;made.baseGames=p.games||0;made.name=p.name;}
+      mood(p,7,2);
+      return finishTalk(g,p,`You promise ${p.name} a rotation role, twelve minutes a game. It is on the ledger. She will know if you do not mean it.`);
+    }
+    if(key==='dodge'){mood(p,-3,2);return finishTalk(g,p,`You tell ${p.name} the minutes will work themselves out. She hears the stall.`);}
+  }
+  if(t.kind==='effort'){
+    if(key==='back'){
+      mood(p,6,-1);
+      if((p.morale??70)<70)g.chemistry=clamp(g.chemistry+1,0,100);
+      return finishTalk(g,p,`You tell ${p.name} you have her. She exhales. The room will hear that you backed her.`);
+    }
+    if(key==='demand'){
+      if((p.morale??70)>=58||st.place==='starting'){mood(p,-1,0);p.xp=(p.xp||0)+.4;return finishTalk(g,p,`You tell ${p.name} you need more. She takes it. The extra work is on her sheet.`);}
+      mood(p,-6,1);g.chemistry=clamp(g.chemistry-1,0,100);
+      return finishTalk(g,p,`You bark at ${p.name} on a bad week. She shuts down, and the room hears it.`);
+    }
+    if(key==='ask'){mood(p,3,0);return finishTalk(g,p,`You ask ${p.name} what is going on, instead of telling her. She says it is ${flatReason(g,p,st)}.`);}
+  }
+  if(t.kind==='role'){
+    if(key==='honest'){
+      if(st.place==='starting'){mood(p,3,0);return finishTalk(g,p,`You name it: ${p.name} starts. She already knew. It still helps to hear you say it.`);}
+      if(st.place==='in the rotation'){mood(p,1,-1);return finishTalk(g,p,`You tell ${p.name} she is a rotation player, and that is the job. She can live with a straight answer.`);}
+      mood(p,-1,-1);return finishTalk(g,p,`You tell ${p.name} her job right now is to practice and wait. Honest, and not what she wanted.`);
+    }
+    if(key==='vague'){mood(p,2,2);return finishTalk(g,p,`You tell ${p.name} she will play. She wants to believe it. She will bring it up if the minutes never come.`);}
+    if(key==='job'){
+      const k=bestJob(p),label=(Coach.ATTRS.find(a=>a[0]===k)||[k,k])[1];
+      p.focus=k;p.xp=(p.xp||0)+.25;mood(p,4,-1);
+      return finishTalk(g,p,`You give ${p.name} a job: get better at ${label.toLowerCase()}. The work starts at practice.`);
+    }
+  }
+  throw Error('Unknown answer.');
+}
+function bestJob(p){
+  const w=Coach.POSW[p.pos]||Coach.POSW.F;
+  let best='IQ',sc=-1;
+  for(const [k] of Coach.ATTRS){
+    const s=(w[k]||0)*(99-((p.attr&&p.attr[k])||70));
+    if(s>sc){sc=s;best=k;}
+  }
+  return best;
+}
+function roomView(g){
+  const rm=g.pg&&g.pg.room,t=rm&&rm.talk;
+  if(!t)return null;
+  const p=(g.roster||[]).find(x=>x.id===t.id);
+  if(!p)return null;
+  const st=stand(g,p);
+  const kicker=t.from==='her'?'She asked to see you':'You called her in';
+  if(t.kind==='portal'){
+    const ret=g.pg.ret,r=ret&&(ret.list||[]).find(x=>x.id===p.id);
+    if(!r||r.status!=='open')return {id:p.id,kind:'portal',kicker,title:'She might leave',line:t.line||`${p.name} is not looking around anymore.`,opts:[{k:'enough',label:'Leave it there',note:'Close the door.'}],canClose:true};
+    const pitch=portalPitchKey(g,r),pitchMeta=PITCH[pitch];
+    const opts=[];
+    if(!r.did.includes('talk'))opts.push({k:'hear',label:'Hear her out',note:'Find out what she actually wants. Uses a spring meeting.'});
+    if(!r.did.includes(pitch)&&ret.meet>0)opts.push({k:'keep',label:r.known?(pitch==='nil'?'Offer the NIL package':pitch==='dev'?'Lay out a development plan':'Promise a bigger role'):'Fight to keep her',note:r.known?`${pitchMeta.note} She wants ${ASKS[r.ask].toLowerCase()}.`:'You do not know what she wants yet. A role promise lands only if minutes are the issue.'});
+    if(!opts.length)opts.push({k:'enough',label:'Leave it there',note:'You have said what you came to say today.'});
+    opts.push({k:'release',label:'Wish her well',note:'She enters the portal today. The room respects it.'});
+    const heard=r.known?` She wants ${ASKS[r.ask].toLowerCase()}.`:'';
+    const line=t.line||`${p.name} sits down. ${r.suitor} is in her ear.${heard} ${ret.meet} spring meeting${ret.meet===1?'':'s'} left this week.`;
+    return {id:p.id,kind:'portal',kicker,title:'She might leave',line,opts:opts.slice(0,3),canClose:t.from!=='you'||r.did.length>0};
+  }
+  const titles={minutes:'Playing time',effort:'Where her head is',role:'Her role'};
+  const lines={
+    minutes:t.from==='her'?`${p.name} closes the door. "I need to know where I stand." ${st.line}`:`You called ${p.name} in. She waits. ${st.line}`,
+    effort:t.from==='her'?`${p.name} does not sit right away. Morale is ${Math.round(p.morale??70)}. "I am not myself out there."`:`You called ${p.name} in because something is off. Morale is ${Math.round(p.morale??70)}.`,
+    role:t.from==='her'?`${p.name} wants a straight answer about her job. ${st.line}`:`You called ${p.name} in to talk about where she fits. ${st.line}`
+  };
+  const opts={
+    minutes:[
+      {k:'truth',label:'Tell her the truth',note:'Where she actually fits. She trusts you either way.'},
+      {k:'promise',label:'Promise a rotation role',note:'Twelve minutes a game. It goes on the ledger, and the season checks it.'},
+      {k:'dodge',label:'Dodge it',note:'She hears the stall. Morale dips, and she remembers.'}
+    ],
+    effort:[
+      {k:'back',label:'Tell her you have her',note:'Back her, out loud. The room hears that too.'},
+      {k:'demand',label:'Demand more',note:'Lands with a player who can take it. A low one shuts down.'},
+      {k:'ask',label:'Ask what is going on',note:'No speech. She tells you the real reason.'}
+    ],
+    role:[
+      {k:'honest',label:'Name her role',note:'Starter, rotation, or waiting. Straight, not always welcome.'},
+      {k:'vague',label:"Tell her she'll play",note:'A lift today. She holds it against you if the minutes never come.'},
+      {k:'job',label:'Give her a job',note:'A skill to chase in practice, and a reason to stay in the gym.'}
+    ]
+  };
+  return {id:p.id,kind:t.kind,kicker,title:titles[t.kind]||'Locker room',line:lines[t.kind]||'',opts:opts[t.kind]||[],canClose:t.from==='her'};
+}
 /* the morning the hub opens on: a date, a clock, and yesterday's result */
 function morning(g){
   const c=ensure(g).cal,y=Core.seasonYear(g);
@@ -5786,6 +6082,19 @@ function morning(g){
 function inbox(g){
   ensure(g);
   const items=[];
+  const ask=dueAsk(g);
+  if(ask){
+    const p=g.roster.find(x=>x.id===ask.id);
+    const suitor=ask.kind==='portal'&&g.pg.ret&&((g.pg.ret.list||[]).find(r=>r.id===ask.id)||{}).suitor;
+    const text=ask.kind==='portal'
+      ?`${p.name} heard from ${suitor||'another program'}. She wants to talk before this gets away.`
+      :ask.kind==='minutes'
+      ?`${p.name} wants a minute before practice. It is about where she stands.`
+      :ask.kind==='effort'
+      ?`${p.name} is not herself. She asked to see you this morning.`
+      :`${p.name} wants to know where she fits in this team.`;
+    items.push({k:'player',who:p.name,text,act:'room',id:p.id});
+  }
   const qs=(g.questions||[]).filter(q=>!q.answered);
   if(qs.length)items.push({k:'rec',who:qs[0].name,text:`${qs[0].name} texted overnight. She is waiting on an answer, and it does not cost an action point.`,act:'open-q',id:qs[0].id});
   const md=g.pg.media;
@@ -5794,7 +6103,7 @@ function inbox(g){
   const low=(g.roster||[]).filter(p=>!p.injured&&(p.morale??70)<62).sort((a,b)=>(a.morale??70)-(b.morale??70));
   const tired=(g.roster||[]).filter(p=>!p.injured&&(p.fatigue||0)>=45).sort((a,b)=>(b.fatigue||0)-(a.fatigue||0));
   if(hurt.length)items.push({k:'player',who:hurt[0].name,text:`${hurt[0].name} is in the training room, out about ${hurt[0].injuredWeeks} week${hurt[0].injuredWeeks===1?'':'s'}. Do not count on her today.`,act:'tab',tab:'roster'});
-  else if(low.length)items.push({k:'player',who:low[0].name,text:`${low[0].name} is quiet. Morale is ${Math.round(low[0].morale)}. A real role would land better than another hard practice.`,act:'tab',tab:'roster'});
+  else if(low.length&&!(ask&&low[0].id===ask.id))items.push({k:'player',who:low[0].name,text:`${low[0].name} is quiet. Morale is ${Math.round(low[0].morale)}. A real conversation would land better than another hard practice.`,act:'tab',tab:'roster'});
   else if(tired.length)items.push({k:'player',who:tired[0].name,text:`${tired[0].name}'s legs are heavy, fatigue ${Math.round(tired[0].fatigue)}. Recovery today gives her more than another practice.`,act:'tab',tab:'tactics'});
   if(items.length<3){
     const ng=typeof Coach!=='undefined'?Coach.nextGame(g):null,def=asst(g,'def'),rec=asst(g,'rec');
@@ -6102,7 +6411,7 @@ function newSeason(g){
     if((x.stars||5)<=2&&R(g)<gemP){x.gem=true;x.gemBase=x.ovr;x.pot=Math.min(92,Math.max(x.pot||0,x.ovr+14+Math.round(R(g)*8)));x.xp=(x.xp||0)+.6;}
   }
   pg.gemP=gemP;
-  pg.ret=null;pg.car=null;pg.sel=null;pg.cal=null;pg.poll=null;pg.media=null;
+  pg.ret=null;pg.car=null;pg.sel=null;pg.cal=null;pg.poll=null;pg.media=null;pg.room=null;
   ensure(g);
   if(perk(g,'hustle'))g.ap+=1;
   if(typeof Leg!=='undefined')Leg.newSeason(g);
@@ -6122,7 +6431,8 @@ function week(g,res){
   for(const x of g.roster)if(x.gem&&!x.gemSeen&&x.ovr-x.gemBase>=3){x.gemSeen=true;Core.log(g,`${x.name} is turning into a find: a ${x.stars||2}-star who is already better than her ranking said.`);}
   if(g.week>=24){retWeek(g);carousel(g);}
   if(perk(g,'hustle'))g.ap+=1;
-  pg.cal=null;ensure(g);
+  settleRoom(g);
+  pg.room=null;pg.cal=null;ensure(g);
 }
 function tourneyXp(g,won,final,natl){gain(g,(won?40:12)+(won&&final?(natl?400:150):0));}
 
@@ -6316,7 +6626,8 @@ function qa(g){
 
 return {polls,rankOf,security,period,calendar,PRESS,press,high,qa,mediaWeek,
   BG,TREE,ROLES,REGIONS,DAYS,ACTS,PITCH,ASKS,RGN,need,ensure,perk,asst,create,gain,canLearn,learn,detail,ddetail,filmBonus,devMult,closeBonus,plan,doDay,finishDays,skipDay,hasGame,
-  resume,project,confField,select,retPitch,NC,SITES,PLANS,deal,setGame,setSite,ncPool,autofill,slateSummary,ncSlots,canEdit,siteOf,nilCost,matchOffer,letGo,hire,payroll,takeJob,seasonEnd,newSeason,week,tourneyXp,regionOfState,salary,morning,inbox,meeting,holdMeeting};
+  resume,project,confField,select,retPitch,NC,SITES,PLANS,deal,setGame,setSite,ncPool,autofill,slateSummary,ncSlots,canEdit,siteOf,nilCost,matchOffer,letGo,hire,payroll,takeJob,seasonEnd,newSeason,week,tourneyXp,regionOfState,salary,morning,inbox,meeting,holdMeeting,
+  roomOf,callIn,openRoom,closeRoom,answerRoom,roomView};
 })();
 </script>
 <!-- world.js -->
@@ -7207,7 +7518,15 @@ function promisesHTML(){
       const t=terms[pr.kind]||{evidence:1};
       const person=Core.findPerson(G,pr.personId)||{};
       let have=0,need=1,label='';
-      if(t.evidence){have=(pr.evidence||[]).length;need=t.evidence;label=`${have}/${need} follow-ups`;}
+      if(t.mpg){
+        let baseG=pr.baseGames||0,baseM=pr.baseMin||0;
+        if((person.games||0)<baseG){baseG=0;baseM=0;}
+        const games=Math.max(0,(person.games||0)-baseG);
+        const min=Math.max(0,((person.tot&&person.tot.min)||0)-baseM);
+        const mpg=games?min/games:0;
+        have=mpg;need=t.mpg;label=games?`${mpg.toFixed(1)} MPG over ${games} game${games===1?'':'s'} · need ${t.mpg}`:`No games yet · need ${t.mpg} MPG`;
+      }
+      else if(t.evidence){have=(pr.evidence||[]).length;need=t.evidence;label=`${have}/${need} follow-ups`;}
       else if(t.appearances){have=person.games||0;need=t.appearances;label=`${have}/${need} appearances`;}
       else{have=pr.funded?1:0;need=1;label=`Funded: ${pr.funded?'yes':'no'}`;}
       const pct=Math.min(100,Math.round(have/need*100));
@@ -7220,7 +7539,7 @@ function promisesHTML(){
         <p class="meta">${esc(label)}${due?` · due S${due.season} W${due.week}`:''}</p>
         ${pr.settledReason?`<p class="meta">Settled: ${esc(pr.settledReason)}</p>`:''}
         <div class="row">
-          ${pr.status==='Open'?`<button data-act="task" data-id="${pr.id}" data-kind="session">Log follow-up<small>1 AP</small></button>`:''}
+          ${pr.status==='Open'&&!t.mpg?`<button data-act="task" data-id="${pr.id}" data-kind="session">Log follow-up<small>1 AP</small></button>`:''}
           ${pr.status==='Broken'?`<button data-act="repair" data-id="${pr.id}">Repair<small>1 AP · step ${pr.repairSteps?pr.repairSteps+1:1}/3</small></button>`:''}
         </div>
       </article>`;
@@ -7737,7 +8056,7 @@ const TABS=[['hub','Hub'],['board','Recruit'],['roster','Roster'],['tactics','Ta
 const PAGES={
   hub:['Coach\'s <em>desk</em>','Next opponent, where your edge comes from, and what needs you this week.'],
   board:['Recruiting <em>war room</em>','Discover, evaluate, court, close, retain. You cannot chase everyone: who you leave on the watchlist is a decision.'],
-  roster:['Your <em>roster</em>','Set the five who start. Tap a player for attributes, development focus and a one-on-one.'],
+  roster:['Your <em>roster</em>','Set the five who start. Tap a player to talk: playing time, her role, or what is on her mind.'],
   tactics:['Tactics <em>&amp; practice</em>','Systems are scored against the players on your floor. New systems take weeks of practice to learn.'],
   schedule:['The <em>schedule</em>','Twenty games, then the conference bracket in week 21. Coach any of them live, or open the box score afterwards.'],
   legacy:['Your <em>legacy</em>','The résumé, the rivals, the honors and the record book.'],
@@ -7812,7 +8131,7 @@ function alerts(){
     if(p.offered&&left<=2&&left>=0){const r=Coach.race(G,p);out.push([r.lead>=0?'good':'warn',`${p.name} decides in ${left} week${left===1?'':'s'}. You are ${r.lead>=0?'ahead of':'behind'} ${r.best.school}.`,'board']);}
   }
   for(const pr of G.promises){
-    if(pr.status==='Open'&&Number.isFinite(pr.due)&&pr.due-abs<=1&&(pr.evidence||[]).length<2&&pr.kind!=='minutes'&&pr.kind!=='nil-guarantee')out.push(['warn',`Promise to ${pr.name} needs follow-up evidence.`,'promises']);
+    if(pr.status==='Open'&&Number.isFinite(pr.due)&&pr.due-abs<=1&&(pr.evidence||[]).length<2&&pr.kind!=='minutes'&&pr.kind!=='rotation'&&pr.kind!=='nil-guarantee')out.push(['warn',`Promise to ${pr.name} needs follow-up evidence.`,'promises']);
     if(pr.status==='Broken')out.push(['bad',`Broken promise to ${pr.name} can still be repaired.`,'promises']);
   }
   const short=Coach.needs(G).filter(n=>n.short>0);
@@ -7993,6 +8312,9 @@ function playerHTML(){
   const p=G.roster.find(x=>x.id===playerModal);
   if(!p){playerModal=null;return '';}
   const starting=(G.lineup||[]).includes(p.id),met=G.coach.met[p.id]===`${G.season}:${G.week}`;
+  const rm=G.pg&&G.pg.room,day=G.pg&&G.pg.cal?G.pg.cal.day:0;
+  const waiting=rm&&rm.season===G.season&&rm.week===G.week&&(rm.asks||[]).find(a=>a.id===p.id&&!a.done&&a.shown&&a.day<=day);
+  const slots=rm&&rm.season===G.season&&rm.week===G.week?rm.left:2;
   const w=Coach.POSW[p.pos]||Coach.POSW.F;
   const rows=Coach.ATTRS.map(([k,l])=>`<button class="arow${p.focus===k?' active':''}" data-act="focus" data-id="${p.id}" data-key="${k}" title="Make this her development focus">
     <span>${esc(l)}${w[k]>=.15?'<em>key</em>':''}</span><span class="track ${mClass(p.attr[k])}"><i style="width:${clamp(p.attr[k],0,100)}%"></i></span><b>${p.attr[k]}</b></button>`).join('');
@@ -8013,7 +8335,7 @@ function playerHTML(){
     <div class="row">
       <button class="primary" data-act="close-player">Done</button>
       ${p.rs?`<button data-act="rs" data-id="${p.id}" ${(p.games||0)<=4?'':'disabled'}>End the redshirt</button>`:canRedshirt(p)?`<button data-act="rs" data-id="${p.id}" title="Allowed if she has played four games or fewer, or is out three weeks or more">Redshirt her<small>${p.injured?'medical':'keeps her class'}</small></button>`:''}
-      <button data-act="meet" data-id="${p.id}" ${met||G.ap<1?'disabled':''}>${met?'Met this week':'One-on-one'}<small>1 AP · morale +9</small></button>
+      ${waiting?`<button class="primary" data-act="room-open" data-id="${p.id}">She's waiting<small>free</small></button>`:`<button data-act="meet" data-id="${p.id}" ${met||G.ap<1||slots<1?'disabled':''}>${met?'Sat down':'Call her in'}<small>${met?'this week':slots<1?'two already':`1 AP · ${slots} left`}</small></button>`}
       <button data-act="lineup" data-id="${p.id}" ${!starting&&p.injured?'disabled':''}>${starting?'Bench':'Start'}</button>
       <button class="ghost" data-act="exit" data-id="${p.id}" title="Let this player transfer out">To portal</button>
     </div>
@@ -8103,7 +8425,7 @@ function playerCard(p){
   const nil=Core.nilLocked(G)?`<button disabled title="NIL opens in 2022">NIL<small>opens 2022</small></button>`:`<details class="menu"><summary>NIL${rp.nil?` · ${money(rp.nil)}`:''}</summary><div class="pop"><p class="hint">${v.full?`Her ask is ${money(rp.ask)}.`:'Her real number is unknown until full intel.'} The money is held from your NIL pool and returned if she signs elsewhere.</p>${Coach.NIL_TIERS.map(([t,l])=>{
     const amt=Math.round(rp.ask*t/500)*500;
     return `<button data-act="nil" data-id="${p.id}" data-tier="${t}" ${amt-rp.nil>G.nilPool?'disabled':''}>${v.full?l:['None','Small','Medium','Large'][Coach.NIL_TIERS.findIndex(x=>x[0]===t)]}${rp.nil===amt?' ✓':''}<small>${money(amt)}</small></button>`;}).join('')}</div></details>`;
-  const promises=`<details class="menu"><summary>Promise</summary><div class="pop">${Object.entries(Core.templates).map(([k,t])=>
+  const promises=`<details class="menu"><summary>Promise</summary><div class="pop">${Object.entries(Core.templates).filter(([k])=>k!=='rotation').map(([k,t])=>
     `<button data-act="promise" data-id="${p.id}" data-kind="${k}">${esc(t.label)}<small>${t.cost?(t.pool==='nil'?money(t.cost)+' NIL':money(t.cost)):'free'}</small></button>`).join('')}</div></details>`;
   const t=tier(v.ovr||0),quiet=abs-(rp.last||abs);
   const tierBtns=rp.portal?'':`<div class="tierrow">
@@ -8444,6 +8766,18 @@ function analyticsHTML(){
 /* ================= v5: coach, calendar, playbook, staff, retention, brackets ================= */
 let ccBg='tactician',boxPost=null,pendingJob=null;
 const PGS=()=>Prog.ensure(G);
+function roomHTML(){
+  if(!G)return '';
+  const v=Prog.roomView(G);
+  if(!v)return '';
+  return {key:'room-'+v.id,html:`<div class="modal room" role="dialog" aria-modal="true" aria-label="Locker room">
+    <p class="kicker">${esc(v.kicker)}</p>
+    <h2>${esc(v.title)}</h2>
+    <p class="whyline">${esc(v.line)}</p>
+    <div class="roomopts">${v.opts.map(o=>`<button data-act="room-answer" data-key="${esc(o.k)}" ${o.disabled?'disabled':''}><b>${esc(o.label)}</b><small>${esc(o.note)}</small></button>`).join('')}</div>
+    ${v.canClose?'<div class="row"><button class="ghost" data-act="room-close">Not now</button></div>':''}
+  </div>`};
+}
 function creatorHTML(){
   if(!G||(G.pg&&G.pg.me&&G.pg.me.bg))return '';
   return {key:'creator',html:`<div class="modal creator" role="dialog" aria-modal="true" aria-label="Create your coach">
@@ -8463,7 +8797,7 @@ function dayCard(){
   if(G.week>=Sim.WEEKS||Sim.queuedTournament(G))return '';
   const mo=Prog.morning(G),meet=Prog.meeting(G),box=meet?[]:Prog.inbox(G);
   const lab=p=>p.done?(Prog.ACTS[p.done]?Prog.ACTS[p.done].label:p.done==='game'?'Game':'Off'):p.type==='game'?'Game day':p.type==='off'?'Off day':'—';
-  const mail=box.length?`<ul class="inbox morning">${box.map(it=>`<li><span class="when">${esc(it.who)}</span><p>${esc(it.text)}</p>${it.act==='open-q'?`<button class="ghost" data-act="open-q" data-id="${esc(it.id)}">Answer her</button>`:it.act==='tab'?`<button class="ghost" data-act="tab" data-tab="${esc(it.tab)}">Open</button>`:''}</li>`).join('')}</ul>`:`<p class="meta">Quiet morning. Nothing in the inbox that cannot wait.</p>`;
+  const mail=box.length?`<ul class="inbox morning">${box.map(it=>`<li><span class="when">${esc(it.who)}</span><p>${esc(it.text)}</p>${it.act==='open-q'?`<button class="ghost" data-act="open-q" data-id="${esc(it.id)}">Answer her</button>`:it.act==='room'?`<button class="ghost" data-act="room-open" data-id="${esc(it.id)}">Sit down</button>`:it.act==='tab'?`<button class="ghost" data-act="tab" data-tab="${esc(it.tab)}">Open</button>`:''}</li>`).join('')}</ul>`:`<p class="meta">Quiet morning. Nothing in the inbox that cannot wait.</p>`;
   const meetHTML=meet?`<div class="row"><button class="primary" data-act="meet-take">Take their plan</button><button data-act="meet-stay">Stay the course</button></div>
     <p class="hint">${meet.changes.defense||meet.changes.offense?'A new offense or defense drops familiarity. Practice focus and man rules do not.':'Nothing here installs a new system. Practice focus is the only change, plus who you take away.'}</p>
     <ul class="inbox morning">${meet.lines.map(l=>`<li><span class="when">${esc(l.role)} · ${esc(l.who)}</span><p>${esc(l.text)}</p></li>`).join('')}</ul>
@@ -8474,6 +8808,7 @@ function dayCard(){
   else if(today.type==='game')body=`<p class="meta">Game day${c.film?` · film prep ${c.film} of 2`:''}. Tip is tonight. The week closes after the game.</p><div class="row">${canCoachLive()?`<button class="primary" data-act="live-start">Coach it live ▸</button>`:''}<button data-act="week">Sim the game ▸</button></div>`;
   else body=`<p class="meta">Pick what the program does today. Tomorrow morning opens when you do. Anything you leave, the staff will run.</p>
     <div class="acts">${Object.entries(Prog.ACTS).map(([k,a])=>{const full=a.max&&(c.n[k]||0)>=a.max;return `<button data-act="day" data-key="${k}" ${full?'disabled':''} title="${esc(a.note)}"><b>${esc(a.label)}</b><small>${esc(a.note)}</small></button>`;}).join('')}</div>
+    <p class="hint">Locker room: ${((G.pg.room&&G.pg.room.week===G.week)?G.pg.room.left:2)} talk${((G.pg.room&&G.pg.room.week===G.week)?G.pg.room.left:2)===1?'':'s'} you can call this week, one action point each. If she asked, sitting down is free. Leave her waiting and she notices on Monday.</p>
     <div class="row"><button class="ghost" data-act="week">Staff, finish the week</button></div>`;
   return `<article class="card daycard reveal"><header><div><p class="kicker">${meet?'Staff meeting · ':''}${esc(mo.phase)} · ${esc(mo.date)}</p><h2 class="dayclock">${esc(mo.full)}, ${esc(mo.time)}</h2></div><span class="badge">${G.ap} AP</span></header>
     ${mo.note&&!meet?`<p class="whyline">${esc(mo.note)}</p>`:''}
@@ -9020,7 +9355,7 @@ function render(){
     const fresh=screen!==lastScreen;
     app.innerHTML=`<div class="app" style="${teamVars(G.school)}">${railHTML()}<div class="main">${headerHTML()}${pageHead()}<main class="${fresh?'enter':''}">${body}</main></div></div>${fileInputHTML()}`;
     document.body.style.cssText=teamVars(G.school);
-    for(const m of [summaryHTML(),playerHTML(),gameBoxHTML(),slatePickHTML(),postBoxHTML(),selectionHTML(),creatorHTML(),pickHTML(),timeoutHTML(),boxHTML(),conversationHTML(),saveHTML()])if(m)modals.push(m);
+    for(const m of [summaryHTML(),playerHTML(),gameBoxHTML(),slatePickHTML(),postBoxHTML(),selectionHTML(),creatorHTML(),pickHTML(),timeoutHTML(),boxHTML(),conversationHTML(),roomHTML(),saveHTML()])if(m)modals.push(m);
   }
   if(!G)document.body.style.cssText='';
   const m=modals[modals.length-1];
@@ -9220,6 +9555,9 @@ function onClick(e){
   if(act==='cc-focus'){const n=$('#cc-name');if(n)G.manager=n.value||G.manager;ccFocus=el.dataset.key;render();return;}
   if(act==='cc-go'){const n=$('#cc-name');return run(()=>{Prog.create(G,(n&&n.value)||G.manager||'Coach',ccBg);Leg.setDiff(G,ccDiff);if(G.career==='asst'&&!G.asst)Leg.asstStart(G,ccFocus);},G.career==='asst'?'You are on the staff. Earn the rating; the offers follow.':'Your staff is waiting on the practice floor.');}
   if(act==='meet-take'||act==='meet-stay'){try{Prog.holdMeeting(G,act==='meet-take');save();render();scrollTo({top:0});}catch(e){toast(e.message,true);}return;}
+  if(act==='room-open'){try{Prog.openRoom(G,el.dataset.id);playerModal=null;save();render();}catch(e){toast(e.message,true);}return;}
+  if(act==='room-answer'){try{const msg=Prog.answerRoom(G,el.dataset.key);playerModal=null;save();render();if(msg)toast(msg);}catch(e){toast(e.message,true);}return;}
+  if(act==='room-close'){Prog.closeRoom(G);render();return;}
   if(act==='day'){try{Prog.doDay(G,el.dataset.key);save();render();scrollTo({top:0});}catch(e){toast(e.message,true);}return;}
   if(act==='ret'){try{const msg=Prog.retPitch(G,el.dataset.id,el.dataset.key);save();render();toast(msg);}catch(e){toast(e.message,true);}return;}
   if(act==='skill')return run(()=>Prog.learn(G,el.dataset.key),'Skill learned.');
@@ -9303,7 +9641,7 @@ function onClick(e){
   if(act==='player'){playerModal=el.dataset.id;render();return;}
   if(act==='close-player'){playerModal=null;render();return;}
   if(act==='focus')return run(()=>Coach.setFocus(G,el.dataset.id,el.dataset.key));
-  if(act==='meet')return run(()=>Coach.meet(G,el.dataset.id));
+  if(act==='meet'){try{Prog.callIn(G,el.dataset.id);playerModal=null;save();render();}catch(e){toast(e.message,true);}return;}
   if(act==='box'){boxModal=+el.dataset.i;render();return;}
   if(act==='close-gbox'){boxModal=null;render();return;}
   if(act==='t-live'){
@@ -9422,6 +9760,7 @@ function onKey(e){
   else if(boxPost){boxPost=null;render();}
   else if(boxModal!=null){boxModal=null;render();}
   else if(visitModal){visitModal=null;render();}
+  else if(G&&G.pg&&G.pg.room&&G.pg.room.talk&&G.pg.room.talk.from!=='you'){Prog.closeRoom(G);render();}
   else if(playerModal){playerModal=null;render();}
   else if(saveModal){saveModal=null;render();}
   else if(G&&G.lastBox&&!liveTimeout()){G.lastBox=null;G.lastBoxMore=false;save();render();}

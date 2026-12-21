@@ -1080,6 +1080,54 @@ a.btn.primary{background:#c8202e;color:#fff}
 
 .yrchips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}.yrchips .chip{min-width:56px;justify-content:center}
 
+/* the desk: day beats, plan, podium, offseason */
+.beats{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:14px 0 4px;padding:0}
+.beats.five{grid-template-columns:repeat(5,1fr)}
+.beats li{padding:8px 4px 0;border-top:3px solid var(--line-2);font:600 13px/1.2 var(--body);color:var(--dim)}
+.beats.five li{font-size:11.5px}
+.beats li.done{border-color:var(--muted);color:var(--muted)}
+.beats li.now{border-color:var(--gold);color:var(--ink-2)}
+.mailrow{display:flex;flex-wrap:wrap;gap:6px}
+.mailrow button{min-height:44px}
+.inbox li.sore{border-color:color-mix(in srgb,var(--orange) 55%,var(--line))}
+.inbox li em{font-style:normal;color:var(--orange)}
+.planstrip{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0 0;padding:10px 12px;border-radius:10px;background:var(--bg-2);border:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+.planstrip i{font-style:normal;color:var(--gold);margin-right:6px}
+.mplan{list-style:none;margin:14px 0 6px;padding:0}
+.mplan li{display:grid;grid-template-columns:78px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);min-height:44px}
+.mplan li>span{font-size:12.5px;color:var(--muted)}
+.mplan b{display:block;font:700 15.5px/1.2 var(--display);letter-spacing:.01em;color:var(--ink-2)}
+.mplan small{display:block;font:400 12.5px/1.35 var(--body);color:var(--muted)}
+.mplan .chip{min-height:40px;min-width:52px;justify-content:center}
+.mplan li.out b,.mplan li.out small{color:var(--dim);text-decoration:line-through}
+.mplan li.none{min-height:0;padding:7px 0}
+.why{margin:8px 2px 12px}.why summary{cursor:pointer;display:inline-block;padding:10px 0;font:600 13px var(--body);color:var(--muted)}
+.why summary:hover{color:var(--ink-2)}
+.podium .ran{list-style:none;margin:10px 0;padding:0}.podium .ran li{padding:8px 0;border-top:1px solid var(--line)}
+.podium .ran p{margin:0;font-size:13px;color:var(--muted)}.podium .ran small{font:500 13px/1.4 var(--body);color:var(--ink-2)}
+.pcard,.firedc{grid-column:1/-1}
+.pcard .podium{border:0;padding:0;margin:10px 0 0;background:none}
+.firedc{border-color:color-mix(in srgb,var(--red) 50%,var(--line))}
+.note{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;margin:12px 0;padding:10px 12px;border-radius:10px;border:1px solid color-mix(in srgb,var(--cyan) 35%,var(--line));background:var(--bg-2)}
+.note p{margin:0;font-size:13.5px;line-height:1.4;color:var(--ink)}.note b{color:var(--ink-2)}
+.note .chip{min-height:40px}
+.whyline.film{border-left-color:var(--cyan)}
+.stlist{list-style:none;margin:10px 0;padding:0}
+.stlist li{padding:12px 0;border-top:1px solid var(--line)}
+.stlist .rhead{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:8px}
+.stlist .rhead b{font:700 17px var(--display);color:var(--ink-2)}
+.stlist .rhead small{font:400 12.5px/1.4 var(--body);color:var(--muted)}
+.stlist .chips button{min-height:44px;height:auto;white-space:normal;text-align:left;text-transform:none;letter-spacing:0}
+.daycard .retcard{background:none;border:0;padding:0;box-shadow:none;backdrop-filter:none}
+.roomopts button.active{border-color:var(--gold)}
+.sets{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.linkb{background:none;border:0;padding:8px 2px;min-height:0;height:auto;font:600 13px var(--body);letter-spacing:0;text-transform:none;color:var(--gold-2);text-decoration:underline;text-underline-offset:3px;box-shadow:none}
+.quick{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:0 0 10px;scrollbar-width:none}
+.quick button{flex:none;min-height:44px;padding:0 14px;font-size:13px;text-transform:none;letter-spacing:0}
+.quick button.on,.calls button.inst{border-color:var(--gold);color:var(--gold-2)}
+.lv-cap{line-height:1.4}
+@media (max-width:560px){.mplan li{grid-template-columns:66px minmax(0,1fr) auto;gap:8px}.daycard .acts{grid-template-columns:1fr 1fr}}
+.lv-grid>*,.lv-main>*{min-width:0}.lv-main{max-width:100%}
 </style>
 </head>
 <body>
@@ -2591,12 +2639,14 @@ const templates={
   review:{label:'Honest role review',due:2,cost:600,pool:'budget'},
   minutes:{label:'20 MPG across first five appearances',due:0,cost:0,pool:'budget'},
   rotation:{label:'A rotation role, 12 minutes a game',due:8,cost:0,pool:'budget'},
+  nildeal:{label:'A new NIL deal this season',due:8,cost:0,pool:'nil'},
+  finish:{label:'A winning record the rest of the way',due:8,cost:0,pool:'budget'},
   'nil-guarantee':{label:'Unsupported guaranteed NIL income',due:2,cost:8000,pool:'nil'}
 };
 
 function promise(g,id,kind,automatic=false){
   let p=playerBy(g,id);
-  if(kind==='rotation'){const on=(g.roster||[]).find(x=>x.id===id);if(on)p=on;}
+  if(kind==='rotation'||kind==='nildeal'){const on=(g.roster||[]).find(x=>x.id===id);if(on)p=on;}
   const t=templates[kind];
   if(!p||!t)throw Error('Invalid promise.');
   /* [FIX 5] an automatic duplicate returns the existing promise instead of
@@ -2611,6 +2661,7 @@ function promise(g,id,kind,automatic=false){
   const funded=!cost||g[field]>=cost;
   const pr={id:`pr-${g.season}-${g.week}-${g.promises.length}`,personId:id,name:p.name,kind,label:t.label,status:'Open',createdSeason:g.season,createdWeek:g.week,due:wk(g)+t.due,arrivalSeason:g.roster.some(x=>x.id===id)?g.season:arrival(g,p),evidence:[],cost,pool,funded};
   /* a rotation promise is judged on minutes after it was made, at the end of this season */
+  if(kind==='nildeal')pr.due=g.season*WEEKS+WEEKS;
   if(kind==='rotation'){pr.due=g.season*WEEKS+WEEKS;pr.baseMin=(p.tot&&p.tot.min)||0;pr.baseGames=p.games||0;}
   g.promises.push(pr);
   if(cost&&funded)tx(g,-cost,`${t.label} for ${p.name}`,pool);
@@ -2655,9 +2706,11 @@ function task(g,id,kind){
 /* [SETTLEMENT] Open promises are judged when the season closes. Each kind has
    its own test, and anything that cannot be judged yet is carried forward
    instead of being failed for lack of opportunity. */
-const PROMISE_TERMS={development:{evidence:2},review:{evidence:2},minutes:{appearances:5},rotation:{mpg:12,minGames:3},'nil-guarantee':{funded:true}};
+const PROMISE_TERMS={development:{evidence:2},review:{evidence:2},minutes:{appearances:5},rotation:{mpg:12,minGames:3},nildeal:{deal:true},finish:{record:true},'nil-guarantee':{funded:true}};
 function promiseVerdict(g,pr){
   const term=PROMISE_TERMS[pr.kind]||{evidence:1},person=findPerson(g,pr.personId);
+  if(term.record){const w=(g.record.w||0)-(pr.baseW||0),l=(g.record.l||0)-(pr.baseL||0);return {kept:w>l,reason:`${w}-${l} after you said it`};}
+  if(term.deal)return {kept:!!person&&person.nilDeal===g.season,reason:person&&person.nilDeal===g.season?'you found her the deal':'the deal never came'};
   if(term.funded)return {kept:!!pr.funded,reason:pr.funded?'the NIL commitment was funded':'the NIL commitment was never funded'};
   if(term.mpg){
     if(!person)return {kept:false,reason:'she is no longer in the program'};
@@ -2915,6 +2968,8 @@ const Careers=(()=>{
     if(!game||typeof game!=='object'||!Array.isArray(game.roster))return null;
     return Core.normalize(game);
   }
+  /* seventeen decimals of a hidden weight help nobody; long fractions are stored short */
+  const slim=(k,v)=>typeof v==='number'&&!Number.isInteger(v)?Math.round(v*1e7)/1e7:v;
   function save(s,id,g,at){
     if(!id)throw Error('No career is open.');
     const idx=index(s),row={...meta(g),...previewOf(g),id,updatedAt:Number.isFinite(+at)?+at:clock()};
@@ -2922,7 +2977,7 @@ const Careers=(()=>{
     /* merge over the existing entry so a name and note survive every save. */
     const merged=i>=0?{...idx.list[i],...row}:row;
     if(i>=0)idx.list[i]=merged;else idx.list.push(merged);
-    try{s.setItem(KEY(id),JSON.stringify(g));}
+    try{s.setItem(KEY(id),JSON.stringify(g,slim));}
     catch(e){throw Error('Your browser storage is full. Delete a career to make room.');}
     idx.active=id;
     writeIndex(s,idx);
@@ -4159,11 +4214,15 @@ function create(g,gm){
   const ids=rot.map(x=>x.id);
   const rest=g.roster.filter(p=>!p.injured&&!p.rs&&!ids.includes(p.id)).sort((a,b)=>b.ovr-a.ovr);
   const mine=[...ids.map(id=>g.roster.find(p=>p.id===id)).filter(Boolean),...rest].slice(0,10);
+  /* a trainer's room night: whoever can stand up dresses */
+  if(mine.length<5)for(const p of g.roster.slice().sort((a,b)=>(a.injuredWeeks||0)-(b.injuredWeeks||0)))if(mine.length<5&&!mine.includes(p))mine.push(p);
   const rep=Coach.report(g,gm.opp);
   const us=team(g.school,mine,{off:g.tactics.offense,def:g.tactics.defense},rep.edge-rep.parts.fatigue+(g.chemistry-50)/12+(gm.home?(typeof Leg!=='undefined'?Leg.homeEdge(g):2.5):gm.neutral?1.25:0)+PARITY);
   us.depth=Math.min(mine.length,Math.max(7,depth));
   g.coach.book=checkBook(g.coach.book,g.tactics.offense);
   us.book=JSON.parse(JSON.stringify(g.coach.book));
+  us.book.sets=SETS.filter(k=>g.coach.sets&&g.coach.sets[k]>=2);
+  for(const k of us.book.sets){us.book.w[k]=2;us.book.reps[k]=g.coach.sets[k];}
   const X=typeof Prog!=='undefined'?Prog:null;
   us.detail=X?X.detail(g):0;us.dd=X?X.ddetail(g):0;
   us.to=(RULES[g.rules]||RULES.ncaaw).timeouts;
@@ -4190,6 +4249,9 @@ function create(g,gm){
     const prep=(g.coach.prep||0)+(X?X.filmBonus(g):0);
     if(prep>=1)us.scout[PLAYS[fav[0]].family]=1;
     if(prep>=2)us.scout[PLAYS[fav[1]].family]=1;
+    /* the scouting note: their favourite call, and the coverage that bothers it */
+    const nt=typeof Desk!=='undefined'?Desk.noteFor(g,gm.opp):null;
+    if(nt){us.note={key:nt.key,fam:nt.fam,cov:nt.cov,call:nt.call,short:nt.short,covName:nt.covName,n:0,pts:0,all:0,allPts:0};if(nt.use)us.gp.covFam[nt.fam]=nt.cov;}
     us.scoutNote=prep>=1?fav.slice(0,prep>=2?2:1).map(k=>PLAYS[k].name):[];
     /* and they have film on us too */
     const mine2=CALLS.slice().sort((a,b)=>us.book.w[b]-us.book.w[a]);
@@ -4307,6 +4369,32 @@ const PLAYS={
     cov:{base:0,switch:0,drop:0,hedge:0,ice:0,zone:0,match:0,one:.4,box:.2,blitz:.6},loc:{three:.26,mid:.04,rim:.7},
     opp:{rim:'transition layup',three:'trail three',mid:'pull-up'},counter:''}
 };
+/* sets a team has to install in practice before they reach the call sheet */
+Object.assign(PLAYS,{
+  spain:{name:'Spain ball screen',short:'Spain action',family:'spain',base:5.5,clock:[6,9,14],risk:.125,
+    roles:[['handler',['PLY','IQ','SHT'],'p'],['roller',['SCR','FIN','ATH'],'i'],['back screener',['SHT','IQ','MOV'],'p']],fin:[.36,.34,.24],
+    cov:{base:.6,switch:-1.2,drop:1.8,hedge:.8,ice:-.2,zone:-1.6,match:-.4,one:-.8,box:.2,blitz:-.6},loc:{three:.36,mid:.14,rim:.5},
+    opp:{rim:'lob to the roller',three:'pop three',mid:'pull-up window'},counter:'pop instead of roll'},
+  hammer:{name:'Hammer',short:'Hammer action',family:'hammer',base:5.4,clock:[6,9,13],risk:.12,
+    roles:[['baseline driver',['ATH','PLY','FIN'],'p'],['corner shooter',['SHT','MOV','SHT'],'p'],['flare screener',['SCR','IQ','REB'],'i']],fin:[.26,.54,.08],
+    cov:{base:.4,switch:-.8,drop:.8,hedge:.6,ice:1.4,zone:1.2,match:.2,one:1.8,box:.4,blitz:.8},loc:{three:.62,mid:.06,rim:.32},
+    opp:{rim:'baseline layup',three:'corner three',mid:'floater'},counter:'finish the drive'},
+  elevator:{name:'Elevator doors',short:'elevator screen',family:'elevator',base:5.4,clock:[5,8,12],risk:.115,
+    roles:[['shooter',['SHT','MOV','SHT'],'p'],['door',['SCR','REB','IQ'],'i'],['passer',['PLY','IQ','IQ'],'p']],fin:[.72,.12],
+    cov:{base:1,switch:-1.6,drop:1.6,hedge:.2,ice:.6,zone:.2,match:-.8,one:.6,box:-.4,blitz:.4},loc:{three:.72,mid:.12,rim:.16},
+    opp:{rim:'slip to the rim',three:'wide-open three',mid:'curl jumper'},counter:'slip the door'},
+  flex:{name:'Flex',short:'flex cut',family:'flex',base:5.4,clock:[7,10,15],risk:.12,
+    roles:[['cutter',['FIN','MOV','IQ'],'i'],['screener',['SCR','SHT','IQ'],'p'],['passer',['PLY','IQ','SHT'],'p']],fin:[.52,.3],
+    cov:{base:.8,switch:.2,drop:-.4,hedge:1.4,ice:.8,zone:-1.6,match:-.6,one:-.4,box:.4,blitz:1.4},loc:{three:.18,mid:.26,rim:.56},
+    opp:{rim:'baseline layup',three:'pop three',mid:'elbow jumper'},counter:'reject the screen'},
+  ghost:{name:'Ghost screen',short:'ghost screen',family:'ghost',base:5.4,clock:[4,7,11],risk:.115,
+    roles:[['handler',['ATH','PLY','FIN'],'p'],['ghost',['SHT','MOV','IQ'],'p']],fin:[.44,.44],
+    cov:{base:.2,switch:1.8,drop:-.4,hedge:1.2,ice:.4,zone:-1.2,match:-.2,one:.2,box:.2,blitz:1.8},loc:{three:.46,mid:.1,rim:.44},
+    opp:{rim:'driving lane',three:'pop three',mid:'pull-up window'},counter:'set it for real'}
+});
+const SETS=['spain','hammer','elevator','flex','ghost'];
+const SETNOTE={spain:'Beats a dropping big. Struggles with switches.',hammer:'Corner three off a baseline drive. Beats zones and ice.',elevator:'Frees your best shooter. Struggles with switches.',flex:'Layups off a baseline cut. Beats traps and hedges.',ghost:'Beats switches and traps. Needs a shooter who can move.'};
+const callsOf=T=>CALLS.concat((T.book&&T.book.sets)||[]);
 const CALLS=['pnr','zoom','iso','post','spot','horns','motion'];
 const SYSBOOK={
   'Five-Out':{pnr:2,zoom:3,iso:1,post:0,spot:3,horns:1,motion:1},
@@ -4417,11 +4505,13 @@ function possession(m){
     else if(sh==='again'&&O.lastCall&&PLAYS[O.lastCall]&&O.lastCall!=='trans'&&!flow)key=O.lastCall;
     else if((shot<9||hurry)&&book.late!=='best'&&!flow)key=book.late;
     else{
-      const opts=CALLS.filter(k=>book.w[k]>0&&k!==prev);
+      const opts=callsOf(O).filter(k=>book.w[k]>0&&k!==prev);
       key=pickW(m,opts.length?opts:['motion'],k=>book.w[k]*(shot<9&&PLAYS[k].clock[1]>8?.4:1)*(D.adj.double&&k==='post'?.6:1));
     }
     O.fb=false;
-    const play=PLAYS[key],fam=play.family,cov=D.gp.covFam[fam]||covOf(D);
+    const play=PLAYS[key],fam=play.family,
+      /* a scouted coverage is a read, not a law: they get to it a little under half the time */
+      cov=(D.note&&D.note.fam===fam&&D.gp.covFam[fam]===D.note.cov&&rnd(m)>.45?'':D.gp.covFam[fam])||covOf(D);
     const crew=cast(m,of,play,O.gp.feature);
     /* 2. personnel fit */
     const P=clamp((avg(crew,c=>c.score-c.p.ovr)+2.6)/3.5,-2,2);
@@ -4674,6 +4764,7 @@ function ftEvent(m){
     p.st.ftm+=1;O.t.ftm+=1;p.st.pts+=1;f.made+=1;credit(m,f.side,1);momentum(m,f.side,.15);
     if(f.key&&O.fam[f.key])O.fam[f.key].pts+=1;
     if(f.cov&&D.cv[f.cov])D.cv[f.cov].pts+=1;
+    if(D.note&&f.key===D.note.key){D.note.allPts+=1;if(f.cov===D.note.cov)D.note.pts+=1;}
     const h=m.hist[m.hist.length-1];if(h&&h.o===f.side)h.pts+=1;
   }
   f.left-=1;
@@ -4989,6 +5080,27 @@ function clockOut(m){
     }
   }
 }
+/* one sentence for the trip: what was run, what met it, who won */
+const SAY={pnr:'a high ball screen',zoom:'Zoom',iso:'an isolation',post:'a post entry',spot:'drive and kick',horns:'Horns',motion:'motion',spain:'Spain ball screen',hammer:'Hammer',elevator:'Elevator doors',flex:'Flex',ghost:'a ghost screen'};
+const MET={base:'played it straight',zone:'sat in a zone',switch:'switched it',drop:'dropped the big',hedge:'jumped the screen',ice:'forced it sideline',match:'matched up out of the zone',one:'showed a 1-3-1',box:'face-guarded your best',blitz:'trapped the ball'};
+function plain(m,L){
+  const b=L.bd;if(!b)return '';
+  const us=L.off==='us',O=m[L.off],pl=PLAYS[b.play],of=floor(O),who=of[L.shooter],n=who?who.name.split(' ').slice(-1)[0]:O.name;
+  const run=b.play==='trans'?`${us?'You':'They'} ran out in transition`:`${us?'You':'They'} ran ${SAY[b.play]||pl.name}`;
+  const met=b.play==='trans'?`${us?'they':'you'} were getting back`:`${us?'they':'you'} ${us&&b.cov==='box'?'face-guarded your best':!us&&b.cov==='box'?'face-guarded their best':MET[b.cov]||'played it straight'}`;
+  const twist=b.note==='they sat on it'?' and knew it was coming':b.note.startsWith('counter:')?`, and ${us?'you had':'they had'} the counter`:b.note==='counter botched'?', and the counter fell apart':b.note==='missed the read'?', and the read was missed':b.note==='blow-by'?` and got beat off the dribble`:b.note==='ball pressure'?' and got into the ball':b.note==='gap help'?' and helped from the gap':b.note==='giving up size'?' and gave up size':b.note==='length on the ball'?' with length on the ball':b.note==='forced baseline'?' and forced it baseline':'';
+  let win;
+  if(L.to)win=`${b.guard} and the defense won it: ${n} turned it over`;
+  else if(L.blocked)win=`${n} got to her spot and had it blocked`;
+  else{
+    const shot=L.type==='three'?'three':L.type==='rim'?'shot at the rim':'jumper';
+    if(L.ft&&!L.made)win=`${n} won it and got fouled`;
+    else if(b.state>=3)win=`${n} won it clean: open ${shot}, ${L.made?'good':'missed'}`;
+    else if(b.state===2)win=`${n} had a step: ${shot}, ${L.made?'good':'missed'}`;
+    else win=L.made?`${b.guard} was there, and ${n} made a tough ${shot} anyway`:`${b.guard} won it: contested ${shot}, missed`;
+  }
+  return `${run}, ${met}${twist}, and ${win}.`;
+}
 function step(m){
   if(m.done)return m;
   const r=R(m),before=[m.us.score,m.them.score];
@@ -5004,6 +5116,9 @@ function step(m){
   }
   possession(m);
   const L=m.last,bd=L.bd||{};
+  L.line=plain(m,L);
+  /* the scouting note is judged on trips that ended in that call */
+  if(m.us.note&&L.off==='them'&&bd.play===m.us.note.key){const t=m.us.note,d=m.them.score-before[1],on=bd.cov===t.cov;t.all+=1;t.allPts+=d;if(on){t.n+=1;t.pts+=d;}}
   m.hist.push({o:L.off,k:bd.play||'',c:bd.cov||'',s:bd.state??-1,t:L.type,m:L.made,to:L.to,lv:!!L.live,orb:L.orb||0,ct:bd.contest??50,pts:L.off==='us'?m.us.score-before[0]:m.them.score-before[1]});
   if(m.hist.length>40)m.hist.shift();
   m.restart={team:m.ball,type:L.ft?'after free throws':L.dead?'inbound':L.made?'baseline inbound':'live',clock:m.clock,shot:30,per:m.per,ot:m.ot};
@@ -5084,7 +5199,7 @@ function timeout(m){
   stoppage(m,'timeout');
   staffFeed(m);
 }
-function call(m,key){if(!PLAYS[key]||key==='trans')throw Error('Unknown call.');m.us.force=m.us.force===key?'':key;}
+function call(m,key){if(!callsOf(m.us).includes(key))throw Error('That set is not installed.');m.us.force=m.us.force===key?'':key;}
 function sub(m,inIdx,outIdx){
   const U=m.us;
   if(!U.p[inIdx]||!U.on.includes(outIdx)||U.on.includes(inIdx))throw Error('That swap is not available.');
@@ -5119,6 +5234,10 @@ function setMatch(m,offId,defId){
   staffFeed(m);
   return g.match[offId]?`${def.name.split(' ').slice(-1)[0]} on ${off.name.split(' ').slice(-1)[0]}.`:'Matchup cleared. Position rules again.';
 }
+/* one tap: your best defender for each of their five */
+function bestMatch(m){autoMatch(m.us,floor(m.them));const n=Object.keys(m.us.gp.match).length;staffFeed(m);return n?'Best matchups set for the five on the floor.':'A zone has no matchups to set.';}
+/* one tap: the coverage from the scouting note, only against that call */
+function useNote(m){const n=m.us.note;if(!n)throw Error('No scouting note for this game.');const c=m.us.gp.covFam;if(c[n.fam]===n.cov){delete c[n.fam];return 'Back to your base coverage.';}c[n.fam]=n.cov;return `${n.covName} every time they run the ${n.short}.`;}
 function setMode(m,mode){if(['full','coach','fast'].includes(mode))m.mode=mode;}
 const MODES={full:['Full control','Stops at every whistle.'],coach:['Coach mode','Stops for timeouts, breaks, injuries, foul trouble and tight finishes.'],fast:['Fast sim','Stops only at the breaks and the final minute of a close game.']};
 const READY=[[55,'Emergency'],[65,'Limited'],[75,'Functional'],[85,'Reliable'],[101,'Featured']];
@@ -5192,6 +5311,16 @@ function finish(m,g,gm){
   const fams=T=>Object.entries(T.fam).map(([k,f])=>({k,n:f.n,pts:f.pts,to:f.to,A:r1(f.A/Math.max(1,f.n))})).sort((a,b)=>b.n-a.n);
   const covs=T=>Object.entries(T.cv).map(([k,f])=>({k,n:f.n,pts:f.pts}));
   gm.box={us:s.us,them:s.them,p:pl(m.us),o:pl(m.them).slice(0,5),shots:m.shots.slice(0,90),t:{us:m.us.t,them:m.them.t},plays:fams(m.us),oplays:fams(m.them).slice(0,4),cov:covs(m.us)};
+  /* did the film show up? */
+  const nt=m.us.note;
+  if(nt&&nt.all){
+    const r=nt.pts/Math.max(1,nt.n),used=nt.n>=3;
+    gm.film={used,n:nt.n,pts:nt.pts,all:nt.all,text:!used?`The scouting note said ${nt.covName.toLowerCase()} against the ${nt.short}. You barely used it, and they scored ${nt.allPts} on ${nt.all} tries`
+      :r<=1?`The film showed up: ${nt.covName.toLowerCase()} against the ${nt.short}, ${nt.n} times, ${nt.pts} points allowed`:`The film showed up and they beat it anyway: ${nt.covName.toLowerCase()} against the ${nt.short}, ${nt.n} times, ${nt.pts} points allowed`};
+    gm.box.film=gm.film;
+  }
+  const inst=(m.us.book.sets||[]).map(k=>[k,m.us.fam[k]]).filter(x=>x[1]&&x[1].n>=2).sort((a,b)=>b[1].pts-a[1].pts)[0];
+  if(inst)gm.box.inst=`${PLAYS[inst[0]].name}, installed in practice: ${inst[1].pts} points on ${inst[1].n} trips`;
   g.an=g.an||{n:0,us:tot(),them:tot(),pf:0,pa:0};
   g.an.plays=g.an.plays||{};g.an.cov=g.an.cov||{};
   for(const f of gm.box.plays){const x=g.an.plays[f.k]=g.an.plays[f.k]||{n:0,pts:0,to:0,A:0};x.n+=f.n;x.pts+=f.pts;x.to+=f.to;x.A+=f.A*f.n;}
@@ -5202,7 +5331,7 @@ function finish(m,g,gm){
   for(const k of Object.keys(m.us.t)){g.an.us[k]=(g.an.us[k]||0)+m.us.t[k];g.an.them[k]=(g.an.them[k]||0)+m.them.t[k];}
   return gm;
 }
-return {RULES,MODES,PLAYS,CALLS,RISKS,COUNTERS,STATES,REPS_MAX,defaultBook,checkBook,repsUsed,ADJ,SHOUTS,PERSONAL,create,step,simAll,simUntil,setAdj,call,shout,timeout,sub,setPlan,setMatch,setMode,setPackage,halfPlans,setHalf,PKG,bestFive,finish,summary,factors,floor,clockText,
+return {SETS,SETNOTE,callsOf,bestMatch,useNote,RULES,MODES,PLAYS,CALLS,RISKS,COUNTERS,STATES,REPS_MAX,defaultBook,checkBook,repsUsed,ADJ,SHOUTS,PERSONAL,create,step,simAll,simUntil,setAdj,call,shout,timeout,sub,setPlan,setMatch,setMode,setPackage,halfPlans,setHalf,PKG,bestFive,finish,summary,factors,floor,clockText,
   derive,readiness,diagnose,lineupNotes,diag,timeoutValue,rules:R,finalPeriod};
 })();
 
@@ -5257,6 +5386,7 @@ function playGame(g,gm){
       [(u.orbp-t.orbp)*50*s,`Offensive rebounds: ${tu.orb} to their ${tt.orb}`],
       [(u.ftr-t.ftr)*35*s,`Free throws: ${u.ft} to their ${t.ft}`]].sort((a,b)=>b[0]-a[0]);
     gm.why.box=c[0][1];
+    if(gm.film)gm.why.film=gm.film.text;
   }
   const cond=1-((g.coach&&g.coach.cond)||0)/250;
   const recLvl=Coach.facility(g,'recovery');
@@ -5442,6 +5572,7 @@ function advance(g,t,name,auto,m){
       if(won){g.record.w+=1;t.wins+=1;}else{g.record.l+=1;t.losses+=1;if(!t.eliminated)t.eliminated=name;}
       creditAppearances(g);
       Prog.tourneyXp(g,won,/Final$|Championship/.test(name)&&!/Final Four|Semifinal|Quarterfinal/.test(name),t.key==='ncaa');
+      if(typeof Desk!=='undefined')Desk.postGame(g,{opp,win:won,margin:ourScore-theirScore,score:[ourScore,theirScore],oppOvr:Math.round((a.us?b:a).rating),round:name});
       Core.log(g,`${g.school} ${won?'beat':'lost to'} ${opp} ${ourScore}-${theirScore} in the ${t.key==='ncaa'?'':'conference '}${name}.`);
     }
   }
@@ -5611,7 +5742,10 @@ function ensure(g){
   if(!pg.me)pg.me={name:g.manager||'Coach',bg:null,xp:0,lvl:1,pts:0,skills:{},rec:{w:0,l:0,seasons:0,titles:0,stops:[g.school]}};
   if(!pg.assts){const base=60+(g.prestige||3)*3.2;pg.assts=Object.keys(ROLES).map(r=>mkAsst(g,r,base+R(g)*10-5));
     pg.assts.forEach((x,i)=>{const [f,...l]=x.name.split(' ');if(pg.assts.slice(0,i).some(y=>y.name.split(' ')[0]===f))x.name=FIRST[(FIRST.indexOf(f)+3+i*5)%FIRST.length]+' '+l.join(' ');});}
-  if(!pg.cal||pg.cal.week!==g.week||pg.cal.season!==g.season)pg.cal={season:g.season,week:g.week,day:0,log:[],film:0,n:{}};
+  if(!pg.cal||pg.cal.week!==g.week||pg.cal.season!==g.season)pg.cal={season:g.season,week:g.week,day:0,beat:0,log:[],film:0,n:{},mail:{}};
+  /* a save from before the day had three beats opens on Monday morning of its week */
+  if(pg.cal.beat===undefined){pg.cal.day=0;pg.cal.beat=0;pg.cal.log=[];pg.cal.mail={};pg.cal.note='';}
+  if(!pg.cal.mail)pg.cal.mail={};
   lg(g);
   if(typeof Leg!=='undefined'&&!pg.inLeg){pg.inLeg=true;try{const x=Leg.ensure(g);if(x.rgSeason!==g.season&&g.week<=4&&(g.schedule||[]).length){x.rgSeason=g.season;Leg.rivalryGame(g);}}finally{pg.inLeg=false;}}
   return pg;
@@ -5678,7 +5812,7 @@ function doDay(g,key){
   if(!p||p.type!=='pick')throw Error('Nothing to schedule today.');
   const a=ACTS[key];if(!a)throw Error('Unknown activity.');
   if(a.max&&(c.n[key]||0)>=a.max)throw Error(`${a.label}: ${a.max} a week is the limit.`);
-  c.n[key]=(c.n[key]||0)+1;c.log[c.day]=key;c.day+=1;
+  c.n[key]=(c.n[key]||0)+1;c.log[c.day]=key;
   const fam=g.coach.fam;
   if(key==='practice'){fam.off=clamp(fam.off+1.2,0,100);fam.def=clamp(fam.def+1.2,0,100);for(const x of g.roster)x.fatigue=clamp((x.fatigue||0)+1.5,0,100);}
   if(key==='film')c.film=Math.min(2,c.film+1);
@@ -5686,19 +5820,24 @@ function doDay(g,key){
   if(key==='recruit')g.ap+=1;
   if(key==='team'){for(const x of g.roster)x.morale=clamp((x.morale??70)+2,0,100);g.chemistry=clamp(g.chemistry+1,0,100);}
   if(key==='skill'){const ord={FR:0,SO:1,JR:2,SR:3};g.roster.filter(x=>!x.injured).sort((a,b)=>(ord[a.cls]??2)-(ord[b.cls]??2)||b.pot-a.pot).slice(0,4).forEach(x=>{x.xp=(x.xp||0)+.22*devMult(g);});}
-  c.note=dayResult(g,key);
+  c.note=dayResult(g,key)+(typeof Desk!=='undefined'?Desk.worked(g,key):'');
   return a.label;
 }
+function endDay(g){const c=ensure(g).cal;c.day+=1;c.beat=0;}
 /* the staff runs whatever you left unscheduled */
 function finishDays(g){
   const c=ensure(g).cal;let guard=0;
+  /* skipped days include their mail; the days you already lived do not */
+  if(typeof Desk!=='undefined'&&g.week<24&&c.day<5)Desk.staffMail(g);
+  if(c.beat===2)endDay(g);
   while(c.day<7&&guard++<8){
     const p=plan(g)[c.day];
     if(p.type!=='pick'){c.log[c.day]=p.type;c.day+=1;continue;}
     let k=p.def||'practice';
+    const w=g.pg.weekPlan,named=w&&w.rec&&w.season===g.season&&w.week===g.week;
+    if(k==='recruit'&&!named)k='practice';
     if(ACTS[k].max&&(c.n[k]||0)>=ACTS[k].max)k='practice';
-    if(k==='recruit')k='practice';
-    doDay(g,k);
+    doDay(g,k);endDay(g);
   }
 }
 function skipDay(g){const c=ensure(g).cal,p=plan(g)[c.day];if(p&&p.type!=='pick'&&c.day<6){c.log[c.day]=p.type;c.day+=1;}}
@@ -5750,11 +5889,12 @@ function meeting(g){
     const soon=(g.prospects||[]).filter(p=>p.offered&&p.recruit2&&!p.committed&&!p.signedElsewhere).sort((a,b)=>a.recruit2.deadline-b.recruit2.deadline)[0];
     rLine=soon?`${soon.name} is the closest offered recruit to a decision. Stay on her.`:'Nobody is waiting on a text. A recruiting-calls day still buys an action point.';
   }
-  return {opp:game?ng.opp:'',defense,man,offense,focus,deny,lines:[
+  const out={opp:game?ng.opp:'',defense,man,offense,focus,deny,lines:[
     {role:'Offense',who:who(offA,'Offense'),text:oLine},
     {role:'Defense',who:who(defA,'Defense'),text:dLine},
     {role:'Recruiting',who:who(recA,'Recruiting'),text:rLine}
   ],changes:{defense:defense!==g.tactics.defense,man:man!==(g.tactics.man||'Standard'),offense:offense!==g.tactics.offense,focus:focus!==(g.coach.practice.focus||'balanced')}};
+  return typeof Desk!=='undefined'?{...out,...Desk.extras(g,out)}:out;
 }
 function holdMeeting(g,take){
   const m=meeting(g);
@@ -5762,21 +5902,26 @@ function holdMeeting(g,take){
   const c=ensure(g).cal;
   c.met=1;
   if(!take){
-    g.pg.weekPlan={season:g.season,opp:m.opp,deny:'',taken:false};
+    g.pg.weekPlan={season:g.season,week:g.week,opp:m.opp,deny:'',taken:false,stay:true};
+    if(typeof Desk!=='undefined'&&!Desk.mail(g).length)c.beat=1;
     c.note='You stayed the course. The staff will coach what you already run.';
     return c.note;
   }
   if(m.changes.focus)Coach.setPractice(g,'focus',m.focus);
+  const sys=typeof Desk==='undefined'||Desk.planOn(g,'sys');
+  if(!sys){m.changes.man=m.changes.defense=m.changes.offense=false;}
   if(m.changes.man)Coach.setTactic(g,'man',m.man);
   if(m.changes.defense)Coach.setTactic(g,'defense',m.defense);
   if(m.changes.offense)Coach.setTactic(g,'offense',m.offense);
-  g.pg.weekPlan={season:g.season,opp:m.opp,deny:m.deny||'',taken:!!m.deny};
-  const bits=[];
+  const denied=m.deny&&m.deny.name||m.deny||'';
+  g.pg.weekPlan={season:g.season,week:g.week,opp:m.opp,deny:denied,taken:!!denied};
+  const bits=typeof Desk!=='undefined'?Desk.takePlan(g,m):[];
   if(m.changes.offense)bits.push(m.offense);
   if(m.changes.defense)bits.push(m.defense);
   if(m.changes.man)bits.push(`${m.man} rules`);
   bits.push(`${Coach.FOCI[m.focus].label} practice`);
-  if(m.deny)bits.push(`take away ${m.deny.split(' ').slice(-1)[0]}`);
+  if(g.pg.weekPlan.deny)bits.push(`take away ${denied.split(' ').slice(-1)[0]}`);
+  if(typeof Desk!=='undefined'&&!Desk.mail(g).length)c.beat=1;
   c.note=`Staff plan locked: ${bits.join(', ')}.${m.changes.defense||m.changes.offense?' Familiarity reset on the new system.':''}`;
   return c.note;
 }
@@ -5807,8 +5952,7 @@ function kindFor(g,p){
   const st=stand(g,p);
   if((p.morale??70)<64)return 'effort';
   if(st.buried)return 'minutes';
-  if((p.trustDebt||0)>=3)return 'role';
-  return 'role';
+  return 'pick';
 }
 function roomCandidates(g){
   const rm=g.pg&&g.pg.room,met=(rm&&rm.met)||{},stamp=`${g.season}:${g.week}`,out=[];
@@ -5823,6 +5967,7 @@ function roomCandidates(g){
     else if(st.games>=4&&st.mpg<11&&st.place!=='starting'&&p.ovr>=69){kind='minutes';score=60+(11-st.mpg)+(p.ovr-70);}
     else if(st.games<4&&st.place==='out of the rotation'&&p.ovr>=78){kind='minutes';score=48+(p.ovr-78);}
     else if((p.trustDebt||0)>=5){kind='role';score=40+(p.trustDebt||0)*2;}
+    else if(p.tot&&p.tot.fga>=40&&p.tot.fgm/p.tot.fga<.34&&st.games>=5){kind='form';score=38+(.34-p.tot.fgm/p.tot.fga)*100;}
     if(kind)out.push({id:p.id,kind,score,urgent});
   }
   out.sort((a,b)=>b.score-a.score||(a.id<b.id?-1:1));
@@ -5846,7 +5991,7 @@ function seedRoom(g){
 /* the ask she has already made, if this morning is late enough to hear it */
 function dueAsk(g){
   const rm=seedRoom(g),day=(g.pg.cal&&g.pg.cal.day)||0;
-  const next=(rm.asks||[]).find(a=>!a.done);
+  const next=(rm.asks||[]).find(a=>!a.done&&!a.ignored);
   if(!next||next.day>day)return null;
   const p=g.roster.find(x=>x.id===next.id);
   if(!p){next.done=true;return dueAsk(g);}
@@ -5900,11 +6045,18 @@ function openRoom(g,id){
 }
 function closeRoom(g){
   const rm=g.pg&&g.pg.room;
-  if(!rm||!rm.talk||rm.talk.from==='you')return;
+  if(!rm||!rm.talk)return;
+  if(rm.talk.from==='you'){const p=g.roster.find(x=>x.id===rm.talk.id);if(p)finishTalk(g,p,`${p.name} came by. You let it go for tonight.`);}
   rm.talk=null;
 }
 function finishTalk(g,p,line){
-  const rm=g.pg.room;
+  const rm=g.pg.room,t=rm.talk||{};
+  if(typeof Desk!=='undefined'){
+    line=Desk.soreTalk(g,p)+line;
+    if(t.b)line=`${line} ${Desk.moved(g,t.b)}`.trim();
+  }
+  if(t.kind&&t.key&&t.kind!=='portal')p.told={kind:t.kind,key:t.key,season:g.season,week:g.week,n:(p.told&&p.told.key===t.key&&p.told.season===g.season?(p.told.n||1)+1:1)};
+  if(g.pg.cal&&g.pg.cal.mail)g.pg.cal.mail['p:'+p.id]='done';
   const ask=(rm.asks||[]).find(a=>a.id===p.id&&!a.done);
   if(ask)ask.done=true;
   g.coach.met=g.coach.met||{};
@@ -5916,6 +6068,8 @@ function finishTalk(g,p,line){
   return line;
 }
 function mood(p,mor,debt){
+  /* the same comfort twice in a month is worth half; the same stall twice costs more */
+  if(p.heard){if(mor>0)mor=mor*.5;else if(mor<0||debt>0){mor=(mor||0)-2;debt=(debt||0)+1;}}
   p.morale=clamp(Math.round((p.morale??70)+(mor||0)),5,100);
   if(debt)p.trustDebt=clamp((p.trustDebt||0)+debt,0,30);
 }
@@ -5952,7 +6106,38 @@ function answerRoom(g,key){
   const p=g.roster.find(x=>x.id===t.id);
   if(!p){rm.talk=null;throw Error('She is no longer on the roster.');}
   if(t.kind==='portal')return roomPortal(g,p,t,key);
+  if(t.kind==='pick'){if(!TOPICS[key]||(key==='nil'&&Core.nilLocked(g)))throw Error('Unknown topic.');t.kind=key;return '';}
   const st=stand(g,p);
+  t.key=key;if(typeof Desk!=='undefined')t.b=Desk.snap(g,[p.id]);
+  p.heard=!!(p.told&&p.told.key===key&&p.told.kind===t.kind&&p.told.season===g.season&&g.week-p.told.week<=5);
+  try{return roomAnswer(g,p,t,st,key);}finally{delete p.heard;}
+}
+const TOPICS={minutes:['Her minutes','Where she stands, and whether that changes.'],form:['Her form','What the last few games looked like.'],role:['Her role','The job, in one sentence.'],nil:['Her NIL','What she makes, and what she thinks she should.'],family:['Home','How things are away from the gym.']};
+const nilRaise=p=>Math.max(1500,Math.round((p.ovr-58)*250/500)*500);
+function form(p){
+  const t=p.tot,n=Math.max(1,p.games||1);if(!t||!t.fga||(p.games||0)<3)return {word:'even',line:'Not enough games to say much.'};
+  const fg=t.fgm/t.fga,ts=t.pts/(2*(t.fga+.44*t.fta)||1);
+  const word=ts>=.55?'hot':ts<.44||t.to/n>=3.5?'cold':'even';
+  return {word,line:`${(t.pts/n).toFixed(1)} points a game on ${Math.round(fg*100)}% shooting, ${(t.to/n).toFixed(1)} turnovers.`};
+}
+function roomAnswer(g,p,t,st,key){
+  if(t.kind==='form'){
+    const f=form(p);
+    if(key==='film'){mood(p,f.word==='cold'?3:1,-1);p.xp=(p.xp||0)+.3;return finishTalk(g,p,`You sit in the dark with ${p.name} and run the clips. ${f.word==='hot'?'You mostly let them play.':'She sees it before you say it.'}`);}
+    if(key==='free'){mood(p,f.word==='cold'?6:2,0);p.fatigue=clamp((p.fatigue||0)-4,0,100);return finishTalk(g,p,`You tell ${p.name} to stop counting. Shoot the next one.`);}
+    if(key==='push'){if(f.word==='hot'||(p.morale??70)>=68){mood(p,1,0);p.xp=(p.xp||0)+.5;return finishTalk(g,p,`You tell ${p.name} good is not the ceiling. She stays after.`);}mood(p,-5,1);return finishTalk(g,p,`You press ${p.name} while she is already pressing herself. It was the wrong night for it.`);}
+  }
+  if(t.kind==='nil'){
+    const c=nilRaise(p),open=(g.promises||[]).find(x=>x.personId===p.id&&x.kind==='nildeal'&&x.status==='Open');
+    if(key==='pay'){if(g.nilPool<c)throw Error(`That takes ${Core.money(c)} from the NIL pool. You have ${Core.money(g.nilPool)}.`);Core.tx(g,-c,`NIL deal for ${p.name}`,'nil');p.nilDeal=g.season;mood(p,8,-1);return finishTalk(g,p,`You find ${p.name} ${Core.money(c)}.${open?' That keeps the promise you made her.':''}`);}
+    if(key==='market'){mood(p,p.ovr>=80?-2:0,-2);return finishTalk(g,p,`You show ${p.name} what the market says, with no sales pitch. She did not love it. She believed it.`);}
+    if(key==='later'){if(!open){const pr=Core.promise(g,p.id,'nildeal',true);pr.where='room';}mood(p,4,1);return finishTalk(g,p,`You tell ${p.name} there will be a new deal before the season is out. It is on the ledger today.`);}
+  }
+  if(t.kind==='family'){
+    if(key==='go'){mood(p,7,-1);p.fatigue=clamp((p.fatigue||0)-6,0,100);p.xp=Math.max(0,(p.xp||0)-.2);return finishTalk(g,p,`You send ${p.name} home for a night. She misses a day of work and comes back lighter.`);}
+    if(key==='call'){mood(p,4,-2);return finishTalk(g,p,`You call ${p.name}'s family from the office, on speaker. Her mother does most of the talking.`);}
+    if(key==='focus'){mood(p,-5,2);return finishTalk(g,p,`You tell ${p.name} to leave it at the door. She will remember that you said it.`);}
+  }
   if(t.kind==='minutes'){
     if(key==='truth'){
       if(st.place==='starting'||st.mpg>=18){mood(p,5,-1);return finishTalk(g,p,`You tell ${p.name} the truth: she is in the middle of this team. She needed to hear it.`);}
@@ -5964,7 +6149,7 @@ function answerRoom(g,key){
       if(open){mood(p,2,0);return finishTalk(g,p,`You remind ${p.name} the promise is already on the board. She is still waiting on the minutes.`);}
       Core.promise(g,p.id,'rotation',true);
       const made=(g.promises||[]).find(x=>x.personId===p.id&&x.kind==='rotation'&&x.status==='Open');
-      if(made){made.baseMin=(p.tot&&p.tot.min)||0;made.baseGames=p.games||0;made.name=p.name;}
+      if(made){made.baseMin=(p.tot&&p.tot.min)||0;made.baseGames=p.games||0;made.name=p.name;made.where='room';}
       mood(p,7,2);
       return finishTalk(g,p,`You promise ${p.name} a rotation role, twelve minutes a game. It is on the ledger. She will know if you do not mean it.`);
     }
@@ -6027,13 +6212,39 @@ function roomView(g){
     const line=t.line||`${p.name} sits down. ${r.suitor} is in her ear.${heard} ${ret.meet} spring meeting${ret.meet===1?'':'s'} left this week.`;
     return {id:p.id,kind:'portal',kicker,title:'She might leave',line,opts:opts.slice(0,3),canClose:t.from!=='you'||r.did.length>0};
   }
-  const titles={minutes:'Playing time',effort:'Where her head is',role:'Her role'};
+  const TOLD={truth:'told her exactly where she stands',promise:'promised her a rotation role',dodge:'told her the minutes would work themselves out',back:'told her you had her back',demand:'demanded more',ask:'asked what was wrong, and listened',honest:'named her role',vague:'told her she would play',job:'gave her a skill to chase',film:'watched film with her',free:'told her to shoot the next one',push:'told her good was not the ceiling',pay:'found her an NIL deal',market:'showed her the real market',later:'said a new deal was coming',go:'sent her home for a night',call:'called her family with her',focus:'told her to leave it at the door'};
+  const mem=p.told&&TOLD[p.told.key]?` Last time, week ${p.told.week}${p.told.season!==g.season?' last season':''}, you ${TOLD[p.told.key]}. She remembers.`:'';
+  if(t.kind==='pick'){
+    const f=form(p),c=nilRaise(p);
+    return {id:p.id,kind:'pick',kicker,title:p.name,line:`${st.line} ${f.line} Morale ${Math.round(p.morale??70)}.${mem} What is this about?`,canClose:true,
+      opts:Object.entries(TOPICS).filter(([k])=>k!=='nil'||!Core.nilLocked(g)).map(([k,[l,n]])=>({k,label:l,note:k==='nil'?`${n} A real deal would run ${Core.money(c)}.`:n}))};
+  }
+  const titles={minutes:'Playing time',effort:'Where her head is',role:'Her role',form:'Her form',nil:'Her NIL',family:'Home'};
+  const fm=form(p);
   const lines={
+    form:`${t.from==='her'?`${p.name} has the laptop open already.`:`You pull up a chair next to ${p.name}.`} ${fm.line}`,
+    nil:`${p.name} knows what the other programs pay. ${p.nilDeal===g.season?'You already found her a deal this season.':`A real deal would run ${Core.money(nilRaise(p))}. The pool has ${Core.money(g.nilPool)}.`}`,
+    family:`${p.name} does not talk about home much. You asked, and waited.`,
     minutes:t.from==='her'?`${p.name} closes the door. "I need to know where I stand." ${st.line}`:`You called ${p.name} in. She waits. ${st.line}`,
     effort:t.from==='her'?`${p.name} does not sit right away. Morale is ${Math.round(p.morale??70)}. "I am not myself out there."`:`You called ${p.name} in because something is off. Morale is ${Math.round(p.morale??70)}.`,
     role:t.from==='her'?`${p.name} wants a straight answer about her job. ${st.line}`:`You called ${p.name} in to talk about where she fits. ${st.line}`
   };
   const opts={
+    form:[
+      {k:'film',label:'Watch it with her',note:'Skill work and a little trust.'},
+      {k:'free',label:'Take the pressure off',note:'Best for a player who is cold. Fresher legs too.'},
+      {k:'push',label:'Push her',note:'Lands when she is playing well. Hurts when she is not.'}
+    ],
+    nil:[
+      {k:'pay',label:`Find her ${Core.money(nilRaise(p))}`,note:'From the NIL pool, today.',disabled:g.nilPool<nilRaise(p)},
+      {k:'market',label:'Show her the real market',note:'Honest numbers. She trusts you more and likes it less.'},
+      {k:'later',label:'Promise a deal this season',note:'It goes on the ledger today. Come back to her NIL and pay it.'}
+    ],
+    family:[
+      {k:'go',label:'Send her home for a night',note:'Morale and legs. She loses a little work.'},
+      {k:'call',label:'Call home with her',note:'Trust with her, and with them.'},
+      {k:'focus',label:'Tell her to leave it at the door',note:'She will not forget it.'}
+    ],
     minutes:[
       {k:'truth',label:'Tell her the truth',note:'Where she actually fits. She trusts you either way.'},
       {k:'promise',label:'Promise a rotation role',note:'Twelve minutes a game. It goes on the ledger, and the season checks it.'},
@@ -6050,7 +6261,7 @@ function roomView(g){
       {k:'job',label:'Give her a job',note:'A skill to chase in practice, and a reason to stay in the gym.'}
     ]
   };
-  return {id:p.id,kind:t.kind,kicker,title:titles[t.kind]||'Locker room',line:lines[t.kind]||'',opts:opts[t.kind]||[],canClose:t.from==='her'};
+  return {id:p.id,kind:t.kind,kicker,title:titles[t.kind]||'Locker room',line:(lines[t.kind]||'')+mem,opts:opts[t.kind]||[],canClose:true};
 }
 /* the morning the hub opens on: a date, a clock, and yesterday's result */
 function morning(g){
@@ -6061,45 +6272,8 @@ function morning(g){
   const months=['January','February','March','April','May','June','July','August','September','October','November','December'];
   const DAYFULL=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
   const p=plan(g)[c.day];
-  const time=!p||p.type==='off'?'9:00 a.m.':p.type==='game'?'9:00 a.m.':'7:00 a.m.';
+  const time=typeof Desk!=='undefined'?Desk.beat(g).time:'7:00 a.m.';
   return {day:DAYS[c.day]||'Mon',full:DAYFULL[c.day]||'Monday',date:`${months[t.getUTCMonth()]} ${t.getUTCDate()}`,year:t.getUTCFullYear(),time,phase:Core.phase(g),note:c.note||''};
-}
-/* two or three notes that can still change the day. Quiet mornings stay quiet. */
-function inbox(g){
-  ensure(g);
-  const items=[];
-  const ask=dueAsk(g);
-  if(ask){
-    const p=g.roster.find(x=>x.id===ask.id);
-    const suitor=ask.kind==='portal'&&g.pg.ret&&((g.pg.ret.list||[]).find(r=>r.id===ask.id)||{}).suitor;
-    const text=ask.kind==='portal'
-      ?`${p.name} heard from ${suitor||'another program'}. She wants to talk before this gets away.`
-      :ask.kind==='minutes'
-      ?`${p.name} wants a minute before practice. It is about where she stands.`
-      :ask.kind==='effort'
-      ?`${p.name} is not herself. She asked to see you this morning.`
-      :`${p.name} wants to know where she fits in this team.`;
-    items.push({k:'player',who:p.name,text,act:'room',id:p.id});
-  }
-  const qs=(g.questions||[]).filter(q=>!q.answered);
-  if(qs.length)items.push({k:'rec',who:qs[0].name,text:`${qs[0].name} texted overnight. She is waiting on an answer, and it does not cost an action point.`,act:'open-q',id:qs[0].id});
-  const md=g.pg.media;
-  if(md&&md.season===g.season&&md.q&&!md.q.answered)items.push({k:'media',who:'Local desk',text:`The local desk wants a quote: ${md.q.text}`,act:'tab',tab:'media'});
-  const hurt=(g.roster||[]).filter(p=>p.injured);
-  const low=(g.roster||[]).filter(p=>!p.injured&&(p.morale??70)<62).sort((a,b)=>(a.morale??70)-(b.morale??70));
-  const tired=(g.roster||[]).filter(p=>!p.injured&&(p.fatigue||0)>=45).sort((a,b)=>(b.fatigue||0)-(a.fatigue||0));
-  if(hurt.length)items.push({k:'player',who:hurt[0].name,text:`${hurt[0].name} is in the training room, out about ${hurt[0].injuredWeeks} week${hurt[0].injuredWeeks===1?'':'s'}. Do not count on her today.`,act:'tab',tab:'roster'});
-  else if(low.length&&!(ask&&low[0].id===ask.id))items.push({k:'player',who:low[0].name,text:`${low[0].name} is quiet. Morale is ${Math.round(low[0].morale)}. A real conversation would land better than another hard practice.`,act:'tab',tab:'roster'});
-  else if(tired.length)items.push({k:'player',who:tired[0].name,text:`${tired[0].name}'s legs are heavy, fatigue ${Math.round(tired[0].fatigue)}. Recovery today gives her more than another practice.`,act:'tab',tab:'tactics'});
-  if(items.length<3){
-    const ng=typeof Coach!=='undefined'?Coach.nextGame(g):null,def=asst(g,'def'),rec=asst(g,'rec');
-    if(ng&&g.week<=20&&def){
-      let tip='';
-      try{tip=(Coach.scout(g,ng.opp).tips||[])[0]||'';}catch(e){tip='';}
-      if(tip)items.push({k:'staff',who:def.name,text:`${def.name} left a note on ${ng.opp}. ${tip}`,act:'tab',tab:'tactics'});
-    }else if(rec&&qs.length)items.push({k:'staff',who:rec.name,text:`${rec.name}: ${qs.length} recruit${qs.length===1?' is':'s are'} waiting on a text. Answer before the week gets away.`,act:'tab',tab:'board'});
-  }
-  return items.slice(0,3);
 }
 
 /* ---------------- league, bracketology, Selection Sunday ---------------- */
@@ -6242,7 +6416,7 @@ function retInit(g){
     if(risk>=24)list.push({id:p.id,name:p.name,ovr:p.ovr,cls:p.cls,pos:p.pos,risk,ask,known:false,status:'open',suitor:pick(g,progs().filter(x=>x.school!==g.school&&Math.abs((x.prestige||3)-(g.prestige||3))<=1)).school,did:[]});
   }
   list.sort((a,b)=>b.risk*b.ovr-a.risk*a.ovr);
-  pg.ret={season:g.season,list:list.slice(0,6),meet:2,log:[]};
+  pg.ret={season:g.season,list:list.slice(0,6),meet:5,log:[]};
   if(pg.ret.list.length)Core.log(g,`Spring retention: ${pg.ret.list.length} player${pg.ret.list.length===1?' is':'s are'} hearing from other programs.`);
 }
 function retPitch(g,id,key){
@@ -6251,7 +6425,7 @@ function retPitch(g,id,key){
   const r=ret.list.find(x=>x.id===id),p=g.roster.find(x=>x.id===id);
   if(!r||!p||r.status!=='open')throw Error('She has already decided.');
   if(key==='release'){r.status='left';Core.enterPortal(g,id,'Left after the spring meeting');g.chemistry=clamp(g.chemistry+1,0,100);return `${p.name} enters the portal with your blessing.`;}
-  if(ret.meet<1)throw Error('No meetings left this week.');
+  if(ret.meet<1)throw Error('No spring meetings left.');
   if(r.did.includes(key))throw Error('You already made that pitch.');
   let cut=0,msg='';
   if(key==='talk'){cut=9;r.known=true;p.morale=clamp((p.morale??70)+4,0,100);msg=`She wants: ${ASKS[r.ask].toLowerCase()}.`;}
@@ -6267,9 +6441,8 @@ function retWeek(g){
   const pg=g.pg;
   if(g.week===24&&(!pg.ret||pg.ret.season!==g.season)){retInit(g);return;}
   const ret=pg.ret;if(!ret||ret.season!==g.season||ret.closed)return;
-  ret.meet=2;
   for(const r of ret.list)if(r.status==='open'&&R(g)<.3)r.risk=clamp(r.risk+4,1,95);
-  if(g.week>=27){
+  if(g.week>=25){
     for(const r of ret.list){
       if(r.status!=='open')continue;
       if(R(g)<r.risk/100*.8){r.status='left';try{Core.enterPortal(g,r.id,`Transferred to ${r.suitor}`);}catch(e){}}
@@ -6316,7 +6489,7 @@ function carousel(g){
     if(jobs.length)Core.log(g,`${jobs.map(j=>j.school).join(' and ')} asked about you for the head coaching job.`);
     if(g.career==='asst'&&!jobs.length)Core.log(g,`No head coaching calls this year. Assistant rating ${g.asst.rating}; offers start around 66.`);
   }
-  if(g.week>=28&&pg.car&&pg.car.season===g.season&&!pg.car.closed)closeCarousel(g);
+  if(g.week>=26&&pg.car&&pg.car.season===g.season&&!pg.car.closed)closeCarousel(g);
 }
 function closeCarousel(g){
   const pg=g.pg,car=pg.car;if(!car||car.closed)return;
@@ -6350,21 +6523,32 @@ function hire(g,id){
 }
 const payroll=g=>ensure(g).assts.reduce((s,a)=>s+a.salary,0);
 /* a new job: a new program and its real roster; the coach comes along */
-function takeJob(g,index){
-  const car=ensure(g).car,j=car&&car.jobs.find(x=>x.index===index);
+function takeJob(g,index,asst){
+  const offer=typeof Desk!=='undefined'?Desk.jobs(g):{hc:(ensure(g).car||{}).jobs||[],asst:[]};
+  const j=(asst?offer.asst:offer.hc).find(x=>x.index===index);
   if(!j)throw Error('That job has been filled.');
   seasonEnd(g);
+  const W=typeof Desk!=='undefined'?Desk.before(g,Desk.fired(g)?'Fired':g.career==='asst'?'Hired away':'Left for '+j.school):null;
   const me=JSON.parse(JSON.stringify(g.pg.me));
-  const ng=Core.create(index,me.name,{startYear:Core.seasonYear(g)+1,allowAny:true});
+  let ng=Core.create(index,me.name,{startYear:Core.seasonYear(g)+1,allowAny:true});
+  if(W){ng=Desk.after(ng,W);me.resume=[...(me.resume||[]),W.stint];}
   Coach.ensure(ng);ensure(ng);
   me.rec.stops.push(ng.school);ng.pg.me=me;
   if(me.skills.hustle)ng.ap+=1;
   if(typeof Leg!=='undefined'){const o=Leg.ensure(g),n=Leg.ensure(ng);n.diff=o.diff;n.ctrl={...o.ctrl};n.res={...o.res};n.pts=o.pts;n.tree=o.tree.slice();n.contract={school:ng.school,base:j.base||Leg.newContract(ng,ng.prestige,5).base,bonus:j.bonus||0,years:j.years||5,left:j.years||5};}
+  /* the head-coach legacy waits while you work for somebody else */
+  const hcl=g.career==='asst'?g.hcLegacy:g.lx?{pts:g.lx.pts,res:g.lx.res,tree:g.lx.tree}:null;
+  if(asst&&typeof Leg!=='undefined'){
+    ng.hcLegacy=hcl;ng.asstLegacy=null;
+    const f=g.asst&&g.asst.focus,a=Leg.asstStart(ng,j.focus||f||'def');a.rating=Math.max(a.rating,52+Math.min(14,me.rec.seasons*2));
+    ng.news.unshift({season:1,week:1,text:`${me.name} joins ${a.hc}'s staff at ${ng.school}. ${g.school} is in the rearview.`});
+    return ng;
+  }
   if(g.career==='asst'&&typeof Leg!=='undefined'){
     /* the first head job: the head-coach legacy starts at zero; the assistant years are kept on their own */
-    const n=Leg.ensure(ng);n.pts=0;delete n.res;n.tree=[];n.ctrl={recruit:'manual',practice:'manual',schedule:'manual'};Leg.ensure(ng);
+    const n=Leg.ensure(ng);n.pts=0;delete n.res;n.tree=[];if(hcl){n.pts=hcl.pts||0;n.res={...hcl.res};n.tree=(hcl.tree||[]).slice();}n.ctrl={recruit:'manual',practice:'manual',schedule:'manual'};Leg.ensure(ng);
     ng.asstLegacy={...JSON.parse(JSON.stringify(g.asst)),school:g.school,legacy:Leg.asstLegacy(g)};ng.career='hc';
-    ng.news.unshift({season:1,week:1,text:`${me.name} gets a first head coaching job at ${ng.school} after ${g.asst.seasons} season${g.asst.seasons===1?'':'s'} as an assistant at ${g.school}.`});
+    ng.news.unshift({season:1,week:1,text:`${me.name} gets ${hcl?'another':'a first'} head coaching job at ${ng.school} after ${g.asst.seasons} season${g.asst.seasons===1?'':'s'} as an assistant at ${g.school}.`});
     return ng;
   }
   ng.news.unshift({season:1,week:1,text:`${me.name} takes over at ${ng.school} after ${me.rec.seasons} season${me.rec.seasons===1?'':'s'} at ${g.school}.`});
@@ -6379,6 +6563,7 @@ function seasonEnd(g){
   const t=g.tournaments||{};
   if(t.ncaa&&t.ncaa.champion===g.school)me.rec.titles+=1;
   gain(g,100);
+  if(typeof Desk!=='undefined')Desk.prestige(g);
   for(const a of pg.assts){a.yrs+=1;a.rating=Math.round(clamp(a.rating+R(g)*3-1,50,94));}
 }
 /* call after Core.rollover */
@@ -6401,6 +6586,7 @@ function newSeason(g){
   ensure(g);
   if(perk(g,'hustle'))g.ap+=1;
   if(typeof Leg!=='undefined')Leg.newSeason(g);
+  if(typeof Desk!=='undefined')Desk.newSeason(g);
   return pay;
 }
 /* called at the end of every Sim.nextWeek */
@@ -6419,6 +6605,7 @@ function week(g,res){
   if(perk(g,'hustle'))g.ap+=1;
   settleRoom(g);
   pg.room=null;pg.cal=null;ensure(g);
+  if(typeof Desk!=='undefined')Desk.week(g,res);
 }
 function tourneyXp(g,won,final,natl){gain(g,(won?40:12)+(won&&final?(natl?400:150):0));}
 
@@ -6523,7 +6710,7 @@ const EXPECT=[.3,.4,.5,.6,.72];
 function security(g){
   const games=g.record.w+g.record.l,wp=games?g.record.w/games:EXPECT[(g.prestige||3)-1],exp=EXPECT[clamp((g.prestige||3)-1,0,4)];
   const commits=(g.prospects||[]).filter(p=>p.committed).length,rk=rankOf(g,g.school);
-  const parts=[['Wins against expectation',Math.round((wp-exp)*(games?Math.min(1,games/10):0)*90)],['Culture',Math.round((g.chemistry-55)*.3)],['Recruiting class',Math.min(10,commits*2)],['Ranking',rk?Math.round((26-rk)*.5):0],['Career record',Math.min(8,(ensure(g).me.rec.titles||0)*4+ensure(g).me.rec.seasons)]];
+  const parts=[['Wins against expectation',Math.round((wp-exp)*(games?Math.min(1,games/10):0)*90)],['Culture',Math.round((g.chemistry-55)*.3)],['Recruiting class',Math.min(10,commits*2)],['Ranking',rk?Math.round((26-rk)*.5):0],['What you have said and done',Math.round((g.pg&&g.pg.seat)||0)],['Career record',Math.min(8,(ensure(g).me.rec.titles||0)*4+ensure(g).me.rec.seasons)]];
   const v=clamp(52+parts.reduce((s,p)=>s+p[1],0),0,100);
   return {v,label:v>=85?'Untouchable':v>=68?'Secure':v>=45?'Steady':v>=28?'Under review':'Hot seat',parts,expect:Math.round(exp*100)};
 }
@@ -6612,8 +6799,8 @@ function qa(g){
 
 return {polls,rankOf,security,period,calendar,PRESS,press,high,qa,mediaWeek,
   BG,TREE,ROLES,REGIONS,DAYS,ACTS,PITCH,ASKS,RGN,need,ensure,perk,asst,create,gain,canLearn,learn,detail,ddetail,filmBonus,devMult,closeBonus,plan,doDay,finishDays,skipDay,hasGame,
-  resume,project,confField,select,retPitch,NC,SITES,PLANS,deal,setGame,setSite,ncPool,autofill,slateSummary,ncSlots,canEdit,siteOf,nilCost,matchOffer,letGo,hire,payroll,takeJob,seasonEnd,newSeason,week,tourneyXp,regionOfState,salary,morning,inbox,meeting,holdMeeting,
-  roomOf,callIn,openRoom,closeRoom,answerRoom,roomView};
+  resume,project,confField,select,retPitch,NC,SITES,PLANS,deal,setGame,setSite,ncPool,autofill,slateSummary,ncSlots,canEdit,siteOf,nilCost,matchOffer,letGo,hire,payroll,takeJob,seasonEnd,newSeason,week,tourneyXp,regionOfState,salary,morning,meeting,holdMeeting,
+  endDay,dueAsk,form,TOPICS,roomOf,callIn,openRoom,closeRoom,answerRoom,roomView};
 })();
 </script>
 <!-- world.js -->
@@ -6671,7 +6858,7 @@ let PR=null,applied='',FIT=null;
 const top8=r=>{const o=r.map(p=>p.ovr).sort((a,b)=>b-a).slice(0,8);return o.reduce((s,x)=>s+x,0)/Math.max(1,o.length);};
 function snap(){
   if(PR)return;
-  PR=DATA.programs.map(p=>({roster:JSON.parse(JSON.stringify(p.roster)),strength:p.strength,t8:top8(p.roster),conference:p.conference}));
+  PR=DATA.programs.map(p=>({roster:JSON.parse(JSON.stringify(p.roster)),strength:p.strength,t8:top8(p.roster),conference:p.conference,prestige:p.prestige}));
   const xs=PR.map(p=>p.t8),ys=PR.map(p=>p.strength),n=xs.length,mx=xs.reduce((a,b)=>a+b,0)/n,my=ys.reduce((a,b)=>a+b,0)/n;
   let sxy=0,sxx=0;for(let i=0;i<n;i++){sxy+=(xs[i]-mx)*(ys[i]-my);sxx+=(xs[i]-mx)**2;}
   const a=sxx?sxy/sxx:1;FIT={a,b:my-a*mx};
@@ -6679,10 +6866,10 @@ function snap(){
 const rate=r=>Math.round((FIT.a*top8(r)+FIT.b)*10)/10;
 function reset(){
   snap();
-  DATA.programs.forEach((p,i)=>{p.roster=JSON.parse(JSON.stringify(PR[i].roster));p.strength=PR[i].strength;p.conference=PR[i].conference;});
+  DATA.programs.forEach((p,i)=>{p.roster=JSON.parse(JSON.stringify(PR[i].roster));p.strength=PR[i].strength;p.conference=PR[i].conference;p.prestige=PR[i].prestige;});
   applied='';
 }
-const keyOf=g=>`${g.worldSeed||0}|${g.school}|${g.season}|${g.world?g.world.v:0}|${g.startYear||2026}|${g.whatIf?1:0}`;
+const keyOf=g=>`${g.worldSeed||0}|${g.school}|${g.season}|${g.world?g.world.v:0}|${g.startYear||2026}|${g.whatIf?1:0}|${g.era14?1:0}`;
 /* ---- the 2014-15 universe: real rosters where the file has them, the 2014
    conference map, and generated rosters for programs the file does not cover ---- */
 const ERA=g=>g&&+g.startYear===2014&&DATA.HIST&&DATA.HIST.r2014?DATA.HIST.r2014:null;
@@ -6704,7 +6891,8 @@ function eraRows(g,school){
   r.sort((a,b)=>b[3]-a[3]);
   return r;
 }
-const eraConf=(g,school,fallback)=>{const E=ERA(g);return E&&E.conf[school]||fallback;};
+/* the 2014-15 leagues follow a coach who changes jobs */
+const eraConf=(g,school,fallback)=>{const E=ERA(g)||(g&&g.era14&&DATA.HIST&&DATA.HIST.r2014)||null;return E&&E.conf[school]||fallback;};
 function eraRoster(g,school){
   const r=eraRows(g,school);if(!r)return null;
   const tag=school.replace(/[^a-z0-9]/gi,'').toLowerCase();
@@ -6719,6 +6907,7 @@ function apply(g){
     if(w){const tag=p.school.replace(/[^a-z0-9]/gi,'').toLowerCase();p.roster=w.r.map(([name,pos,cls,ovr,num,ht,fic],j)=>({id:`${tag}w${g.world.v}-${j+1}`,name,pos,cls,ovr,num,ht,injured:false,fic:!!fic}));p.strength=w.s;}
     else{const e=eraRoster(g,p.school);if(e){p.roster=e;p.strength=rate(e);}else{p.roster=JSON.parse(JSON.stringify(PR[i].roster));p.strength=PR[i].strength;}}
     p.conference=eraConf(g,p.school,PR[i].conference);
+    p.prestige=(g.world&&g.world.p&&g.world.p[p.school])||PR[i].prestige;
   });
   applied=k;
 }
@@ -6755,12 +6944,12 @@ function roll(g){
     r.sort((a,b)=>b[3]-a[3]);
     t[p.school]={s:rate(r.map(x=>({ovr:x[3]}))),r};
   });
-  g.world={v,t};applied='';
+  g.world={v,t,...(g.world&&g.world.p?{p:g.world.p}:{})};applied='';
   apply(g);
   return {made,real};
 }
 const isFictional=p=>!!(p&&p.fic);
-return {person,prospect,fill,depth,reset,apply,roll,isFictional,eraRoster,eraConf,CLASS_SIZE:60};
+return {rate:r=>{snap();return rate(r);},person,prospect,fill,depth,reset,apply,roll,isFictional,eraRoster,eraConf,CLASS_SIZE:60};
 })();
 </script>
 <!-- legacy.js -->
@@ -6833,7 +7022,9 @@ function rivalsOf(g){
   const near=p=>(Coach.regionOf(p.school)===reg?0:6)+Math.abs((p.prestige||3)-pr)*2-(p.strength||70)/40;
   progs().filter(p=>p.conference===conf&&!seen.has(p.school)).sort((a,b)=>near(a)-near(b)).forEach(p=>add(p.school));
   if(!O){const o=progs().filter(p=>p.conference!==conf&&!seen.has(p.school)).sort((a,b)=>near(a)-near(b))[0];if(o)O=o.school;}
-  return [...C.slice(0,2),O].filter(Boolean);
+  /* the school you left stays on your list */
+  const ex=g.exSchool&&prog(g.exSchool)&&g.exSchool!==g.school&&!C.slice(0,2).includes(g.exSchool)&&g.exSchool!==O?g.exSchool:null;
+  return [...C.slice(0,2),O,ex].filter(Boolean);
 }
 const isRival=(g,n)=>ensure(g).rivals.includes(n);
 /* the out-of-conference rival is always on the schedule */
@@ -6845,7 +7036,8 @@ function rivalryGame(g){
     if(gm){gm.opp=r;gm.oppOvr=Math.round(clamp(Number.isFinite(p.strength)?p.strength:62+(p.prestige||3)*4,50,95));}
   }
   for(const gm of g.schedule||[])gm.rival=isRival(g,gm.opp);
-  const out=x.rivals.find(r=>prog(r)&&prog(r).conference!==(me&&me.conference)&&r!==g.school);
+  const away=x.rivals.filter(r=>prog(r)&&prog(r).conference!==(me&&me.conference)&&r!==g.school);
+  const out=g.season%2&&away.includes(g.exSchool)?g.exSchool:away[0];
   if(!out||(g.schedule||[]).some(gm=>gm.opp===out))return;
   const slots=(g.schedule||[]).map((gm,i)=>gm.conf||gm.played?-1:i).filter(i=>i>=0);
   if(!slots.length)return;
@@ -7193,6 +7385,615 @@ return {DIFF,CTRL,TV,ALLOC0,ALLOC_NOTE,ROUNDS,ensure,D,setDiff,setCtrl,rivalsOf,
 })();
 </script>
 
+<!-- desk.js -->
+<script>
+/* desk.js — the week between games: morning mail, the evening, the podium,
+ * the athletic director, the Monday plan, the scouting note, set installs,
+ * and the offseason as weeks. Every number a sentence moves is named back to
+ * the player, and every promise lands on the ledger the day it is made. */
+const Desk=(()=>{
+'use strict';
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const R=g=>Coach.rand(g);
+const hs=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h;};
+const P=g=>Prog.ensure(g);
+const isHC=g=>g.career!=='asst';
+const last=n=>String(n||'').split(' ').slice(-1)[0];
+const progs=()=>DATA.programs||[];
+const str=n=>{const p=progs().find(x=>x.school===n);return p&&Number.isFinite(p.strength)?p.strength:70;};
+const man=(g,id)=>(g.roster||[]).find(p=>p.id===id);
+
+/* ---------------- effects, always with the before and after ---------------- */
+const seatOf=g=>Math.round(Prog.security(g).v);
+function snap(g,ids){
+  const o={chem:Math.round(g.chemistry),seat:isHC(g)?seatOf(g):0,m:{},t:{}};
+  for(const id of ids||[]){const p=man(g,id),q=p?null:Core.playerBy(g,id);if(p)o.m[id]=Math.round(p.morale??70);if(q&&q.meters)o.t[id]=[q.meters.trust,q.meters.interest];}
+  return o;
+}
+function moved(g,b){
+  const out=[],a=snap(g,[...Object.keys(b.m),...Object.keys(b.t)]);
+  for(const id in b.m)if(a.m[id]!==undefined&&a.m[id]!==b.m[id])out.push(`${last((man(g,id)||{}).name)}'s morale ${b.m[id]} → ${a.m[id]}`);
+  for(const id in b.t)if(a.t[id]){const n=last((Core.playerBy(g,id)||{}).name);if(a.t[id][0]!==b.t[id][0])out.push(`${n}'s trust ${b.t[id][0]} → ${a.t[id][0]}`);else if(a.t[id][1]!==b.t[id][1])out.push(`${n}'s interest ${b.t[id][1]} → ${a.t[id][1]}`);}
+  if(a.chem!==b.chem)out.push(`Chemistry ${b.chem} → ${a.chem}`);
+  if(isHC(g)&&a.seat!==b.seat)out.push(`Job security ${b.seat} → ${a.seat}`);
+  return out.length?out.join('. ')+'.':'';
+}
+const seat=(g,d)=>{const pg=g.pg;pg.seat=clamp((pg.seat||0)+d,-22,18);};
+const chem=(g,d)=>{g.chemistry=clamp(g.chemistry+d,0,100);};
+const mor=(p,d)=>{if(p)p.morale=clamp(Math.round((p.morale??70)+d),5,100);};
+const team=(g,d)=>{for(const p of g.roster)mor(p,d);};
+/* fx: [kind, amount, id] */
+function apply(g,fx){
+  for(const [k,v,id] of fx||[]){
+    if(k==='chem')chem(g,v);
+    else if(k==='seat')seat(g,v);
+    else if(k==='team')team(g,v);
+    else if(k==='morale')mor(man(g,id),v);
+    else if(k==='debt'){const p=man(g,id);if(p)p.trustDebt=clamp((p.trustDebt||0)+v,0,30);}
+    else if(k==='trust'||k==='interest'){const p=Core.playerBy(g,id);if(p&&p.meters)Core.delta(p,{[k]:v});}
+    else if(k==='fam'){const f=g.coach.fam;f.off=clamp(Math.round((f.off+v)*10)/10,0,100);f.def=clamp(Math.round((f.def+v)*10)/10,0,100);}
+    else if(k==='donors'&&g.lx)g.lx.donors=clamp(g.lx.donors+v,0,99);
+    else if(k==='budget')Core.tx(g,v,id||'Athletic department support');
+  }
+}
+
+/* ---------------- who you left on read ---------------- */
+function snub(g,key,what){const pg=P(g);pg.sore=pg.sore||{};const o=pg.sore[key];pg.sore[key]={n:(o?o.n:0)+1,season:g.season,week:g.week,what:what||''};}
+const sore=(g,key)=>{const s=g.pg&&g.pg.sore&&g.pg.sore[key];return s&&s.season===g.season?s:null;};
+function settleSore(g,key){const s=sore(g,key);if(s)delete g.pg.sore[key];return s;}
+/* the next time she comes up, she brings it up */
+function soreTalk(g,p){
+  const s=settleSore(g,'p:'+p.id);if(!s)return '';
+  mor(p,-3*s.n);p.trustDebt=clamp((p.trustDebt||0)+1,0,30);
+  return `She brought up the last time you ignored her. `;
+}
+function soreRecruit(g,pid){
+  const s=settleSore(g,'r:'+pid);if(!s)return '';
+  const p=Core.playerBy(g,pid);if(!p||!p.meters)return '';
+  const b=snap(g,[pid]);Core.delta(p,{trust:-4*s.n,interest:-3});
+  const line=`${p.name} mentioned that you never answered her last text. ${moved(g,b)}`;Core.log(g,line);return line;
+}
+
+/* ---------------- the clock ---------------- */
+const BEATS=['Morning','Afternoon','Evening'];
+const CLOCK=['7:00 a.m.','2:30 p.m.','7:30 p.m.'];
+function beat(g){
+  const c=P(g).cal,p=Prog.plan(g)[c.day];
+  if(!p||p.type==='off')return {k:'off',label:'Off day',time:'9:00 a.m.'};
+  if(p.type==='game')return {k:'game',label:'Game day',time:'7:00 p.m.'};
+  const i=clamp(c.beat||0,0,2);
+  return {k:['morning','afternoon','evening'][i],i,label:BEATS[i],time:CLOCK[i]};
+}
+function startDay(g){const c=P(g).cal;if(beat(g).k==='morning')c.beat=1;}
+/* one block of work, then the evening opens */
+function block(g,key,set){
+  const c=P(g).cal;
+  if(beat(g).k==='evening')throw Error('The work is done for today.');
+  if(key==='practice'&&set!==undefined)g.coach.installing=Match.SETS.includes(set)?set:'';
+  const l=Prog.doDay(g,key);c.beat=2;return l;
+}
+function home(g){const c=P(g).cal;if(beat(g).k!=='evening')throw Error('It is not evening yet.');Prog.endDay(g);c.out='';}
+/* the evening ends when the conversation does */
+function evening(g,what){const c=P(g).cal;if(beat(g).k!=='evening')throw Error('That waits for the evening.');c.out=what;}
+function afterEvening(g){
+  const pg=P(g),c=pg.cal;
+  if(!c.out||beat(g).k!=='evening')return false;
+  if(pg.room&&pg.room.talk)return false;
+  if(c.out==='media'&&pg.presser&&pg.presser.status==='open')return false;
+  c.out='';Prog.endDay(g);return true;
+}
+/* three players worth an evening, and why */
+function visitors(g){
+  const pg=P(g),rm=Prog.roomOf(g),out=[],seen=new Set();
+  const add=(p,why)=>{if(p&&!seen.has(p.id)&&!(rm.met&&rm.met[p.id])&&out.length<3){seen.add(p.id);out.push({id:p.id,name:p.name,why});}};
+  const ask=Prog.dueAsk(g);if(ask)add(man(g,ask.id),'She asked to see you. Free.');
+  const r=(g.roster||[]).filter(p=>!p.rs);
+  add(r.slice().sort((a,b)=>(a.morale??70)-(b.morale??70))[0],`Morale ${Math.round((r.slice().sort((a,b)=>(a.morale??70)-(b.morale??70))[0]||{}).morale??70)}, the lowest on the team.`);
+  const dog=pg.weekPlan&&pg.weekPlan.dog;if(dog)add(man(g,dog.id),'She is in the doghouse. Tell her why.');
+  add(r.slice().sort((a,b)=>b.ovr-a.ovr)[0],'Your best player.');
+  add(r.filter(p=>p.cls==='FR').sort((a,b)=>b.pot-a.pot)[0],'A freshman with room to grow.');
+  add(r.slice().sort((a,b)=>b.ovr-a.ovr)[1],'She carries a lot of this team.');
+  return out;
+}
+
+/* ---------------- morning mail ----------------
+   Answer it, put it off, or ignore it. Three items at most. */
+function mail(g){
+  const pg=P(g),c=pg.cal;c.mail=c.mail||{};
+  const items=[],add=x=>{
+    const st=c.mail[x.id];
+    if(st==='done'||st==='ignored'||(st&&st.until>c.day))return;
+    const s=x.key&&sore(g,x.key);
+    if(s)x.sore=x.key==='ad'?'You never called back last time.':x.key.startsWith('s:')?'':`You ignored ${s.n>1?`${s.n} messages from her`:'her last one'}. She has not forgotten.`;
+    items.push(x);
+  };
+  if(pg.ad&&pg.ad.status==='open'&&pg.ad.season===g.season)add({id:'ad',key:'ad',who:'Athletic director',text:`She wants ten minutes. ${pg.ad.why}`,act:'ad-open',label:'Take the meeting'});
+  const ask=Prog.dueAsk(g);
+  if(ask){
+    const p=man(g,ask.id),suitor=ask.kind==='portal'&&pg.ret&&((pg.ret.list||[]).find(r=>r.id===ask.id)||{}).suitor;
+    if(p)add({id:'p:'+p.id,key:'p:'+p.id,who:p.name,act:'room-open',pid:p.id,label:'Sit down',text:ask.kind==='portal'?`She heard from ${suitor||'another program'}. She wants to talk before this gets away.`
+      :ask.kind==='minutes'?'She wants a minute before practice. It is about where she stands.'
+      :ask.kind==='effort'?'She is not herself. She asked to see you this morning.'
+      :ask.kind==='form'?'She wants to watch her shots with you. She knows she is pressing.'
+      :'She wants to know where she fits in this team.'});
+  }
+  if(!(typeof Leg!=='undefined'&&Leg.asstLocked(g,'recruit'))){
+    const qs=(g.questions||[]).filter(q=>!q.answered&&c.mail['r:'+q.pid]!=='ignored'&&Core.playerBy(g,q.pid));
+    if(qs.length)add({id:'r:'+qs[0].pid,key:'r:'+qs[0].pid,who:qs[0].name,act:'open-q',pid:qs[0].id,label:'Answer her',text:'She texted overnight with a question. Answering is free.'});
+  }
+  const ro=(g.roster||[]).filter(p=>!(ask&&ask.id===p.id));
+  const hurt=ro.filter(p=>p.injured)[0],low=ro.filter(p=>!p.injured&&(p.morale??70)<62).sort((a,b)=>(a.morale??70)-(b.morale??70))[0],tired=ro.filter(p=>!p.injured&&(p.fatigue||0)>=45).sort((a,b)=>(b.fatigue||0)-(a.fatigue||0))[0];
+  const note=(p,kind,text,label)=>add({id:kind+':'+p.id,key:'p:'+p.id,who:p.name,act:'mail-do',pid:p.id,kind,label,text});
+  if(hurt)note(hurt,'hurt',`She is in the training room, out about ${hurt.injuredWeeks} week${hurt.injuredWeeks===1?'':'s'}.`,'Check on her');
+  if(low)note(low,'low',`She is quiet. Morale is ${Math.round(low.morale)}. The trainers noticed before you did.`,'Walk her to class');
+  if(tired)note(tired,'tired',`Her legs are heavy: fatigue ${Math.round(tired.fatigue)}. The trainer wants her out of today's contact work.`,'Hold her out');
+  const ng=Coach.nextGame(g),def=Prog.asst(g,'def');
+  if(ng&&g.week<=20&&def&&items.length<3){
+    const key='s:'+def.role,s=sore(g,key);
+    if(s)add({id:key,key:null,who:def.name,act:'mail-do',kind:'smooth',label:'Clear the air',text:'No note on the desk this week. The last one went unread, and your coordinator noticed.'});
+    else{let tip='';try{tip=(Coach.scout(g,ng.opp).tips||[])[0]||'';}catch(e){}
+      if(tip)add({id:key,key,who:def.name,act:'mail-do',kind:'tip',label:'Use it in practice',text:`A note on ${ng.opp}. ${tip}`});}
+  }
+  return items.slice(0,3);
+}
+function mailDo(g,id){
+  const it=mail(g).find(x=>x.id===id);if(!it)throw Error('That one is already handled.');
+  const c=g.pg.cal,p=it.pid&&man(g,it.pid),b=snap(g,p?[p.id]:[]);
+  let line='';
+  if(p)line=soreTalk(g,p);
+  if(it.kind==='hurt'){mor(p,4);line+=`You sit with ${p.name} while they work on her.`;}
+  else if(it.kind==='low'){mor(p,3);line+=`You walk ${p.name} to class. No basketball.`;}
+  else if(it.kind==='tired'){p.fatigue=clamp((p.fatigue||0)-9,0,100);line+=`${p.name} sits out the contact work. Fatigue ${Math.round(p.fatigue+9)} → ${Math.round(p.fatigue)}.`;}
+  else if(it.kind==='tip'){const f=Math.round(g.coach.fam.def);g.coach.fam.def=clamp(g.coach.fam.def+1,0,100);line=`${it.who}'s note goes up on the board. Defense familiarity ${f} → ${Math.round(g.coach.fam.def)}.`;}
+  else if(it.kind==='smooth'){settleSore(g,it.id);line=`You read the old note back to ${it.who}. The notes will start again.`;}
+  else throw Error('Open that one instead.');
+  c.mail[id]='done';
+  line+=(moved(g,b)?' '+moved(g,b):'');c.note=line;Core.log(g,line);return line;
+}
+function mailDefer(g,id){
+  const c=P(g).cal,it=mail(g).find(x=>x.id===id);if(!it)throw Error('That one is already handled.');
+  c.mail[id]={until:c.day+1};return `${it.who} can wait until tomorrow.`;
+}
+function mailIgnore(g,id){
+  const pg=P(g),c=pg.cal,it=mail(g).find(x=>x.id===id);if(!it)throw Error('That one is already handled.');
+  c.mail[id]='ignored';
+  if(it.key)snub(g,it.key,it.text);
+  if(id.startsWith('p:')){const a=(Prog.roomOf(g).asks||[]).find(x=>'p:'+x.id===id&&!x.done);if(a)a.ignored=true;}
+  if(id==='ad'){pg.ad.status='missed';seat(g,-3);}
+  return `You left ${it.who} on read. It will come up again.`;
+}
+/* the staff clears the desk on the days you skip */
+function staffMail(g){
+  const pg=P(g),c=pg.cal;c.mail=c.mail||{};
+  const took=[];
+  for(const k of Object.keys(c.mail))if(c.mail[k]&&c.mail[k].until!==undefined)delete c.mail[k];
+  for(let i=0;i<3;i++)for(const it of mail(g)){
+    c.mail[it.id]='done';
+    if(it.id.startsWith('p:')){const a=(pg.room.asks||[]).find(x=>'p:'+x.id===it.id&&!x.done);if(a){a.done=true;mor(man(g,a.id),-1);took.push(it.who);}}
+    else if(it.id.startsWith('r:')){const q=(g.questions||[]).find(x=>x.id===it.pid);if(q){q.answered=true;const p=Core.playerBy(g,q.pid);if(p&&p.meters)Core.delta(p,{trust:-1});took.push(it.who);}}
+    else if(it.id==='ad'){pg.ad.status='staff';seat(g,-1);took.push('the athletic director');}
+  }
+  if(took.length)Core.log(g,`Your staff answered ${took.join(' and ')} for you. It was handled. It was not you.`);
+}
+
+/* ---------------- the podium ---------------- */
+function mediaPromise(g,id){
+  const p=man(g,id);if(!p)return null;
+  const pr=Core.promise(g,id,'rotation',true);pr.where='media';return pr;
+}
+function publicPromise(g){
+  if((g.promises||[]).some(x=>x.kind==='finish'&&x.status==='Open'))return null;
+  const pr={id:`pr-${g.season}-${g.week}-pub${g.promises.length}`,personId:'public',name:'Everyone listening',kind:'finish',label:'A winning record the rest of the way',status:'Open',createdSeason:g.season,createdWeek:g.week,
+    due:g.season*Core.WEEKS+Core.WEEKS,arrivalSeason:g.season,evidence:[],cost:0,pool:'budget',funded:true,baseW:g.record.w,baseL:g.record.l,where:'media'};
+  g.promises.push(pr);Core.log(g,'You said it into a microphone: a winning record the rest of the way. It is on the ledger.');return pr;
+}
+function questions(g,x){
+  const out=[],pg=g.pg,s=sore(g,'m'),games=(g.an&&g.an.n)||0;
+  if(s)out.push({t:'You walked past us last time. What did you not want to answer?',o:[
+    {k:'own',l:'Apologize',n:'You should have stopped. Job security up a little.',fx:[['seat',2]],h:'admits the last walk-off was a mistake'},
+    {k:'snap',l:'Snap back',n:'The room loves it. The administration does not.',fx:[['chem',2],['seat',-3]],h:'spars with reporters'},
+    {k:'flat',l:'“Next question.”',n:'They write that too.',fx:[['seat',-1]],h:'has nothing to say, again'}]});
+  if(!x)out.push({t:'No game tonight. What are you seeing in practice?',o:[
+    {k:'praise',l:'Praise the work',n:'The room hears it.',fx:[['team',1],['chem',1]],h:'likes what practice looks like'},
+    {k:'bar',l:'“It is not good enough yet”',n:'Sharper practices. A cost in the locker room.',fx:[['fam',1.5],['chem',-1]],h:'is not satisfied'},
+    {k:'fans',l:'Talk to the fans',n:'Job security up.',fx:[['seat',2]],h:'asks fans to fill the building'}]});
+  else if(x.win)out.push({t:x.margin>=15?`You won by ${x.margin}. Is this team as good as it looked tonight?`:x.ranked?`That is a ranked win over ${x.opp}. What does it say about this group?`:`A ${x.margin}-point win over ${x.opp}. What did you like?`,o:[
+    {k:'credit',l:'Credit the players',n:'Chemistry and morale up.',fx:[['team',1],['chem',1]],h:'gives the players the credit'},
+    {k:'demand',l:'“We left points out there”',n:'Practice sharpens. Chemistry dips.',fx:[['fam',1.5],['chem',-1]],h:'wants more after a win'},
+    {k:'me',l:'Talk up the program',n:'Job security up. The players notice who you talked about.',fx:[['seat',3],['chem',-1]],h:'says the program is ahead of schedule'}]});
+  else out.push({t:x.margin<=-15?`A ${-x.margin}-point loss. What went wrong?`:`You were in it against ${x.opp} and came up short. Who is that on?`,o:[
+    {k:'shield',l:'“Put it on me”',n:'Chemistry up. Job security down.',fx:[['chem',3],['seat',-2]],h:'takes the blame'},
+    {k:'effort',l:'Question the effort',n:'Job security holds. The room takes it personally.',fx:[['chem',-3],['fam',1.5],['seat',1]],h:'questions the effort'},
+    {k:'film',l:'“I need to see the film”',n:'Nothing gained, nothing lost.',fx:[],h:'wants to see the film first'}]});
+  /* somebody's minutes */
+  const rot=Core.rotationOf(g),games3=games>=3;
+  const buried=(g.roster||[]).filter(p=>!p.injured&&!p.rs&&p.ovr>=66&&!(g.promises||[]).some(r=>r.personId===p.id&&r.kind==='rotation'&&r.status==='Open')&&(games3?((p.tot&&p.tot.min)||0)/Math.max(1,games)<11:!rot.some(r=>r.id===p.id))).sort((a,b)=>b.ovr-a.ovr)[0];
+  const star=(g.roster||[]).filter(p=>p.tot&&p.tot.min).sort((a,b)=>b.tot.pts-a.tot.pts)[0];
+  if(buried&&(!star||hs(g.season+'|'+g.week+'|pq')%3))out.push({t:`${buried.name} is not playing much. Is she in the plans?`,o:[
+    {k:'prom',l:'Promise her a rotation role',n:'Twelve minutes a game, said on the record. It goes on the ledger today.',fx:[['morale',6,buried.id]],pr:['rotation',buried.id],h:`promises ${last(buried.name)} a role`},
+    {k:'earn',l:'“She has to earn it”',n:'Her morale drops. The starters nod.',fx:[['morale',-4,buried.id],['chem',1]],h:`says ${last(buried.name)} has to earn it`},
+    {k:'in',l:'Keep it in the room',n:'She appreciates that you did not discuss her.',fx:[['morale',1,buried.id]],h:'keeps the rotation private'}]});
+  else if(star)out.push({t:`${star.name} leads you in scoring. How far can she carry this team?`,o:[
+    {k:'star',l:'“She is the best player in this league”',n:'Her morale jumps. The others hear it.',fx:[['morale',6,star.id],['chem',-1]],h:`calls ${last(star.name)} the best in the league`},
+    {k:'five',l:'“It takes five”',n:'Chemistry up. She wanted more.',fx:[['chem',2],['morale',-2,star.id]],h:'talks about the team, not the star'},
+    {k:'work',l:'Talk about her work',n:'She likes that you saw it.',fx:[['morale',3,star.id]],h:`praises ${last(star.name)}'s work habits`}]});
+  /* the third one: the seat, the ceiling or recruiting */
+  const sec=isHC(g)?Prog.security(g).v:60,commit=(g.prospects||[]).filter(p=>p.offered&&!p.committed&&!p.signedElsewhere&&p.rp&&p.rp.tier!=='watch').sort((a,b)=>b.ovr-a.ovr)[0];
+  if(x&&(x.ranked||x.round||Math.abs(x.margin)>=15||x.streak<=-3||sec<40)){
+    if(sec<45||x.streak<=-3)out.push({t:'People are asking about your job. Are you?',o:[
+      {k:'march',l:'Promise a winning finish',n:'A winning record from here on. It goes on the ledger today.',fx:[['seat',4]],pr:['finish'],h:'guarantees a winning finish'},
+      {k:'calm',l:'“I coach the team in front of me”',n:'The players like it.',fx:[['chem',1]],h:'shrugs off the hot seat'},
+      {k:'mad',l:'Take offense',n:'Good theater. Job security down.',fx:[['seat',-3],['chem',2]],h:'bristles at job questions'}]});
+    else if(commit&&!x.round)out.push({t:'Recruits were in the building tonight. What did they see?',o:[
+      {k:'minutes',l:'“Freshmen play here”',n:`Your top target hears it. So do your veterans.`,fx:[['interest',4,commit.id],['chem',-1]],h:'says freshmen will play'},
+      {k:'dev',l:'“We make players better”',n:'Trust with your top target.',fx:[['trust',4,commit.id]],h:'sells player development'},
+      {k:'rule',l:'“I cannot talk about recruits”',n:'By the book. Job security up a touch.',fx:[['seat',1]],h:'declines to discuss recruits'}]});
+    else out.push({t:'What is the ceiling for this team?',o:[
+      {k:'win',l:'“We are going to win from here”',n:'A winning finish, on the record. It goes on the ledger today.',fx:[['seat',3],['team',1]],pr:['finish'],h:'promises a winning finish'},
+      {k:'next',l:'“The next game”',n:'Nobody is quoted. Nobody is upset.',fx:[['chem',1]],h:'is only looking at the next game'},
+      {k:'high',l:'“Higher than you think”',n:'The fans love it.',fx:[['donors',2],['seat',1]],h:'raises expectations'}]});
+  }
+  return out.slice(0,x?3:1);
+}
+function openPresser(g,x){
+  const pg=P(g);if(!isHC(g))return null;
+  if(pg.presser&&pg.presser.status==='open')pg.presser.status='staff';
+  const qs=questions(g,x).filter(q=>!(q.o||[]).some(o=>o.pr&&o.pr[0]==='finish'&&(g.promises||[]).some(p=>p.kind==='finish'&&p.status==='Open')));
+  settleSore(g,'m');
+  pg.presser={season:g.season,week:g.week,opp:x?x.opp:'',win:!!(x&&x.win),score:x?x.score:null,round:x?x.round||'':'',eve:!x,i:0,status:qs.length?'open':'done',qs};
+  return pg.presser;
+}
+function headline(g,text){
+  const pg=P(g),md=pg.media;
+  if(md&&md.season===g.season){md.heads=[text,...(md.heads||[])].slice(0,5);md.log=(md.log||[]).concat({week:g.week,text}).slice(-24);}
+  Core.log(g,text);
+}
+function pressAnswer(g,k){
+  const pr=P(g).presser;if(!pr||pr.status!=='open')throw Error('Nobody is waiting at the podium.');
+  const q=pr.qs[pr.i],o=q.o.find(x=>x.k===k);if(!o)throw Error('Unknown answer.');
+  const ids=(o.fx||[]).filter(f=>f[2]&&f[0]!=='budget').map(f=>f[2]),b=snap(g,ids);
+  const fam=Math.round(g.coach.fam.off);
+  apply(g,o.fx);
+  let made='';
+  if(o.pr){const p=o.pr[0]==='rotation'?mediaPromise(g,o.pr[1]):publicPromise(g);if(p)made=' It is on the promise ledger.';}
+  q.a=k;q.r=(moved(g,b)||(Math.round(g.coach.fam.off)!==fam?`Practice will be sharper: familiarity ${fam} → ${Math.round(g.coach.fam.off)}.`:'They write it down. Nothing moves.'))+made;
+  pr.i+=1;
+  if(pr.i>=pr.qs.length){pr.status='done';const lead=pr.qs[0].o.find(x=>x.k===pr.qs[0].a),big=pr.qs.map(z=>z.o.find(y=>y.k===z.a)).find(y=>y.pr)||lead;headline(g,`${g.manager} ${big.h}${pr.opp?` after ${pr.win?'beating':'losing to'} ${pr.opp}`:''}.`);}
+  if(g.pg.cal&&!pr.eve)g.pg.cal.note=q.r;
+  return q.r;
+}
+function duck(g){
+  const pr=P(g).presser;if(!pr||pr.status!=='open')throw Error('Nobody is waiting at the podium.');
+  const b=snap(g,[]);pr.status='ducked';seat(g,-2);snub(g,'m','the podium');
+  headline(g,`${g.manager} ducked the podium${pr.opp?` after ${pr.win?'beating':'losing to'} ${pr.opp}`:''}.`);
+  return `The headline is that you ducked it. ${moved(g,b)}`;
+}
+/* a game just ended, whoever simmed or coached it */
+function postGame(g,x){
+  const st=P(g).run=clamp((g.pg.run>0)===x.win&&g.pg.run?g.pg.run+(x.win?1:-1):(x.win?1:-1),-30,40);
+  const rk=Prog.rankOf(g,x.opp);
+  openPresser(g,{...x,streak:st,ranked:!!rk});
+  adCheck(g,{...x,streak:st,ranked:rk});
+}
+
+/* ---------------- the athletic director ---------------- */
+function adCheck(g,x){
+  const pg=P(g),abs=Core.wk(g);
+  if(!isHC(g)||(pg.ad&&pg.ad.status==='open'&&pg.ad.season===g.season))return;
+  let why='',kind='';
+  const broken=(g.promises||[]).filter(p=>p.status==='Broken'&&!p.adSeen);
+  if(broken.length>=2||broken.some(p=>p.kind==='nil-guarantee'||p.kind==='finish')){kind='trust';why=`${broken.length===1?`A broken promise to ${broken[0].name}`:`${broken.length} broken promises`} reached her desk.`;for(const p of broken)p.adSeen=1;}
+  else if(x&&x.streak<=-3&&(x.streak===-3||x.streak===-6)){kind='slump';why=`${-x.streak} straight losses.`;}
+  else if(x&&x.win&&((x.ranked&&x.ranked<=10)||(x.oppOvr||0)-Core.strengthOf(g)>=7)){kind='big';why=`The win over ${x.opp}.`;}
+  else if(x&&x.portal){kind='portal';why=`${x.portal} of your players could be gone by next week.`;}
+  if(!kind)return;
+  if(kind!=='trust'&&pg.adLast&&abs-pg.adLast<4)return;
+  pg.adLast=abs;
+  pg.ad={season:g.season,week:g.week,kind,why,status:'open',res:''};
+}
+const AD_TEXT={slump:'“I am not here to panic. I am here to ask what changes.”',big:'“I wanted to say it in person. That was a big night for this department.”',trust:'“Families call me when this happens. Tell me it is handled.”',portal:'“I have seen rosters empty out in a week. Where are we?”'};
+const AD_OPTS={
+  slump:[['plan','Lay out the plan','Specifics: practice, rotation, schedule.',6],['own','Own it','No excuses. It buys respect more than time.',3],['luck','Blame the schedule','She has heard it before.',-8]],
+  big:[['thanks','Thank her and credit the players','Chemistry up.',4],['ask','Ask for travel money','If she is happy enough, the budget grows.',0],['raise','Bring up your contract','Too soon can sour a good night.',-6]],
+  trust:[['fix','Say how you will make it right','She wants names and dates.',6],['deny','Say it is overblown','It is not.',-10],['own','Own it','It should not have happened.',3]],
+  portal:[['plan','Go player by player','You know who needs what.',6],['calm','Tell her this is the sport now','True, and not what she asked.',-2],['money','Ask for NIL help','She can call donors.',0]]
+};
+function adView(g){const a=P(g).ad;if(!a||!a.open)return null;return {why:a.why,line:a.res||AD_TEXT[a.kind],opts:a.status==='open'?AD_OPTS[a.kind].map(([k,l,n])=>({k,l,n})):[],done:a.status!=='open',sore:sore(g,'ad')};}
+function adOpen(g){const a=P(g).ad;if(!a||a.status!=='open')throw Error('She is not waiting.');a.open=1;}
+function adClose(g){const a=P(g).ad;if(a)a.open=0;}
+function adAnswer(g,k){
+  const a=P(g).ad;if(!a||a.status!=='open')throw Error('She is not waiting.');
+  const o=AD_OPTS[a.kind].find(x=>x[0]===k);if(!o)throw Error('Unknown answer.');
+  const b=snap(g,[]),s=settleSore(g,'ad');
+  const v=Prog.security(g).v+o[3]+(s?-12:0)+(R(g)*12-6)+(a.kind==='big'?18:a.kind==='trust'?-6:0);
+  let line='';
+  if(k==='thanks')chem(g,2);
+  if(k==='ask'&&v>=68){Core.tx(g,25000,'Athletic director travel support');line='She finds $25,000 for travel. ';}
+  if(k==='money'&&!Core.nilLocked(g)&&v>=48){Core.tx(g,15000,'Donor calls from the athletic director','nil');line='She makes two calls. $15,000 lands in the NIL pool. ';}
+  if(v>=62){a.out='vote';seat(g,5);line+='She gives you a vote of confidence, and says it to the paper.';headline(g,`${g.school}'s athletic director backs ${g.manager}.`);}
+  else if(v<=38){a.out='warning';seat(g,-3);g.pg.warn=g.pg.warn&&g.pg.warn.season===g.season?{season:g.season,n:g.pg.warn.n+1}:{season:g.season,n:1};line+='It ends in a warning. She wrote it down.';}
+  else{a.out='nothing';line+='She listens, nods, and lets you get back to work. Nothing changes.';}
+  if(s)line='She starts with the call you never returned. '+line;
+  a.status='done';a.res=`${line} ${moved(g,b)}`.trim();if(g.pg.cal)g.pg.cal.mail.ad='done';
+  Core.log(g,`Athletic director: ${line}`);return a.res;
+}
+
+/* ---------------- the Monday plan ---------------- */
+function doghouse(g){
+  const n=(g.an&&g.an.n)||0;if(n<4)return null;
+  const pg=P(g),abs=Core.wk(g),avail=(g.roster||[]).filter(p=>!p.injured&&!p.rs);
+  if(avail.length<9)return null;
+  const rot=new Set(Core.rotationOf(g).map(x=>x.id)),c=[];
+  for(const p of avail){
+    if(!rot.has(p.id)||!p.tot||!p.tot.min||(pg.dogs&&pg.dogs[p.id]&&abs-pg.dogs[p.id]<4))continue;
+    const gm=Math.max(1,p.games||1),to=p.tot.to/gm,fg=p.tot.fga?p.tot.fgm/p.tot.fga:1;
+    if(to>=3.2&&p.tot.ast<p.tot.to*1.3)c.push([to-3+.6,p,`${to.toFixed(1)} turnovers a game against ${(p.tot.ast/gm).toFixed(1)} assists.`]);
+    if(p.tot.fga>=30&&fg<.33)c.push([(.33-fg)*14+.4,p,`Shooting ${Math.round(fg*100)}% on ${Math.round(p.tot.fga/gm)} shots a game.`]);
+  }
+  c.sort((a,b)=>b[0]-a[0]);
+  return c[0]?{id:c[0][1].id,name:c[0][1].name,reason:c[0][2]}:null;
+}
+const val=p=>p.ovr-(p.fatigue||0)*.08+((p.morale??70)-70)*.04;
+function starter(g,dog){
+  const five=(g.lineup||[]).map(id=>man(g,id)).filter(Boolean),bench=(g.roster||[]).filter(p=>!p.injured&&!p.rs&&!(g.lineup||[]).includes(p.id)&&!(dog&&dog.id===p.id)).sort((a,b)=>val(b)-val(a));
+  if(!bench.length)return null;
+  const hurt=five.find(p=>p.injured),out=dog&&five.find(p=>p.id===dog.id)||hurt||five.slice().sort((a,b)=>val(a)-val(b))[0];
+  if(!out)return five.length<5?{in:bench[0].id,inName:bench[0].name,out:'',outName:'',reason:'You have an open spot in the five.'}:null;
+  const forced=!!(hurt||(dog&&dog.id===out.id)),big=p=>['F','C'].includes(Core.pos(p)),b=bench.find(p=>big(p)===big(out))||bench[0];
+  const up=val(b)-val(out);
+  if(!forced&&up<1.2)return null;
+  return {in:b.id,inName:b.name,out:out.id,outName:out.name,forDog:!!(dog&&dog.id===out.id),reason:hurt?`${last(out.name)} is hurt.`:dog&&dog.id===out.id?`${last(out.name)} sits this week.`:(out.fatigue||0)-(b.fatigue||0)>=15?`${last(out.name)}'s legs are gone. ${last(b.name)} is fresh.`:`${last(b.name)} has been the better player: ${b.ovr} to ${out.ovr}.`};
+}
+function callTarget(g){
+  if(Prog.period(g).dead)return null;
+  if(typeof Leg!=='undefined'&&Leg.asstLocked(g,'recruit'))return null;
+  const abs=Core.wk(g),c=(g.prospects||[]).filter(p=>p.rp&&p.rp.tier!=='watch'&&!p.committed&&!p.signedElsewhere&&p.recruit2&&p.recruit2.deadline>=abs);
+  if(!c.length)return null;
+  const need=Coach.needs(g).filter(n=>n.short>0).map(n=>n.pos);
+  const sc=p=>(p.offered?22:0)+(p.ovr-70)*1.4+p.meters.interest*.25+(need.includes(Core.pos(p))?8:0)-Math.max(0,p.recruit2.deadline-abs)*.6+(p.rp.tier==='top'?10:0);
+  const p=c.sort((a,b)=>sc(b)-sc(a))[0],left=p.recruit2.deadline-abs;
+  return {id:p.id,name:p.name,reason:left<=4?`She decides in ${left} week${left===1?'':'s'}.`:need.includes(Core.pos(p))?`You are thin at ${Core.pos(p)} next year.`:p.offered?'She has your offer and has not said no.':'The best player on your board who still picks up.'};
+}
+function extras(g,m){
+  const dog=doghouse(g),st=starter(g,dog),rec=callTarget(g);
+  return {dog,start:st,rec,deny:m.deny?{name:m.deny,reason:'The other four get cleaner looks.'}:null};
+}
+const planOn=(g,k)=>!(P(g).cal.off&&g.pg.cal.off[k]);
+function planToggle(g,k){const c=P(g).cal;c.off=c.off||{};c.off[k]=!c.off[k];}
+/* called by Prog.holdMeeting once the plan is set */
+function takePlan(g,m){
+  const wp=g.pg.weekPlan,x=extras(g,m),bits=[];
+  wp.week=g.week;
+  if(!planOn(g,'deny')){wp.deny='';wp.taken=false;}
+  const dog=x.dog&&planOn(g,'dog')?x.dog:null,st=x.start&&planOn(g,'start')&&!(x.start.forDog&&!dog)?x.start:null;
+  if(dog){
+    const p=man(g,dog.id);wp.before=(g.lineup||[]).slice();wp.dog=dog;
+    g.pg.dogs=g.pg.dogs||{};g.pg.dogs[p.id]=Core.wk(g);
+    g.lineup=(g.lineup||[]).filter(i=>i!==p.id);g.benched=[...new Set([...(g.benched||[]),p.id])];
+    mor(p,-4);p.xp=(p.xp||0)+.25;chem(g,1);bits.push(`${last(p.name)} in the doghouse`);
+  }
+  if(st){
+    if(st.out)g.lineup=(g.lineup||[]).filter(i=>i!==st.out);
+    if((g.lineup||[]).length<5&&!g.lineup.includes(st.in))g.lineup=[...g.lineup,st.in];
+    g.benched=(g.benched||[]).filter(i=>i!==st.in);
+    if(!st.forDog)mor(man(g,st.out),-2);
+    mor(man(g,st.in),3);
+    wp.start={id:st.in,name:st.inName,out:st.outName};bits.push(`${last(st.inName)} starts`);
+  }
+  if(dog)wp.after=(g.lineup||[]).slice();
+  if(x.rec&&planOn(g,'rec')){wp.rec={id:x.rec.id,name:x.rec.name,calls:0};bits.push(`calls to ${last(x.rec.name)}`);}
+  return bits;
+}
+/* Sunday night: the doghouse opens again */
+function endPlan(g){
+  const wp=g.pg.weekPlan;if(!wp||!wp.dog||wp.dog.done)return;
+  wp.dog.done=1;g.benched=(g.benched||[]).filter(i=>i!==wp.dog.id);
+  if(wp.before&&wp.after&&JSON.stringify(g.lineup)===JSON.stringify(wp.after)&&wp.before.every(id=>{const p=man(g,id);return p&&!p.injured;}))g.lineup=wp.before.slice();
+  const p=man(g,wp.dog.id);if(p)Core.log(g,`${p.name} is out of the doghouse.`);
+}
+const livePlan=g=>{const w=g.pg&&g.pg.weekPlan;return w&&w.season===g.season&&w.week===g.week?w:null;};
+function planLines(g){
+  const w=livePlan(g),out=[];if(!w)return out;
+  if(w.start)out.push(['Starts',`${w.start.name}${w.start.out?` for ${last(w.start.out)}`:''}`]);
+  if(w.dog)out.push(['Doghouse',w.dog.name]);
+  if(w.rec)out.push(['Calls',`${w.rec.name}${w.rec.calls?` · ${w.rec.calls} made`:''}`]);
+  if(w.deny&&w.taken)out.push(['Take away',w.deny]);
+  return out;
+}
+/* a recruiting afternoon spends its calls on the player the plan named */
+function calls(g){
+  const w=livePlan(g),r=w&&w.rec;if(!r)return '';
+  const p=Core.playerBy(g,r.id);if(!p||!p.meters||p.committed||p.signedElsewhere||Prog.period(g).dead)return '';
+  const b=snap(g,[p.id]);Core.delta(p,{trust:3,interest:3});Coach.touch(g,p.id,.3);r.calls=(r.calls||0)+1;
+  return ` The staff's calls went to ${p.name}. ${moved(g,b)}`;
+}
+
+/* ---------------- film and the note it leaves ---------------- */
+function fav(g,opp){
+  const st=Coach.styleOf(opp),bk=Match.defaultBook(st.off),key=Match.CALLS.slice().sort((a,b)=>bk.w[b]-bk.w[a])[0],pl=Match.PLAYS[key];
+  const cov=Object.keys(pl.cov).filter(k=>!['box','one','match','base'].includes(k)&&Match.ADJ.cover.opts[k]).sort((a,b)=>pl.cov[a]-pl.cov[b])[0];
+  return {key,fam:pl.family,cov,call:pl.name,short:pl.short,covName:Match.ADJ.cover.opts[cov][0],off:st.off};
+}
+function film(g){
+  const ng=Coach.nextGame(g);if(!ng||g.week>20||!ng.opp)return '';
+  const pg=P(g),f=fav(g,ng.opp);
+  if(!pg.note||pg.note.opp!==ng.opp||pg.note.season!==g.season)pg.note={season:g.season,opp:ng.opp,...f,use:true,day:Prog.DAYS[pg.cal.day]};
+  return ` The note says they live on the ${f.short}, and ${f.covName.toLowerCase()} bothers it.`;
+}
+const noteFor=(g,opp)=>{const n=g.pg&&g.pg.note;return n&&n.season===g.season&&n.opp===opp?n:null;};
+function noteToggle(g){const n=g.pg.note;if(n)n.use=!n.use;}
+
+/* ---------------- installing one set ---------------- */
+function install(g){
+  const k=g.coach.installing;if(!k||!Match.SETS.includes(k))return '';
+  const s=g.coach.sets=g.coach.sets||{},cur=s[k]||0,f=g.coach.fam,nm=Match.PLAYS[k].name;
+  if(!cur&&Object.keys(s).length>=3)return ` No room for ${nm}: three sets is what a team can carry.`;
+  if(cur>=3){g.coach.installing='';return '';}
+  s[k]=cur+1;
+  if(!cur){const b=Math.round(f.off);f.off=clamp(f.off-6,0,100);return ` ${nm} is half in. New install, so offense familiarity drops ${b} → ${Math.round(f.off)}. One more practice and it is on the call sheet.`;}
+  if(cur===1)return ` ${nm} is installed. It is on the call sheet for the next game.`;
+  g.coach.installing='';return ` ${nm} is sharp now.`;
+}
+function dropSet(g,k){if(g.coach.sets)delete g.coach.sets[k];if(g.coach.installing===k)g.coach.installing='';}
+/* what the afternoon added, for the note on the next morning */
+const worked=(g,key)=>key==='practice'?install(g):key==='film'?film(g):key==='recruit'?calls(g):'';
+
+/* ---------------- offseason ---------------- */
+const STAGES={24:['portal','Portal week','Who is leaving, who you can keep, and who you call.'],25:['staff','Staff week','Hire, keep or lose an assistant. Your own phone may ring too.'],26:['facility','Facility week','One building project, at an offseason price.'],27:['schedule','Schedule week','Lock in one home game, or sell one.'],28:['ready','Media day eve','Everything is settled. Open the new season.']};
+const stage=g=>g.week>=24?{key:STAGES[Math.min(28,g.week)][0],label:STAGES[Math.min(28,g.week)][1],note:STAGES[Math.min(28,g.week)][2],i:Math.min(28,g.week)-23}:null;
+const stageName=w=>STAGES[w]?STAGES[w][1]:'';
+const offs=g=>{const pg=P(g);if(!pg.off||pg.off.season!==g.season)pg.off={season:g.season,fac:'',slate:null};return pg.off;};
+const projCost=f=>Math.round(Coach.facilityCost(f)*.8/1000)*1000;
+function project(g,id){
+  const o=offs(g),f=(g.facilities||[]).find(x=>x.id===id);
+  if(!f)throw Error('Unknown facility.');
+  if(g.week!==26)throw Error('The builders come in facility week.');
+  if(o.fac)throw Error('One project a summer.');
+  if(f.level>=5)throw Error('That facility is already at the top level.');
+  const c=projCost(f);Core.tx(g,-c,`${f.name}: summer project`);f.level+=1;o.fac=id;
+  Core.log(g,`Summer project: ${f.name} goes to level ${f.level} (${Core.money(c)}).`);return `${f.name} is level ${f.level} when they get back.`;
+}
+function slateOpts(g){
+  const conf=g.conference,riv=(g.lx&&g.lx.rivals)||[],ours=Core.strengthOf(g);
+  const pool=progs().filter(p=>p.school!==g.school&&p.conference!==conf&&!riv.includes(p.school));
+  const at=site=>pool.map(p=>Prog.deal(g,p.school,site)).filter(d=>d.ok);
+  const seed=d=>hs(g.season+'|'+d.school)%100/100;
+  const home=at('home').filter(d=>d.opp>=ours-4).sort((a,b)=>b.opp+seed(b)*5-a.opp-seed(a)*5).slice(0,2);
+  const road=at('away').filter(d=>d.money>0).sort((a,b)=>b.money-a.money||seed(b)-seed(a)).slice(0,2);
+  return {home,road};
+}
+function slate(g,school,site){
+  if(g.week!==27)throw Error('Next season\'s dates are settled in schedule week.');
+  const d=Prog.deal(g,school,site);if(!d.ok)throw Error(d.why);
+  const o=offs(g);o.slate={school,site,money:d.money,season:g.season+1};
+  Core.log(g,site==='home'?`Protected home date: ${school} comes to you next season.`:`Sold a date: you go to ${school} next season for ${Core.money(d.money)}.`);
+  return site==='home'?`${school} is coming to your place.`:`You go to ${school}. ${Core.money(d.money)} when the game is played.`;
+}
+/* after the rollover, the date you locked is on the new schedule */
+function applySlate(g,o){
+  if(!o||!o.slate)return;
+  const s=o.slate,riv=(g.lx&&g.lx.rivals)||[],slots=Prog.ncSlots(g);
+  if(slots.some(i=>g.schedule[i].opp===s.school)){const i=slots.find(j=>g.schedule[j].opp===s.school);try{Prog.setSite(g,i,s.site);}catch(e){}return;}
+  const i=slots.filter(j=>!riv.includes(g.schedule[j].opp)).slice(-1)[0];
+  if(i===undefined)return;
+  const was=g.schedule[i].opp;
+  try{g.schedule[i].opp='';Prog.setGame(g,i,s.school,s.site);}catch(e){g.schedule[i].opp=was;Core.log(g,`The ${s.school} date fell through.`);}
+}
+/* winning compounds: four points either way moves the program a star */
+function prestige(g){
+  const t=(g.tournaments&&g.tournaments.ncaa)||{},n=g.record.w+g.record.l,wp=n?g.record.w/n:.5,exp=Prog.security(g).expect/100;
+  const cl=typeof Leg!=='undefined'?(Leg.classes(g).find(c=>c.us)||{}).rank:0;
+  const pts=clamp(Math.round((wp-exp)*7),-2,2)+((t.wins||0)>=2?1:0)+(cl&&cl<=15?1:0)-(t.nobid&&(g.prestige||3)>=4?1:0);
+  const pg=P(g);pg.rep=clamp((pg.rep||0)+pts,-6,6);
+  if(pg.rep>=4&&g.prestige<5){g.prestige+=1;pg.rep=0;Core.log(g,`Year after year of this adds up. ${g.school} is a ${g.prestige}-star program now.`);}
+  else if(pg.rep<=-4&&g.prestige>1){g.prestige-=1;pg.rep=0;Core.log(g,`The program has slipped. ${g.school} is a ${g.prestige}-star job now.`);}
+  return pts;
+}
+
+/* ---------------- losing the job, leaving the job ---------------- */
+function smaller(g,n){
+  const P0=g.prestige||3,pool=progs().map((x,i)=>({school:x.school,index:i,prestige:x.prestige||3,conference:x.conference})).filter(x=>x.school!==g.school&&x.prestige<=Math.max(1,P0-1));
+  const out=[];
+  for(let i=0;i<n&&pool.length;i++){const o=pool.splice(Math.floor(R(g)*pool.length),1)[0];o.base=Math.round((110000+o.prestige*45000)/5000)*5000;o.bonus=Math.round(o.base*.2/1000)*1000;o.years=4;out.push(o);}
+  return out;
+}
+const FOC=['recruit','dev','def'];
+function asstOffers(g,n){
+  const P0=g.prestige||3,pool=progs().map((x,i)=>({school:x.school,index:i,prestige:x.prestige||3,conference:x.conference})).filter(x=>x.school!==g.school&&x.prestige>P0||x.school!==g.school&&P0>=5&&x.prestige===5),out=[];
+  for(let i=0;i<n&&pool.length;i++){const o=pool.splice(Math.floor(R(g)*pool.length),1)[0];o.focus=FOC[Math.floor(R(g)*3)];o.asst=true;o.base=Math.round((60000+o.prestige*28000)/5000)*5000;out.push(o);}
+  return out;
+}
+function firing(g){
+  const pg=P(g);if(!isHC(g)||pg.noFire||(pg.fired&&pg.fired.season===g.season)||pg.fireDone===g.season)return;
+  pg.fireDone=g.season;
+  const d=(g.lx&&g.lx.diff)||'standard';if(d==='story')return;
+  const v=Prog.security(g).v,warn=pg.warn&&pg.warn.season===g.season?pg.warn.n:0;
+  const line=(g.season===1?18:35)+(warn?6:0)+(d==='hard'?3:d==='legendary'?7:0);
+  if(v>=line)return;
+  pg.fired={season:g.season,v:Math.round(v),record:`${g.record.w}-${g.record.l}`,jobs:smaller(g,3),asst:asstOffers(g,2)};
+  headline(g,`${g.school} fires ${g.manager} after a ${g.record.w}-${g.record.l} season.`);
+}
+const fired=g=>{const f=g.pg&&g.pg.fired;return f&&f.season===g.season?f:null;};
+function jobs(g){
+  const pg=P(g),f=fired(g),car=pg.car&&pg.car.season===g.season&&!pg.car.closed?pg.car:null;
+  return f?{hc:f.jobs,asst:f.asst}:{hc:car?car.jobs:[],asst:car?car.asst||[]:[]};
+}
+/* one line of the résumé: this stop, start to finish */
+function stint(g,how){
+  const h=(g.history||[]).filter(x=>x.season!==g.season),w=h.reduce((s,x)=>s+(x.w||0),0)+g.record.w,l=h.reduce((s,x)=>s+(x.l||0),0)+g.record.l;
+  const y=Core.seasonYear(g),from=y-g.season+1,t=g.tournaments||{};
+  const titles=h.filter(x=>x.ncaaChampion===g.school).length+(t.ncaa&&t.ncaa.champion===g.school?1:0),conf=h.filter(x=>x.confChampion===g.school).length+(t.conf&&t.conf.champion===g.school?1:0);
+  return {school:g.school,role:isHC(g)?'Head coach':(g.asst?Leg.FOCUS[g.asst.focus].label:'Assistant'),from,to:y+1,seasons:h.length+1,w,l,conf,titles,prestige:g.prestige,how};
+}
+/* the world you leave behind keeps going, with your old program in it */
+function before(g,how){
+  World.roll(g);
+  const w=g.world,rows=[],NX={FR:'SO',SO:'JR',JR:'SR'},yr=Core.yb()+g.season;
+  for(const p of g.roster||[]){if(p.cls==='SR'&&!p.rs)continue;rows.push([p.name,p.pos,p.rs?p.cls:NX[p.cls]||'SR',Math.round(clamp(p.ovr+1+R(g)*2,40,98)),p.num||'',p.ht||'',p.fic?1:0]);}
+  for(const p of (g.prospects||[]).filter(x=>x.committed&&+x.cls===yr))rows.push([p.name,p.pos,'FR',p.ovr,'',String(p.ht||'').replace("'",'-').replace('"',''),p.fic||!p.real?1:0]);
+  for(let j=0;rows.length<12;j++){const x=World.person(`${g.school}|${g.season}|left${j}`);rows.push([x.name,x.pos,'FR',Math.round(clamp(Core.strengthOf(g)-10+R(g)*8,52,90)),String(Math.floor(R(g)*56)),`${Math.floor(x.inches/12)}-${x.inches%12}`,1]);}
+  rows.sort((a,b)=>b[3]-a[3]);
+  w.t[g.school]={s:World.rate(rows.map(x=>({ovr:x[3]}))),r:rows};
+  w.p={...(w.p||{}),[g.school]:g.prestige};
+  const past={...(g.past||{}),[g.school]:{prestige:g.prestige,facilities:(g.facilities||[]).map(f=>({id:f.id,level:f.level})),rivals:((g.lx&&g.lx.rivals)||[]).slice(),until:Core.seasonYear(g)+1}};
+  return {world:w,past,ex:g.school,seed:g.worldSeed,era14:!!(g.era14||+g.startYear===2014),stint:stint(g,how)};
+}
+function after(ng,W){
+  const mine=W.world.t[ng.school];delete W.world.t[ng.school];
+  ng.world=W.world;ng.worldSeed=W.seed;ng.past=W.past;ng.exSchool=W.ex;if(W.era14)ng.era14=1;
+  if(mine){const tag=ng.school.replace(/[^a-z0-9]/gi,'').toLowerCase();
+    ng.roster=mine.r.map(([name,pos,cls,ovr,num,ht,fic],j)=>({id:`${tag}j${W.world.v}-${j+1}`,name,pos,cls,ovr,num,ht,injured:false,injuredWeeks:0,fic:!!fic,fatigue:0,games:0,ppg:0,rpg:0,apg:0,drafted:false}));
+    ng.lineup=[];ng.benched=[];}
+  if(W.world.p&&W.world.p[ng.school])ng.prestige=W.world.p[ng.school];
+  const back=W.past[ng.school];
+  if(back&&ng.facilities)for(const f of ng.facilities){const o=back.facilities.find(x=>x.id===f.id);if(o)f.level=o.level;}
+  ng=Core.loadSave(JSON.stringify(ng));
+  World.apply(ng);
+  ng.conference=World.eraConf(ng,ng.school,(progs().find(p=>p.school===ng.school)||{}).conference||ng.conference);
+  ng.schedule=Core.schedule(ng);
+  if(ng.lx){ng.lx.rivalsFor='';ng.lx.rgSeason=0;}
+  return ng;
+}
+
+/* ---------------- the end of each week ---------------- */
+function week(g,res){
+  const pg=P(g);
+  if(pg.presser&&pg.presser.status==='open'&&pg.presser.week<g.week)pg.presser.status='staff';
+  pg.seat=(pg.seat||0)*.93;
+  endPlan(g);
+  if(pg.ad&&pg.ad.status==='open'&&pg.ad.week<g.week-1){pg.ad.status='missed';seat(g,-2);}
+  const gm=((res&&res.games)||[]).slice(-1)[0];
+  if(gm)postGame(g,{opp:gm.opp,win:gm.result==='W',margin:gm.score[0]-gm.score[1],score:gm.score,oppOvr:gm.oppOvr});
+  if(g.week===1)adCheck(g,null);
+  if(g.week===24){
+    const n=((pg.ret&&pg.ret.season===g.season&&pg.ret.list)||[]).filter(r=>r.status==='open'&&r.risk>=50).length;
+    if(n>=2)adCheck(g,{portal:n,streak:0});
+    firing(g);
+  }
+  if(g.week===25&&pg.car&&pg.car.season===g.season&&isHC(g)&&!pg.car.asst)pg.car.asst=asstOffers(g,1);
+}
+/* nobody plays four on five: open tryouts fill a roster that is too thin */
+function walkOns(g){
+  let j=0;const got=[];
+  while((g.roster||[]).filter(p=>!p.rs).length<10&&j<14){
+    const x=World.person(`${g.school}|${g.season}|walkon${j}|${g.worldSeed||0}`);j++;
+    if(g.roster.some(p=>p.name===x.name))continue;
+    g.roster.push({id:`wo${g.season}-${j}`,name:x.name,pos:x.pos,cls:'FR',ovr:54+Math.floor(R(g)*7),num:String(40+j),ht:`${Math.floor(x.inches/12)}-${x.inches%12}`,fic:true,walkOn:true,arrivedSeason:g.season,injured:false,injuredWeeks:0,fatigue:0,games:0,ppg:0,rpg:0,apg:0,history:[],trustDebt:0});
+    got.push(x.name);
+  }
+  if(got.length){Coach.ensure(g);Core.normalize(g);Core.log(g,`Open tryouts: ${got.length} walk-on${got.length===1?'':'s'} made the team. The roster was too thin to practice five on five.`);}
+}
+/* after everything rolls: the date you locked, the promises that broke */
+function newSeason(g){
+  const pg=P(g),o=pg.off;pg.off=null;pg.fired=null;pg.presser=null;pg.ad=null;pg.warn=null;pg.note=null;pg.weekPlan=null;pg.run=0;pg.sore={};
+  pg.seat=(pg.seat||0)*.5;
+  walkOns(g);applySlate(g,o);adCheck(g,null);
+}
+return {snap,moved,apply,seat,snub,sore,soreTalk,soreRecruit,beat,BEATS,startDay,block,home,evening,afterEvening,visitors,mail,mailDo,mailDefer,mailIgnore,staffMail,
+  openPresser,pressAnswer,duck,postGame,headline,adView,adOpen,adClose,adAnswer,adCheck,extras,planOn,planToggle,takePlan,endPlan,livePlan,planLines,calls,
+  fav,film,noteFor,noteToggle,install,dropSet,worked,stage,stageName,offs,projCost,project,slateOpts,slate,applySlate,prestige,firing,fired,jobs,asstOffers,stint,before,after,week,newSeason};
+})();
+</script>
 <!-- ui.js -->
 <script>
 /* Playable interface. Talks only to Core (engine) and Sim (demo season loop).
@@ -7201,7 +8002,7 @@ return {DIFF,CTRL,TV,ALLOC0,ALLOC_NOTE,ROUNDS,ensure,D,setDiff,setCtrl,rivalsOf,
 (()=>{
 'use strict';
 const $=s=>document.querySelector(s);
-let liveStepAnim=false,livePrev={},livePick=null,liveWho='',liveTimer=0,livePlaying=false,liveTab='feed',boxModal=null;
+let liveWhy=false,liveStepAnim=false,livePrev={},livePick=null,liveWho='',liveTimer=0,livePlaying=false,liveTab='feed',boxModal=null;
 let G=null,tab='hub',playerModal=null,boardTier='active',watchFind='',watchCls='all',visitModal=null,toastTimer=0,CID=null,careerFind='',pickConf='all',coachDraft='Coach';
 let boardView='open',boardPos='all',boardSort='race',pendingDelete=null,saveModal=null;
 let lastScreen='',lastModal='',prevCounts={},introTimer=0;
@@ -7512,6 +8313,8 @@ function promisesHTML(){
         const mpg=games?min/games:0;
         have=mpg;need=t.mpg;label=games?`${mpg.toFixed(1)} MPG over ${games} game${games===1?'':'s'} · need ${t.mpg}`:`No games yet · need ${t.mpg} MPG`;
       }
+      else if(t.record){const w=Math.max(0,G.record.w-(pr.baseW||0)),l=Math.max(0,G.record.l-(pr.baseL||0));have=pr.status==='Open'?w:/^kept/i.test(pr.status)?1:0;need=pr.status==='Open'?Math.max(1,l+1,w):1;label=pr.status==='Open'?`${w}-${l} since you said it`:pr.settledReason||'';}
+      else if(t.deal){have=person.nilDeal===pr.createdSeason?1:0;need=1;label=have?'You found her the deal':'No deal yet. Call her in and talk NIL.';}
       else if(t.evidence){have=(pr.evidence||[]).length;need=t.evidence;label=`${have}/${need} follow-ups`;}
       else if(t.appearances){have=person.games||0;need=t.appearances;label=`${have}/${need} appearances`;}
       else{have=pr.funded?1:0;need=1;label=`Funded: ${pr.funded?'yes':'no'}`;}
@@ -7520,12 +8323,12 @@ function promisesHTML(){
       const st=pr.status==='Open'?'gold':/^kept/i.test(pr.status)?'good':pr.status==='Broken'?'bad':'';
       return `<article class="card promise reveal">
         <header><h3>${esc(pr.name)}</h3><span class="badge ${st}">${esc(pr.status)}</span></header>
-        <p class="meta">${esc(pr.label)} · ${pr.pool==='nil'?'NIL pool':'budget'}${pr.cost?' · '+money(pr.cost):''}${pr.funded===false?' · <span class="neg">unfunded</span>':''}</p>
+        <p class="meta">${esc(pr.label)} · ${pr.pool==='nil'?'NIL pool':'budget'}${pr.cost?' · '+money(pr.cost):''}${pr.funded===false?' · <span class="neg">unfunded</span>':''}${pr.where==='media'?' · said to the media':pr.where==='room'?' · said in your office':''}</p>
         <div class="bar" style="--c:${pct>=100?'var(--green)':'var(--gold)'}"><i style="width:${pct}%"></i></div>
         <p class="meta">${esc(label)}${due?` · due S${due.season} W${due.week}`:''}</p>
         ${pr.settledReason?`<p class="meta">Settled: ${esc(pr.settledReason)}</p>`:''}
         <div class="row">
-          ${pr.status==='Open'&&!t.mpg?`<button data-act="task" data-id="${pr.id}" data-kind="session">Log follow-up<small>1 AP</small></button>`:''}
+          ${pr.status==='Open'&&!t.mpg&&!t.record&&!t.deal?`<button data-act="task" data-id="${pr.id}" data-kind="session">Log follow-up<small>1 AP</small></button>`:''}
           ${pr.status==='Broken'?`<button data-act="repair" data-id="${pr.id}">Repair<small>1 AP · step ${pr.repairSteps?pr.repairSteps+1:1}/3</small></button>`:''}
         </div>
       </article>`;
@@ -7997,8 +8800,10 @@ function startHTML(){
 }
 
 /* ---------------- header and navigation ---------------- */
+const nextLabel=()=>{const y=Core.seasonYear(G)+1;return `${y}-${String((y+1)%100).padStart(2,'0')}`;};
 function headerHTML(){
-  const canRoll=G.week>=23;
+  const off=!waitingGame()&&G.week>=23,canRoll=G.week>=Sim.WEEKS,out=Desk.fired(G);
+  const bt=Desk.beat(G);
   const waiting=waitingGame();
   const ph=Core.phase(G);
   const live=G.week>=21&&G.week<=23;
@@ -8006,14 +8811,15 @@ function headerHTML(){
   return `<header class="top"><span class="top-mono" aria-hidden="true">${esc(initials(G.school))}</span><div class="top-grid">
     <div class="id">${crest(G.school,true)}
       <div style="min-width:0"><h1>${esc(G.school)}</h1>
-      <p class="meta"><span class="phase${live?' live':''}">${esc(ph)}</span><span>${esc(G.manager)}</span><span>${esc(Core.seasonLabel(G))}</span>${G.career==='asst'?'<span class="badge">Assistant</span>':''}<span>${esc(Prog.morning(G).day)} ${esc(Prog.morning(G).time)}</span><span>Week ${G.week}/${Sim.WEEKS}</span><b>${G.record.w}–${G.record.l}</b></p></div>
+      <p class="meta"><span class="phase${live?' live':''}">${esc(ph)}</span><span>${esc(G.manager)}</span><span>${esc(Core.seasonLabel(G))}</span>${G.career==='asst'?'<span class="badge">Assistant</span>':''}${G.week<24?`<span>${esc(Prog.morning(G).day)} ${esc(Desk.beat(G).label.toLowerCase())}</span>`:''}<span>Week ${G.week}/${Sim.WEEKS}</span><b>${G.record.w}–${G.record.l}</b></p></div>
     </div>
     <div class="controls">
       ${waiting?`<button class="primary" data-act="game">${Sim.pendingGame(G)?'Sim next game ▸':'Continue ▸'}</button>${Sim.pendingGame(G)&&G.career!=='asst'?'<button class="livebtn" data-act="t-live">● Coach it live</button>':''}`
-        :`<button class="${(G.pg&&Prog.plan(G)[G.pg.cal.day]&&Prog.plan(G)[G.pg.cal.day].type==='pick')?'':'primary'}" data-act="week" ${G.week>=Sim.WEEKS?'disabled':''}>${(G.pg&&Prog.plan(G)[G.pg.cal.day]&&Prog.plan(G)[G.pg.cal.day].type==='game')?'Sim the game ▸':(G.pg&&Prog.plan(G)[G.pg.cal.day]&&Prog.plan(G)[G.pg.cal.day].type==='pick')?'Finish the week':'Next week ▸'}</button>`}
+        :canRoll?`<button class="primary" data-act="rollover" ${out?'disabled':''}>Start ${esc(nextLabel())} ▸</button>`
+        :off?`<button class="primary" data-act="week">${esc(Desk.stageName(G.week+1))} ▸</button><button data-act="off-skip">Staff, run the offseason</button>`
+        :`<button class="${bt.k==='off'||bt.k==='game'?'primary':''}" data-act="week">${bt.k==='game'?'Sim the game ▸':bt.k==='off'?'Next week ▸':'Finish the week'}</button>`}
       ${canCoachLive()?`<button class="livebtn" data-act="live-start">● Coach it live</button>`:''}
-      <button data-act="sim" ${G.week>=24?'disabled':''}>Sim to offseason</button>
-      <button data-act="rollover" ${canRoll?'':'disabled'} title="${canRoll?'Close the season':'Available from week 23'}">Next season</button>
+      ${G.week<24&&!off?'<button data-act="sim">Sim to offseason</button>':''}
     </div>
     <div class="stats">
       <div class="stat"><span>Action points</span><div class="pips">${pips(G.ap)}</div></div>
@@ -8084,7 +8890,7 @@ function nextGameCard(){
   if(q)return pendingCard();
   const ng=Coach.nextGame(G);
   if(!ng||G.week>20){
-    const line=G.week<21?'The regular season is done.':G.week<=23?`Postseason: ${esc((t.ncaa&&t.ncaa.status)||(t.conf&&t.conf.status)||'in progress')}.`:'Offseason. Recruit, develop, then start the next season.';
+    const line=G.week<21?'The regular season is done.':G.week<=23?`Postseason: ${esc((t.ncaa&&t.ncaa.status)||(t.conf&&t.conf.status)||'in progress')}.`:'Offseason. Recruit, develop, and take the weeks one at a time.';
     return `<article class="card nextgame reveal"><p class="kicker">${esc(Core.phase(G))}</p><h2>${line}</h2><p class="meta">Players develop about 30% faster in offseason practice.</p></article>`;
   }
   const sc=Coach.scout(G,ng.opp),ours=Sim.teamStrength(G,ng.opp);
@@ -8099,7 +8905,7 @@ function nextGameCard(){
     </div>
     <div class="winbar"><i style="width:${Math.round(p*100)}%"></i></div>
     <div class="chips tags"><span>They run <b>${esc(sc.style.off)}</b></span><span>They defend <b>${esc(sc.style.def)}</b></span><span>Pace <b>${esc(sc.style.pace)}</b></span></div>
-    <ul class="tips">${sc.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    ${noteHTML(ng.opp)}<ul class="tips">${sc.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
     <div class="row">${canCoachLive()?`<button class="primary" data-act="live-start">Coach it live ▸</button>`:''}<button data-act="tab" data-tab="tactics">Adjust tactics</button><button class="ghost" data-act="tab" data-tab="schedule">Scouting report</button></div>
   </article>`;
 }
@@ -8117,7 +8923,7 @@ function alerts(){
     if(p.offered&&left<=2&&left>=0){const r=Coach.race(G,p);out.push([r.lead>=0?'good':'warn',`${p.name} decides in ${left} week${left===1?'':'s'}. You are ${r.lead>=0?'ahead of':'behind'} ${r.best.school}.`,'board']);}
   }
   for(const pr of G.promises){
-    if(pr.status==='Open'&&Number.isFinite(pr.due)&&pr.due-abs<=1&&(pr.evidence||[]).length<2&&pr.kind!=='minutes'&&pr.kind!=='rotation'&&pr.kind!=='nil-guarantee')out.push(['warn',`Promise to ${pr.name} needs follow-up evidence.`,'promises']);
+    if(pr.status==='Open'&&Number.isFinite(pr.due)&&pr.due-abs<=1&&(pr.evidence||[]).length<2&&pr.kind!=='minutes'&&!['rotation','nildeal','finish','nil-guarantee'].includes(pr.kind))out.push(['warn',`Promise to ${pr.name} needs follow-up evidence.`,'promises']);
     if(pr.status==='Broken')out.push(['bad',`Broken promise to ${pr.name} can still be repaired.`,'promises']);
   }
   const short=Coach.needs(G).filter(n=>n.short>0);
@@ -8143,8 +8949,9 @@ function practiceStrip(){
 function hubHTML(){
   const ng=Coach.nextGame(G),rep=Coach.report(G,ng&&G.week<=20?ng.opp:null),al=alerts();
   return `<div class="hub">
-    ${nextGameCard()}
-    ${Prog.canEdit(G)&&G.week<=4?`<article class="card reveal"><header><h2>Your non-conference schedule is open</h2><span class="badge gold">Until week 5</span></header><p class="meta">Book eight games: who, where, and how much they pay or cost.</p><div class="row"><button class="primary" data-act="tab" data-tab="schedule">Build the schedule ▸</button></div></article>`:''}${realignCard()}${retentionCard()}${carouselCard()}${dayCard()}
+    ${firedCard()}${offseasonCard()}${presserCard()}${dayCard()}
+    ${G.week<24?nextGameCard():''}
+    ${Prog.canEdit(G)&&G.week<=4?`<article class="card reveal"><header><h2>Your non-conference schedule is open</h2><span class="badge gold">Until week 5</span></header><p class="meta">Book eight games: who, where, and how much they pay or cost.</p><div class="row"><button class="primary" data-act="tab" data-tab="schedule">Build the schedule ▸</button></div></article>`:''}${realignCard()}
     ${fitCard()}
     ${questionsHTML()}
     <article class="card reveal"><header><h2>Team</h2>${formStrip()}</header>
@@ -8272,6 +9079,7 @@ function lineupCard(){
     </div>
   </div>`;
 }
+const planTag=id=>{const w=Desk.livePlan(G);if(!w)return '';return w.dog&&w.dog.id===id?'<span class="badge bad">Doghouse</span> ':w.start&&w.start.id===id?'<span class="badge gold">Staff pick</span> ':w.rec&&w.rec.id===id?`<span class="badge gold">This week's calls${w.rec.calls?` · ${w.rec.calls} made`:''}</span>`:'';};
 function rosterHTML(){
   const starting=G.lineup||[];
   const list=G.roster.slice().sort((a,b)=>(starting.includes(b.id)-starting.includes(a.id))||b.ovr-a.ovr);
@@ -8284,7 +9092,7 @@ function rosterHTML(){
       <td class="${moodClass(p.morale??70)}">${Math.round(p.morale??70)}</td>
       <td><span class="mini"><i style="width:${100-Math.round(p.fatigue||0)}%"></i></span></td>
       <td>${p.games||0}</td><td>${Number(p.ppg||0).toFixed(1)}</td><td>${Number(p.rpg||0).toFixed(1)}</td><td>${Number(p.apg||0).toFixed(1)}</td>
-      <td>${p.injured?`<span class="badge bad">Out ${p.injuredWeeks}w</span>`:((p.trustDebt||0)>=8||(p.morale??70)<40?'<span class="badge gold">Unsettled</span>':'<span class="badge good">Ready</span>')}</td>
+      <td>${planTag(p.id)}${p.injured?`<span class="badge bad">Out ${p.injuredWeeks}w</span>`:((p.trustDebt||0)>=8||(p.morale??70)<40?'<span class="badge gold">Unsettled</span>':'<span class="badge good">Ready</span>')}</td>
       <td>${starting.includes(p.id)
         ?`<button data-act="lineup" data-id="${p.id}">Bench</button>`
         :`<button data-act="lineup" data-id="${p.id}" ${p.injured?'disabled':''}>Start</button>`}</td>
@@ -8411,7 +9219,7 @@ function playerCard(p){
   const nil=Core.nilLocked(G)?`<button disabled title="NIL opens in 2022">NIL<small>opens 2022</small></button>`:`<details class="menu"><summary>NIL${rp.nil?` · ${money(rp.nil)}`:''}</summary><div class="pop"><p class="hint">${v.full?`Her ask is ${money(rp.ask)}.`:'Her real number is unknown until full intel.'} The money is held from your NIL pool and returned if she signs elsewhere.</p>${Coach.NIL_TIERS.map(([t,l])=>{
     const amt=Math.round(rp.ask*t/500)*500;
     return `<button data-act="nil" data-id="${p.id}" data-tier="${t}" ${amt-rp.nil>G.nilPool?'disabled':''}>${v.full?l:['None','Small','Medium','Large'][Coach.NIL_TIERS.findIndex(x=>x[0]===t)]}${rp.nil===amt?' ✓':''}<small>${money(amt)}</small></button>`;}).join('')}</div></details>`;
-  const promises=`<details class="menu"><summary>Promise</summary><div class="pop">${Object.entries(Core.templates).filter(([k])=>k!=='rotation').map(([k,t])=>
+  const promises=`<details class="menu"><summary>Promise</summary><div class="pop">${Object.entries(Core.templates).filter(([k])=>!['rotation','nildeal','finish'].includes(k)).map(([k,t])=>
     `<button data-act="promise" data-id="${p.id}" data-kind="${k}">${esc(t.label)}<small>${t.cost?(t.pool==='nil'?money(t.cost)+' NIL':money(t.cost)):'free'}</small></button>`).join('')}</div></details>`;
   const t=tier(v.ovr||0),quiet=abs-(rp.last||abs);
   const tierBtns=rp.portal?'':`<div class="tierrow">
@@ -8424,7 +9232,7 @@ function playerCard(p){
       ${fogOvr(p)}
     </div>
     <div class="pc-body">
-      <div class="pc-status">${fourpn(p)}${statusBadge(p)}${at&&!closed?`<span class="${left<=2?'neg':''}">Decides S${at.season} W${at.week}</span>`:''}${soft&&at?`<span>Signs S${at.season} W${at.week}</span>`:''}<span>Intel ${intelPips(p)}</span>${closed?'':`<span>Contacts ${used.length}/2</span>`}</div>
+      <div class="pc-status">${planTag(p.id)}${fourpn(p)}${statusBadge(p)}${at&&!closed?`<span class="${left<=2?'neg':''}">Decides S${at.season} W${at.week}</span>`:''}${soft&&at?`<span>Signs S${at.season} W${at.week}</span>`:''}<span>Intel ${intelPips(p)}</span>${closed?'':`<span>Contacts ${used.length}/2</span>`}</div>
       <p class="intelline">${v.arch?`<b>${esc(a.label)}.</b> ${esc(a.line)}`:'Nothing reliable on what drives her yet.'}</p>
       ${p.signedElsewhere?'':momentumHTML(p)+battleHTML(p)}
       ${p.signedElsewhere?'':wantsHTML(p)}
@@ -8639,8 +9447,8 @@ function liveHTML(){
     <div class="lv-grid">
       <section class="lv-main">
         ${courtSVG(m)}
-        <p class="lv-cap">${m.log[0]?esc(m.log[0].text):''}</p>
-        ${m.last&&m.last.bd?(b=>`<div class="bd ${m.last.off}"><span class="bdcall">${m.last.off==='us'?'We ran':'They ran'} <b>${esc(Match.PLAYS[b.play].name)}</b> vs <b>${esc((Match.ADJ.cover.opts[b.cov]||[b.cov])[0])}</b></span><span class="bdA s${b.state}"><b>${b.A}</b> ${esc(Match.STATES[b.state][1])}</span>${[['Base',b.B],['Fit',b.P],['Matchup',b.M],['Execution',b.E],['Bounce',b.R],['Adjusted',-b.D]].map(([l,v])=>`<i class="${v>0.3&&l!=='Base'?'up':v<-0.3?'dn':''}">${l} ${l==='Base'?v:sgn(v)}</i>`).join('')}${b.guard?`<em>${esc(b.guard)} on the ball</em>`:''}${b.note?`<em>${esc(b.note)}</em>`:''}</div>`)(m.last.bd):''}
+        <p class="lv-cap">${esc((m.last&&m.last.line)||(m.log[0]?m.log[0].text:''))}</p>
+        ${m.last&&m.last.bd?(b=>`<details class="why"${liveWhy?' open':''}><summary data-act="live-why">Why</summary>${m.log[0]&&m.last.line?`<p class="hint">${esc(m.log[0].text)}</p>`:''}<div class="bd ${m.last.off}"><span class="bdcall">${m.last.off==='us'?'We ran':'They ran'} <b>${esc(Match.PLAYS[b.play].name)}</b> vs <b>${esc((Match.ADJ.cover.opts[b.cov]||[b.cov])[0])}</b></span><span class="bdA s${b.state}"><b>${b.A}</b> ${esc(Match.STATES[b.state][1])}</span>${[['Base',b.B],['Fit',b.P],['Matchup',b.M],['Execution',b.E],['Bounce',b.R],['Adjusted',-b.D]].map(([l,v])=>`<i class="${v>0.3&&l!=='Base'?'up':v<-0.3?'dn':''}">${l} ${l==='Base'?v:sgn(v)}</i>`).join('')}${b.guard?`<em>${esc(b.guard)} on the ball</em>`:''}${b.note?`<em>${esc(b.note)}</em>`:''}</div></details>`)(m.last.bd):''}
         ${m.pause&&!m.done?`<div class="lv-pause"><b>${esc(m.pause)}</b><span>${m.stop&&m.stop.rec?'Everyone gets one breather. ':''}Substitutions are legal now${m.restart?` · ${m.restart.team==='us'?esc(U.name):esc(T.name)} ball, ${esc(m.restart.type)}`:''}.</span></div>`:''}
         ${m.pause==='Halftime'&&!m.done?(hp=>`<section class="lpanel halfp"><h3>Halftime <small>one plan for each end; pick again to change your mind</small></h3>
           <div class="halfcols"><div><h4>Offense</h4>${hp.off.map(o=>`<button class="hplan${hp.chosen.off===o.key?' on':''}" data-act="live-half" data-side="off" data-key="${esc(o.key)}"><b>${esc(o.label)}</b><small>${esc(o.why)}</small></button>`).join('')}</div>
@@ -8654,11 +9462,12 @@ function liveHTML(){
           <button data-act="live-sim" data-to="end">To the end</button>
           <button data-act="live-to" ${U.to<1?'disabled':''}>Timeout<small>${U.to}</small></button>
         </div>`}
+        ${m.done?'':quickHTML(m)}
         <section class="lpanel"><div class="seg ltabs"><button class="${liveTab==='feed'?'active':''}" data-act="live-tab" data-val="feed">Play-by-play</button><button class="${liveTab==='box'?'active':''}" data-act="live-tab" data-val="box">Box score</button><button class="${liveTab==='num'?'active':''}" data-act="live-tab" data-val="num">Numbers</button></div>${tabBody}</section>
       </section>
       <aside class="lv-side">
         <section class="lpanel"><h3>Call the next set ${U.force?`<small>${esc(Match.PLAYS[U.force].name)} is up</small>`:'<small>or let the call sheet run</small>'}</h3>
-          <div class="lshouts calls">${Match.CALLS.map(k=>`<button class="${U.force===k?'on':''}" data-act="live-call" data-key="${k}" ${m.done?'disabled':''}>${esc(Match.PLAYS[k].name)}</button>`).join('')}</div>
+          <div class="lshouts calls">${Match.callsOf(U).map(k=>`<button class="${U.force===k?'on':''}${Match.SETS.includes(k)?' inst':''}" data-act="live-call" data-key="${k}" ${m.done?'disabled':''}>${esc(Match.PLAYS[k].name)}</button>`).join('')}</div>
           ${U.scoutNote&&U.scoutNote.length?`<p class="hint">Film: we know their ${U.scoutNote.map(esc).join(' and ')}.</p>`:''}</section>
         <section class="lpanel"><h3>Lineup check <small>against their five</small></h3>
           <ul class="lcheck">${notes.map(d=>`<li class="${d.level}"><span>${esc(d.label)}</span><b>${d.level==='strong'?'Strong':d.level==='weak'?'Weak':'OK'}</b></li>`).join('')}</ul>
@@ -8709,7 +9518,7 @@ function gameBoxHTML(){
   return {key:'gbox'+boxModal,html:`<div class="modal gbox" role="dialog" aria-modal="true" aria-label="Box score">
     <p class="kicker">Week ${Sim.gameWeek(boxModal)} · ${gm.home?'Home':'Road'}${gm.ot?' · overtime':''}</p>
     ${scoreline(G.school,gm.score[0],gm.score[1],gm.opp)}
-    ${gm.why?`<p class="whyline">${esc(gm.why.text)}.${gm.why.box?` ${esc(gm.why.box)}.`:''}</p>`:''}
+    ${gm.why?`<p class="whyline">${esc(gm.why.text)}.${gm.why.box?` ${esc(gm.why.box)}.`:''}</p>`:''}${workedHTML(b)}
     ${factorRows(b.us,b.them,G.school,gm.opp)}${playsTable(b)}
     ${boxTable(b.p)}
     <p class="hint" style="margin:10px 0 6px">${esc(gm.opp)} leaders</p>${boxTable(b.o)}
@@ -8757,11 +9566,11 @@ function roomHTML(){
   const v=Prog.roomView(G);
   if(!v)return '';
   return {key:'room-'+v.id,html:`<div class="modal room" role="dialog" aria-modal="true" aria-label="Locker room">
-    <p class="kicker">${esc(v.kicker)}</p>
+    <p class="kicker">${esc(v.kicker)}${Desk.beat(G).k==='evening'?' · 7:30 p.m.':''}</p>
     <h2>${esc(v.title)}</h2>
     <p class="whyline">${esc(v.line)}</p>
     <div class="roomopts">${v.opts.map(o=>`<button data-act="room-answer" data-key="${esc(o.k)}" ${o.disabled?'disabled':''}><b>${esc(o.label)}</b><small>${esc(o.note)}</small></button>`).join('')}</div>
-    ${v.canClose?'<div class="row"><button class="ghost" data-act="room-close">Not now</button></div>':''}
+    ${v.canClose?`<div class="row"><button class="ghost" data-act="room-close">${G.pg.room.talk.from==='you'?'Let it go for tonight':'Not now'}</button></div>`:''}
   </div>`};
 }
 function creatorHTML(){
@@ -8778,32 +9587,168 @@ function creatorHTML(){
     <div class="row"><button class="primary" data-act="cc-go">${G.career==='asst'?'Join the staff ▸':'Take the job ▸'}</button></div>
   </div>`};
 }
+/* ================= the desk: day, podium, director, offseason ================= */
+const DAY_BTN=(k,a,c)=>{const full=a.max&&(c.n[k]||0)>=a.max;return `<button data-act="day" data-key="${k}" ${full?'disabled':''}><b>${esc(a.label)}</b><small>${full?`${a.max} of ${a.max} this week`:esc(DAY_NOTE[k]||a.note)}</small></button>`;};
+const DAY_NOTE={practice:'Both ends sharper. Heavier legs.',film:'Leaves a scouting note for game day.',recover:'Fresh legs for everyone.',recruit:'One more action point, and the week\'s calls.',team:'Morale and chemistry.',skill:'Your four youngest get extra work.'};
+function mailHTML(box){
+  return box.length?`<ul class="inbox morning">${box.map(it=>`<li class="${it.sore?'sore':''}"><span class="when">${esc(it.who)}</span><p>${esc(it.text)}${it.sore?` <em>${esc(it.sore)}</em>`:''}</p>
+    <div class="mailrow"><button data-act="${it.act}" data-id="${esc(it.act==='mail-do'?it.id:it.pid||it.id)}">${esc(it.label)}</button><button class="ghost" data-act="mail-defer" data-id="${esc(it.id)}">Later</button><button class="ghost" data-act="mail-ignore" data-id="${esc(it.id)}">Ignore</button></div></li>`).join('')}</ul>`
+    :'<p class="meta">Quiet morning. Nothing on the desk.</p>';
+}
+function noteHTML(opp){
+  const n=Desk.noteFor(G,opp);if(!n)return '';
+  return `<div class="note"><p><b>Scouting note.</b> ${esc(n.opp)} lives on the ${esc(n.short)}. ${esc(n.covName)} bothers it.</p><button class="chip${n.use?' active':''}" data-act="note-use">${n.use?'In the game plan':'Add to the game plan'}</button></div>`;
+}
+function planStrip(){
+  const l=Desk.planLines(G);if(!l.length)return '';
+  return `<div class="planstrip">${l.map(([a,b])=>`<span><i>${esc(a)}</i>${esc(b)}</span>`).join('')}</div>`;
+}
+function meetingHTML(m){
+  const sys=m.changes.defense||m.changes.offense||m.changes.man,on=k=>Desk.planOn(G,k);
+  const row=(k,label,name,why)=>`<li class="${on(k)?'':'out'}"><span>${esc(label)}</span><div><b>${esc(name)}</b><small>${esc(why)}</small></div><button class="chip${on(k)?' active':''}" data-act="pl-tog" data-key="${k}" aria-pressed="${on(k)}">${on(k)?'In':'Out'}</button></li>`;
+  const none=(label,why)=>`<li class="none"><span>${esc(label)}</span><div><small>${esc(why)}</small></div></li>`;
+  const sysName=[m.changes.offense?m.offense:'',m.changes.defense?m.defense:'',m.changes.man?`${m.man} rules`:''].filter(Boolean).join(', ');
+  return `<div class="row"><button class="primary" data-act="meet-take">Take their plan</button><button data-act="meet-stay">Stay the course</button></div>
+    <ul class="mplan">
+      ${sys?row('sys','System',sysName,m.changes.defense||m.changes.offense?'New system, so familiarity drops.':'A rule change. Nothing to relearn.'):none('System','Keep what you run.')}
+      ${m.start?row('start','Starter',`${m.start.inName}${m.start.outName?` for ${m.start.outName.split(' ').slice(-1)[0]}`:''}`,m.start.reason):none('Starter','Same five.')}
+      ${m.dog?row('dog','Doghouse',m.dog.name,m.dog.reason):none('Doghouse','Nobody this week.')}
+      ${m.rec?row('rec','Calls',m.rec.name,m.rec.reason):none('Calls',Prog.period(G).dead?'Dead period. Phones are off.':'Nobody on the active board to push.')}
+      ${m.deny?row('deny','Take away',m.deny.name,m.deny.reason):none('Take away',m.opp?'No single player to load up on.':'No game this week.')}
+    </ul>
+    <details class="why"><summary>What each coach said</summary><ul class="inbox morning">${m.lines.map(l=>`<li><span class="when">${esc(l.role)} · ${esc(l.who)}</span><p>${esc(l.text)}</p></li>`).join('')}</ul></details>`;
+}
 function dayCard(){
   const pg=PGS(),c=pg.cal,pl=Prog.plan(G),today=pl[c.day];
-  if(G.week>=Sim.WEEKS||Sim.queuedTournament(G))return '';
-  const mo=Prog.morning(G);
-  let meet=null,box=[];
-  try{meet=Prog.meeting(G);}catch(e){meet=null;}
-  try{box=meet?[]:Prog.inbox(G);}catch(e){box=[];}
-  const lab=p=>p.done?(Prog.ACTS[p.done]?Prog.ACTS[p.done].label:p.done==='game'?'Game':'Off'):p.type==='game'?'Game day':p.type==='off'?'Off day':'—';
-  const mail=box.length?`<ul class="inbox morning">${box.map(it=>`<li><span class="when">${esc(it.who)}</span><p>${esc(it.text)}</p>${it.act==='open-q'?`<button class="ghost" data-act="open-q" data-id="${esc(it.id)}">Answer her</button>`:it.act==='room'?`<button class="ghost" data-act="room-open" data-id="${esc(it.id)}">Sit down</button>`:it.act==='tab'?`<button class="ghost" data-act="tab" data-tab="${esc(it.tab)}">Open</button>`:''}</li>`).join('')}</ul>`:`<p class="meta">Quiet morning. Nothing in the inbox that cannot wait.</p>`;
-  const meetHTML=meet?`<div class="row"><button class="primary" data-act="meet-take">Take their plan</button><button data-act="meet-stay">Stay the course</button></div>
-    <p class="hint">${meet.changes.defense||meet.changes.offense?'A new offense or defense drops familiarity. Practice focus and man rules do not.':'Nothing here installs a new system. Practice focus is the only change, plus who you take away.'}</p>
-    <ul class="inbox morning">${meet.lines.map(l=>`<li><span class="when">${esc(l.role)} · ${esc(l.who)}</span><p>${esc(l.text)}</p></li>`).join('')}</ul>
-    <div class="row"><button class="ghost" data-act="week" title="Skips the meeting. Your system stays.">Staff, finish the week</button></div>`:'';
+  if(G.week>=23||Sim.queuedTournament(G))return '';
+  const mo=Prog.morning(G),bt=Desk.beat(G),asst=G.career==='asst';
+  let meet=null;try{meet=Prog.meeting(G);}catch(e){meet=null;}
+  const lab=p=>p.done?(Prog.ACTS[p.done]?Prog.ACTS[p.done].label:p.done==='game'?'Game':'Off'):p.type==='game'?'Game':p.type==='off'?'Off':'—';
+  const box=meet?[]:Desk.mail(G);
   let body='';
-  if(meet)body=meetHTML;
-  else if(!today||today.type==='off')body=`<p class="meta">Sunday off. The week is in the books.</p><div class="row"><button class="primary" data-act="week">Continue to Monday ▸</button></div>`;
-  else if(today.type==='game')body=`<p class="meta">Game day${c.film?` · film prep ${c.film} of 2`:''}. Tip is tonight. The week closes after the game.</p><div class="row">${canCoachLive()?`<button class="primary" data-act="live-start">Coach it live ▸</button>`:''}<button data-act="week">Sim the game ▸</button></div>`;
-  else body=`<p class="meta">Pick what the program does today. Tomorrow morning opens when you do. Anything you leave, the staff will run.</p>
-    <div class="acts">${Object.entries(Prog.ACTS).map(([k,a])=>{const full=a.max&&(c.n[k]||0)>=a.max;return `<button data-act="day" data-key="${k}" ${full?'disabled':''} title="${esc(a.note)}"><b>${esc(a.label)}</b><small>${esc(a.note)}</small></button>`;}).join('')}</div>
-    <p class="hint">Locker room: ${((G.pg.room&&G.pg.room.week===G.week)?G.pg.room.left:2)} talk${((G.pg.room&&G.pg.room.week===G.week)?G.pg.room.left:2)===1?'':'s'} you can call this week, one action point each. If she asked, sitting down is free. Leave her waiting and she notices on Monday.</p>
-    <div class="row"><button class="ghost" data-act="week">Staff, finish the week</button></div>`;
-  return `<article class="card daycard reveal"><header><div><p class="kicker">${meet?'Staff meeting · ':''}${esc(mo.phase)} · ${esc(mo.date)}</p><h2 class="dayclock">${esc(mo.full)}, ${esc(mo.time)}</h2></div><span class="badge">${G.ap} AP</span></header>
-    ${mo.note&&!meet?`<p class="whyline">${esc(mo.note)}</p>`:''}
-    ${meet?'':mail}
-    <ol class="days">${pl.map(p=>`<li class="${p.now?'now':''}${p.done?' done':''} ${p.type}"><span>${p.day}</span><b>${esc(lab(p))}</b></li>`).join('')}</ol>${body}</article>`;
+  if(meet)body=meetingHTML(meet);
+  else if(bt.k==='off')body=`${mailHTML(box)}<div class="row"><button class="primary" data-act="week">On to Monday ▸</button></div>`;
+  else if(bt.k==='game'){const ng=Coach.nextGame(G);body=`${box.length?mailHTML(box):''}<p class="meta">${ng?`Tonight: ${ng.home?'':'at '}${esc(ng.opp)}.`:'Tournament week.'} The week closes after the game.</p>${ng?noteHTML(ng.opp):''}<div class="row">${canCoachLive()?`<button class="primary" data-act="live-start">Coach it live ▸</button>`:''}<button data-act="week">Sim the game ▸</button></div>`;}
+  else if(bt.k==='morning')body=`${mailHTML(box)}<div class="row"><button class="primary" data-act="beat-go">${box.length?'Leave the rest, start the day ▸':'Start the day ▸'}</button></div>`;
+  else if(bt.k==='afternoon'){
+    const own=asst?Object.entries(Prog.ACTS).filter(([k])=>!Leg.asstLocked(G,asstArea('day',{dataset:{key:k}}))):Object.entries(Prog.ACTS);
+    const inst=G.coach.installing,sets=G.coach.sets||{};
+    body=`<p class="meta">One block of work this afternoon.</p><div class="acts">${own.map(([k,a])=>DAY_BTN(k,a,c)).join('')}</div>
+      ${asst?`<div class="row"><button data-act="day-hc">${esc(G.asst.hc)} runs the afternoon ▸</button></div>`:`<p class="hint">${inst?`Practice is installing <b>${esc(Match.PLAYS[inst].name)}</b>${sets[inst]===1?', one more session to go':''}.`:'Practice can also install a new set.'} <button class="linkb" data-act="tab" data-tab="tactics">${inst?'Change it':'Pick a set'}</button></p>`}`;
+  }else{
+    const vis=Desk.visitors(G),rm=Prog.roomOf(G),pr=G.pg.presser&&G.pg.presser.status==='open';
+    body=`<p class="meta">The gym is quiet. One thing before you leave, or none.</p>
+      <div class="roomopts">${vis.map(v=>{const free=/Free\.$/.test(v.why),no=!free&&(rm.left<1||G.ap<1);return `<button data-act="eve-player" data-id="${esc(v.id)}" ${no?'disabled':''}><b>Sit with ${esc(v.name)}</b><small>${esc(v.why)}${free?'':no?rm.left<1?' No talks left this week.':' No action points left.':` 1 AP, ${rm.left} talk${rm.left===1?'':'s'} left.`}</small></button>`;}).join('')}
+      ${asst?'':`<button data-act="eve-media" ${c.n.media&&!pr?'disabled':''}><b>Talk to the media</b><small>${pr?'They are still waiting on you about the game.':c.n.media?'Once a week is plenty.':'One question, on the record.'}</small></button>`}</div>
+      <div class="row"><button class="primary" data-act="eve-home">Go home ▸</button></div>`;
+  }
+  const beats=['morning','afternoon','evening'].includes(bt.k)&&!meet?`<ol class="beats">${Desk.BEATS.map((b,i)=>`<li class="${i===bt.i?'now':i<bt.i?'done':''}">${b}</li>`).join('')}</ol>`:'';
+  return `<article class="card daycard reveal"><header><div><p class="kicker">${meet?'Staff meeting':esc(bt.label)} · ${esc(mo.date)}</p><h2 class="dayclock">${esc(mo.full)}, ${esc(bt.time)}</h2></div><span class="badge">${G.ap} AP</span></header>
+    ${mo.note&&!meet?`<p class="whyline">${esc(mo.note)}</p>`:''}${beats}${meet?'':planStrip()}${body}
+    <ol class="days">${pl.map(p=>`<li class="${p.now?'now':''}${p.done?' done':''} ${p.type}"><span>${p.day}</span><b>${esc(lab(p))}</b></li>`).join('')}</ol>
+    ${bt.k==='game'||bt.k==='off'?'':`<div class="row"><button class="ghost" data-act="week">Staff, finish the week</button></div>`}</article>`;
 }
+/* ---- the podium ---- */
+function podiumHTML(){
+  const p=G.pg.presser;if(!p||p.season!==G.season)return '';
+  const ran=p.qs.slice(0,p.i).map(q=>`<li><p>“${esc(q.t)}”</p><small>${esc((q.o.find(o=>o.k===q.a)||{l:''}).l)} · ${esc(q.r||'')}</small></li>`).join('');
+  if(p.status!=='open')return `<div class="podium"><p class="kicker">${p.eve?'Media availability':'Press conference'} · ${p.status==='ducked'?'you skipped it':p.status==='staff'?'your staff covered it':'done'}</p>${ran?`<ul class="ran">${ran}</ul>`:''}</div>`;
+  const q=p.qs[p.i];
+  return `<div class="podium"><p class="kicker">Question ${p.i+1} of ${p.qs.length}</p>${ran?`<ul class="ran">${ran}</ul>`:''}<p class="qtext">“${esc(q.t)}”</p>
+    <div class="roomopts">${q.o.map(o=>`<button data-act="press-a" data-key="${esc(o.k)}"><b>${esc(o.l)}</b><small>${esc(o.n)}</small></button>`).join('')}</div>
+    <div class="row"><button class="ghost" data-act="press-duck">${p.i?'Walk off':'Skip it'}</button></div></div>`;
+}
+function presserCard(){
+  const p=G.pg.presser;if(!p||p.status!=='open'||p.season!==G.season||Sim.queuedTournament(G)&&!p.round)return '';
+  return `<article class="card reveal pcard"><header><h2>${p.eve?'Media availability':'Press conference'}</h2>${p.score?`<span class="badge ${p.win?'good':'bad'}">${p.win?'W':'L'} ${p.score[0]}–${p.score[1]} ${esc(p.opp)}</span>`:''}</header>${podiumHTML()}</article>`;
+}
+function adHTML(){
+  if(!G)return '';const v=Desk.adView(G);if(!v)return '';
+  return {key:'ad'+G.season+G.pg.ad.week,html:`<div class="modal room" role="dialog" aria-modal="true" aria-label="Athletic director">
+    <p class="kicker">The athletic director's office</p><h2>${esc(v.why)}</h2><p class="whyline">${esc(v.line)}</p>
+    ${v.done?'':`<div class="roomopts">${v.opts.map(o=>`<button data-act="ad-a" data-key="${o.k}"><b>${esc(o.l)}</b><small>${esc(o.n)}</small></button>`).join('')}</div>`}
+    <div class="row"><button class="${v.done?'primary':'ghost'}" data-act="ad-close">${v.done?'Back to work':'Not now'}</button></div></div>`};
+}
+/* ---- offseason, one week at a time ---- */
+function offseasonCard(){
+  const s=Desk.stage(G);if(!s||Desk.fired(G))return '';
+  const asst=G.career==='asst',o=Desk.offs(G);let body='';
+  if(s.key==='portal')body=retentionCard()||'<p class="meta">Nobody on your roster is looking around. The portal is open for the players you want: they are on the Recruit page.</p>';
+  if(s.key==='staff'){
+    const car=PGS().car,pg=PGS();
+    if(asst)body='<p class="meta">Your phone is the one that matters this week. Any offers are below.</p>';
+    else body=`<ul class="stlist">${Object.keys(Prog.ROLES).map(role=>{
+      const a=pg.assts.find(x=>x.role===role),e=a&&car&&car.ev.find(x=>x.id===a.id&&x.status==='open'),pool=(car&&car.pool||[]).filter(x=>x.role===role).sort((x,y)=>y.rating-x.rating);
+      return `<li><div class="rhead"><b>${esc(a?a.name:'Vacant')}</b><small>${esc(Prog.ROLES[role])}${a?` · ${a.rating} · ${money(a.salary)}`:''}</small>${e?`<span class="badge bad">${esc(e.suitor)} called</span>`:''}</div>
+        <div class="chips">${e?`<button data-act="asst-match" data-id="${a.id}" ${G.budget<e.raise?'disabled':''}>Keep · ${money(e.raise)} raise</button>`:''}${a?`<button class="ghost" data-act="asst-go" data-id="${a.id}">Let her go</button>`:pool.map(x=>`<button data-act="asst-hire" data-id="${x.id}">Hire ${esc(x.name)} · ${x.rating} · ${money(Math.round(x.salary*.25/500)*500)}</button>`).join('')||'<span class="hint">An interim fills in.</span>'}</div></li>`;}).join('')}</ul>`;
+    body+=jobsHTML();
+  }
+  if(s.key==='facility')body=asst?'<p class="meta">The head coach is with the architects.</p>':`<ul class="stlist">${(G.facilities||[]).map(f=>{const c=Desk.projCost(f),max=f.level>=5;return `<li><div class="rhead"><b>${esc(f.name)}</b><small>Level ${f.level} of 5. ${FAC_NOTE[f.id]||''}</small></div>
+      <div class="chips">${o.fac===f.id?'<span class="badge good">Being built</span>':`<button data-act="off-fac" data-id="${f.id}" ${o.fac||max||G.budget<c?'disabled':''}>${max?'Top level':`Build level ${f.level+1} · ${money(c)}`}</button>`}</div></li>`;}).join('')}</ul><p class="hint">Budget ${money(G.budget)}. One project a summer, 20% under the in-season price.</p>`;
+  if(s.key==='schedule'){
+    if(asst)body='<p class="meta">The head coach is on the phone with other programs.</p>';
+    else{const x=Desk.slateOpts(G),b=d=>`<button data-act="off-slate" data-school="${esc(d.school)}" data-site="${d.site}" class="${o.slate&&o.slate.school===d.school?'active':''}"><b>${esc(d.school)}</b><small>Rated ${d.opp}. ${esc(d.note)}.</small></button>`;
+      body=`<div class="halfcols"><div><h3>Protect a home date</h3><div class="roomopts">${x.home.map(b).join('')||'<p class="hint">Nobody that good will come yet.</p>'}</div></div><div><h3>Sell one</h3><div class="roomopts">${x.road.map(b).join('')||'<p class="hint">Nobody is paying you to visit.</p>'}</div></div></div>
+      <p class="hint">${o.slate?`${o.slate.site==='home'?`${esc(o.slate.school)} comes to you next season.`:`You go to ${esc(o.slate.school)} next season.`} Pick again to change it.`:'One date, settled now. The rest of the slate opens in preseason.'}</p>`;}
+  }
+  if(s.key==='ready')body=`<p class="meta">${G.record.w}–${G.record.l} is in the book. ${G.prestige>=5?'You are at the top of the sport.':`Reputation ${sgn(G.pg.rep||0)} toward the next star: winning, March and recruiting all count.`}</p><div class="row"><button class="primary" data-act="rollover">Start ${esc(nextLabel())} ▸</button></div>`;
+  return `<article class="card daycard reveal"><header><div><p class="kicker">Offseason · week ${s.i} of 5</p><h2 class="dayclock">${esc(s.label)}</h2></div><span class="badge">${G.ap} AP</span></header>
+    <ol class="beats five">${[24,25,26,27,28].map((w,i)=>`<li class="${w===Math.min(28,G.week)?'now':w<G.week?'done':''}">${['Portal','Staff','Facility','Schedule','Ready'][i]}</li>`).join('')}</ol>
+    <p class="meta">${esc(s.note)}</p>${body}${s.key==='ready'?'':`<div class="row"><button class="primary" data-act="week">${esc(Desk.stageName(G.week+1))} ▸</button></div>`}</article>`;
+}
+function asstJobCard(j){
+  const me='a'+j.index;
+  return `<article class="card reveal"><header><h2>${esc(j.school)}</h2><span class="badge gold">${'★'.repeat(j.prestige)}</span></header>
+    <p class="meta"><b>Assistant job.</b> ${esc(Leg.FOCUS[j.focus].label)}, ${money(j.base)} a year, ${esc(j.conference)}. You run one area for a bigger program and work back to a head job. Your head-coach legacy waits for you.</p>
+    <div class="row">${pendingJob===me?`<button class="primary" data-act="job-yes" data-asst="1" data-i="${j.index}">Confirm: join the staff</button><button class="ghost" data-act="job-no">Not yet</button>`:`<button data-act="job" data-asst="1" data-i="${j.index}">Take the assistant job</button>`}</div></article>`;
+}
+function jobsHTML(){
+  const j=Desk.jobs(G);if(!j.hc.length&&!j.asst.length)return '';
+  return `<h3 class="subh">Your phone</h3><ul class="stlist">${j.hc.map(x=>`<li><div class="rhead"><b>${esc(x.school)}</b><small>Head coach · ${'★'.repeat(x.prestige)} · ${esc(x.conference)}${x.base?` · ${money(x.base)}`:''}</small></div><div class="chips">${pendingJob===x.index?`<button class="primary" data-act="job-yes" data-i="${x.index}">Confirm</button><button class="ghost" data-act="job-no">Not yet</button>`:`<button data-act="job" data-i="${x.index}">Take the job</button>`}</div></li>`).join('')}
+    ${j.asst.map(x=>{const me='a'+x.index;return `<li><div class="rhead"><b>${esc(x.school)}</b><small>Assistant, ${esc(Leg.FOCUS[x.focus].label.toLowerCase())} · ${'★'.repeat(x.prestige)} · ${money(x.base)}</small></div><div class="chips">${pendingJob===me?`<button class="primary" data-act="job-yes" data-asst="1" data-i="${x.index}">Confirm</button><button class="ghost" data-act="job-no">Not yet</button>`:`<button data-act="job" data-asst="1" data-i="${x.index}">Take the job</button>`}</div></li>`;}).join('')}</ul>
+    <p class="hint">The league keeps going when you move. ${esc(G.school)} keeps the players, prestige and buildings you leave it.</p>`;
+}
+function firedCard(){
+  const f=Desk.fired(G);if(!f)return '';
+  return `<article class="card daycard firedc reveal"><header><div><p class="kicker">${esc(Core.seasonLabel(G))}</p><h2 class="dayclock">${esc(G.school)} let you go</h2></div><span class="badge bad">${esc(f.record)}</span></header>
+    <p class="meta">Job security finished at ${f.v}. The year goes on your résumé. These programs called anyway.</p>${jobsHTML()}</article>`;
+}
+function resumeHTML(){
+  const me=PGS().me,r=me.resume||[];if(!r.length)return '';
+  return `<article class="card reveal" style="margin-top:18px"><header><h2>Résumé</h2><span class="badge">${r.length} past stop${r.length===1?'':'s'}</span></header>
+    <div class="tablewrap"><table class="grid boxt"><thead><tr><th>Years</th><th>Program</th><th>Job</th><th>Record</th><th>Titles</th><th>How it ended</th></tr></thead><tbody>${r.slice().reverse().map(s=>`<tr><td>${s.from}–${s.to}</td><td>${esc(s.school)}</td><td>${esc(s.role)}</td><td><b>${s.w}–${s.l}</b></td><td>${s.titles?`${s.titles} national`:''}${s.titles&&s.conf?', ':''}${s.conf?`${s.conf} conference`:''}${!s.titles&&!s.conf?'—':''}</td><td class="${s.how==='Fired'?'neg':''}">${esc(s.how)}</td></tr>`).join('')}</tbody></table></div></article>`;
+}
+/* ---- live: one tap, thumb height ---- */
+function quickHTML(m){
+  const U=m.us,sh=U.shout&&U.shout.left>0?U.shout.key:'',n=U.note,on=n&&U.gp.covFam[n.fam]===n.cov;
+  return `<div class="quick" role="group" aria-label="Quick calls">${n?`<button class="${on?'on':''}" data-act="live-note">Film: ${esc(n.covName)} vs ${esc(n.short)}</button>`:''}<button data-act="live-best">Best matchups</button>${Object.entries(Match.SHOUTS).slice(0,6).map(([k,[l]])=>`<button class="${sh===k?'on':''}" data-act="live-shout" data-key="${k}" ${U.cd>0?'disabled':''}>${esc(l)}</button>`).join('')}</div>`;
+}
+const workedHTML=b=>`${b&&b.film?`<p class="whyline film">${esc(b.film.text)}.</p>`:''}${b&&b.inst?`<p class="whyline film">${esc(b.inst)}.</p>`:''}`;
+function installHTML(){
+  const s=G.coach.sets||{},cur=G.coach.installing||'',n=Object.keys(s).length;
+  return `${sec('Install a set','two practices puts it on the live call sheet')}<article class="card reveal"><div class="roomopts sets">${Match.SETS.map(k=>{const l=s[k]||0;return `<button class="${cur===k?'active':''}" data-act="pl-inst" data-key="${k}" ${!l&&n>=3?'disabled':''}><b>${esc(Match.PLAYS[k].name)}${l>=2?' · installed':l===1?' · half in':''}</b><small>${esc(Match.SETNOTE[k])}${cur===k?' Practice is working on it.':''}</small></button>`;}).join('')}</div>
+    <p class="hint">The first session costs offense familiarity, the same as any new install. A team can carry three.${Object.keys(s).length?` ${Object.keys(s).map(k=>`<button class="linkb" data-act="drop-set" data-key="${k}">Drop ${esc(Match.PLAYS[k].name)}</button>`).join(' ')}`:''}</p></article>`;
+}
+const DESK_ACTS={
+  'beat-go':()=>{Desk.startDay(G);},
+  day:el=>{Desk.block(G,el.dataset.key);},
+  'day-hc':()=>{const c=G.pg.cal,k=Prog.plan(G)[c.day].def||'practice';Desk.block(G,Prog.ACTS[k].max&&(c.n[k]||0)>=Prog.ACTS[k].max?'practice':k);},
+  'eve-home':()=>{Desk.home(G);},
+  'eve-player':el=>{const a=Prog.dueAsk(G);Desk.evening(G,'player');if(a&&a.id===el.dataset.id)Prog.openRoom(G,el.dataset.id);else{try{Prog.callIn(G,el.dataset.id);}catch(e){G.pg.cal.out='';throw e;}}},
+  'eve-media':()=>{Desk.evening(G,'media');const p=G.pg.presser;if(!p||p.status!=='open'){Desk.openPresser(G,null);}G.pg.cal.n.media=1;},
+  'press-a':el=>Desk.pressAnswer(G,el.dataset.key),
+  'press-duck':()=>Desk.duck(G),
+  'mail-do':el=>Desk.mailDo(G,el.dataset.id),
+  'mail-defer':el=>Desk.mailDefer(G,el.dataset.id),
+  'mail-ignore':el=>Desk.mailIgnore(G,el.dataset.id),
+  'ad-open':()=>{Desk.adOpen(G);},'ad-a':el=>{Desk.adAnswer(G,el.dataset.key);},'ad-close':()=>{Desk.adClose(G);},
+  'pl-tog':el=>{Desk.planToggle(G,el.dataset.key);},
+  'note-use':()=>{Desk.noteToggle(G);},
+  'pl-inst':el=>{const k=el.dataset.key;G.coach.installing=G.coach.installing===k?'':k;return G.coach.installing?`Your next practices install ${Match.PLAYS[k].name}.`:'Practice goes back to your base offense.';},
+  'drop-set':el=>{Desk.dropSet(G,el.dataset.key);},
+  'off-fac':el=>Desk.project(G,el.dataset.id),
+  'off-slate':el=>Desk.slate(G,el.dataset.school,el.dataset.site)
+};
 function pendingCard(){
   const x=Sim.pendingGame(G);
   if(!x)return `<article class="card nextgame reveal"><p class="kicker">Postseason</p><h2>The bracket is moving</h2><div class="row"><button class="primary" data-act="game">Continue ▸</button></div></article>`;
@@ -8827,16 +9772,7 @@ function retentionCard(){
       <p class="meta">${r.status==='open'?`Hearing from <b>${esc(r.suitor)}</b>. Wants: <b>${r.known?esc(Prog.ASKS[r.ask]):'unknown — talk to her'}</b>.`:r.status==='left'?`Left for the portal.`:'She is back next season.'}</p>${btn}</li>`;
   }).join('');
   return `<article class="card retcard reveal"><header><h2>Spring retention</h2><span class="badge">${ret.closed?'Window closed':`${ret.meet} meeting${ret.meet===1?'':'s'} left this week`}</span></header>
-    <p class="meta">${ret.closed?'The portal window has closed.':`The portal window closes at week 27. Anyone still undecided then rolls her flight risk.`}</p><ul class="retlist">${rows}</ul></article>`;
-}
-function carouselCard(){
-  const car=PGS().car;
-  if(!car||car.season!==G.season||car.closed)return '';
-  const open=car.ev.filter(e=>e.status==='open').length;
-  if(!open&&!car.jobs.length)return '';
-  return `<article class="card reveal"><header><h2>Coaching carousel</h2><span class="badge gold">${open} staff offer${open===1?'':'s'}${car.jobs.length?` · ${car.jobs.length} for you`:''}</span></header>
-    <p class="meta">Other programs are calling your staff${car.jobs.length?' and calling you':''}. Everything is settled when the next season starts.</p>
-    <div class="row"><button data-act="tab" data-tab="program">Staff decisions</button>${car.jobs.length?`<button data-act="tab" data-tab="coach">Job offers</button>`:''}</div></article>`;
+    <p class="meta">${ret.closed?'The portal window has closed.':`The portal window closes when this week ends. Anyone still undecided then rolls her flight risk.`}</p><ul class="retlist">${rows}</ul></article>`;
 }
 function selectionHTML(){
   const s=G&&G.pg&&G.pg.sel;
@@ -8903,7 +9839,7 @@ function postBoxHTML(){
   return {key:'pbox'+boxPost.key+boxPost.i,html:`<div class="modal gbox" role="dialog" aria-modal="true" aria-label="Box score">
     <p class="kicker">${esc(t.label)} · ${esc(r.round)}${r.ot?' · overtime':''}</p>
     ${scoreline(G.school,r.us,r.them,r.opponent)}
-    ${r.why?`<p class="whyline">${esc(r.why.text)}.</p>`:''}
+    ${r.why?`<p class="whyline">${esc(r.why.text)}.</p>`:''}${workedHTML(b)}
     ${factorRows(b.us,b.them,G.school,r.opponent)}${playsTable(b)}${boxTable(b.p)}
     <p class="hint" style="margin:10px 0 6px">${esc(r.opponent)} leaders</p>${boxTable(b.o)}${shotChart(b.shots||[])}
     <div class="row"><button class="primary" data-act="close-pbox">${more?`Next: ${esc(more.p.opponent)} ▸`:'Done'}</button></div></div>`};
@@ -8934,7 +9870,7 @@ function playbookHTML(){
   const rules=`<article class="card reveal"><header><h2>Rules and settings</h2><span class="badge">${esc((Match.RULES[G.rules]||Match.RULES.ncaaw).label)}</span></header>
     <div class="pbopts"><div><h3>Rules profile</h3><div class="seg">${Object.entries(Match.RULES).map(([k,r])=>`<button class="${(G.rules||'ncaaw')===k?'active':''}" data-act="rules" data-val="${k}">${esc(r.label)}</button>`).join('')}</div><p class="hint">${esc((Match.RULES[G.rules]||Match.RULES.ncaaw).note)}</p></div>
       <div><h3>Injuries</h3><div class="seg"><button class="${G.injOff?'':'active'}" data-act="inj" data-val="on">On</button><button class="${G.injOff?'active':''}" data-act="inj" data-val="off">Off</button></div><p class="hint">Limited-severity only: most are day-to-day, the worst is about a month. Fatigue stays on either way.</p></div></div></article>`;
-  return `${rules}${sec('Playbook','what you call, how often, and how well you know it')}
+  return `${rules}${installHTML()}${sec('Playbook','what you call, how often, and how well you know it')}
   <article class="card reveal"><header><h2>Call sheet</h2><span class="badge ${used>Match.REPS_MAX?'bad':''}">${used}/${Match.REPS_MAX} practice reps</span></header>
     <p class="meta">Every trip is a call against a coverage. <b>Fit</b> is how well your starting five fills the roles. <b>Reps</b> sharpen execution; zero reps and the set is sloppy. A call you lean on too much gets recognised and sat on.</p>
     <div class="tablewrap"><table class="grid pbt"><thead><tr><th>Call</th><th>Fit</th><th>How often</th><th>Reps</th><th>Pts / trip</th></tr></thead><tbody>${rows}</tbody></table></div>
@@ -8959,9 +9895,9 @@ function coachHTML(){
   const tree=Object.entries(Prog.TREE).map(([bk,b])=>`<div class="branch"><h3>${esc(b.label)}</h3>${b.skills.map(([k,l,n])=>{
     const has=!!me.skills[k],no=has?'':Prog.canLearn(G,k);
     return `<button class="skill${has?' has':no?' locked':' open'}" data-act="skill" data-key="${k}" ${has?'disabled':''} title="${esc(no)}"><b>${esc(l)}</b><small>${esc(n)}</small><i>${has?'Learned':no?'Locked':'Learn · 1 point'}</i></button>`;}).join('')}</div>`).join('');
-  const jobs=car&&car.jobs.length?`${sec('Job offers','take one and you start over there, with your coach')}<div class="cards">${car.jobs.map(j=>`<article class="card reveal"><header><h2>${esc(j.school)}</h2><span class="badge gold">${'★'.repeat(j.prestige)}</span></header>
-      <p class="meta">${j.base?`<b>${money(j.base)}</b> a year plus ${money(j.bonus)} in incentives, ${j.years} years. `:''}${esc(j.conference)}. You take over its current real roster in a new save. Your level, skills and career record come with you; ${esc(G.school)} stays in your career list.</p>
-      <div class="row">${pendingJob===j.index?`<button class="primary" data-act="job-yes" data-i="${j.index}">Confirm: leave ${esc(G.school)}</button><button class="ghost" data-act="job-no">Stay</button>`:`<button data-act="job" data-i="${j.index}">Take the job</button>`}</div></article>`).join('')}</div>`:'';
+  const jl=Desk.jobs(G),jobs=jl.hc.length||jl.asst.length?`${sec('Job offers','the league you leave keeps going, with this program in it')}<div class="cards">${jl.hc.map(j=>`<article class="card reveal"><header><h2>${esc(j.school)}</h2><span class="badge gold">${'★'.repeat(j.prestige)}</span></header>
+      <p class="meta">${j.base?`<b>${money(j.base)}</b> a year plus ${money(j.bonus)} in incentives, ${j.years} years. `:''}${esc(j.conference)}. You take over the roster they have next season. Your level, skills and career record come with you, and ${esc(G.school)} becomes a rival.</p>
+      <div class="row">${pendingJob===j.index?`<button class="primary" data-act="job-yes" data-i="${j.index}">Confirm: leave ${esc(G.school)}</button><button class="ghost" data-act="job-no">Stay</button>`:`<button data-act="job" data-i="${j.index}">Take the job</button>`}</div></article>`).join('')}${jl.asst.map(asstJobCard).join('')}</div>`:'';
   return `<section class="split" style="margin-top:18px">
     <article class="card reveal"><header><h2>${esc(me.name)}</h2><span class="badge gold">Level ${me.lvl}</span></header>
       <p class="meta">${esc((Prog.BG[me.bg]||{label:'Head coach'}).label)} · ${me.rec.stops.map(esc).join(' → ')}</p>
@@ -9048,10 +9984,9 @@ function pollTable(list,title,note){
 }
 function mediaHTML(){
   const pl=Prog.polls(G),md=G.pg.media&&G.pg.media.season===G.season?G.pg.media:null,me=Prog.rankOf(G,G.school);
-  const q=md&&md.q;
   const desk=`<article class="card reveal"><header><h2>Media desk</h2><span class="badge ${me?'gold':''}">${me?`AP No. ${me}`:'Unranked'}</span></header>
     ${md&&md.heads.length?`<ul class="heads">${md.heads.map((h,i)=>`<li class="${i===0?'lead':''}">${esc(h)}</li>`).join('')}</ul>${md.note?`<p class="whyline">${esc(md.note)}</p>`:''}`:`<p class="meta">Week ${G.week}. Advance the week to move the polls and fill the desk.</p>`}
-    ${q?`<div class="podium"><p class="kicker">At the podium</p><p class="qtext">“${esc(q.text)}”</p>${q.answered?`<p class="meta">You chose to ${esc(Prog.PRESS.find(x=>x.id===q.answered).label.toLowerCase())}.</p>`:`<div class="acts">${Prog.PRESS.map(a=>`<button data-act="press" data-key="${a.id}"><b>${esc(a.label)}</b><small>${esc(a.note)}</small></button>`).join('')}</div>`}</div>`:''}
+    ${podiumHTML()}
   </article>`;
   const log=md&&md.log&&md.log.length>2?`<article class="card reveal"><header><h2>This season's headlines</h2></header><ul class="heads small">${md.log.slice().reverse().slice(0,12).map(h=>`<li><span>W${h.week}</span> ${esc(h.text)}</li>`).join('')}</ul></article>`:'';
   return `<section class="split" style="margin-top:18px">${desk}${calendarHTML()}</section>
@@ -9081,15 +10016,15 @@ const PRD=[
   ['Rivalries: two conference rivals plus one out-of-conference rival per school','built'],['Start-year picker: any recruiting class from 2015 to 2026, or today','built'],['Big 12 with real 2026-27 rosters','built'],['The American and the SoCon with made-up rosters','built'],
   ['Historic recruiting classes 2015 to 2025 load year by year','built'],['NIL locked before 2022, unlocked from 2022','built'],
   ['Career mode: assistant to head coach, separate legacies','built'],['4PN signup link-out (no email stored)','built'],['Developer QA tab','built'],
-  ['2014-15 rosters for 64 programs and the 2014-15 conferences','built'],['2014-15 rosters for the other 62 programs (generated for now)','pending'],['Historic rosters for start years other than 2014','pending'],
+  ['2014-15 rosters for 64 programs and the 2014-15 conferences','built'],['2014-15 rosters for the other 62 programs (generated for now)','pending'],['The day as three beats: morning mail, afternoon work, evening','built'],['Press conferences, AD check-ins, five kinds of player talk','built'],['Monday plan: starter, doghouse, calls, take-away','built'],['One plain sentence per possession; installable sets; scouting note','built'],['Offseason by weeks, firing, leaving, assistant jobs, résumé','built'],['Historic rosters for start years other than 2014','pending'],
   ['2018 class from a PN/4PN file (current file is ESPN)','pending'],
   ['Real email capture on a back end','pending'],['Assistant can be let go after bad reviews','pending']];
 const genProg=()=>{const p=(DATA.programs||[]).find(x=>x.school===G.school);return !!(p&&p.gen);};
 function devChecks(){
   const sys=[['Live match engine','Match','simAll'],['Week loop','Sim','nextWeek'],['Postseason on the match engine','Sim','playNextGame'],['Recruiting model','Coach','recruitWeek'],
     ['Season rollover','Core','rollover'],['Historic classes','Core','histClass'],['NIL era switch','Core','nilLocked'],['Generated classes','World','fill'],['Late market','World','depth'],
-    ['Program layer','Prog','newSeason'],['Job changes','Prog','takeJob'],['Legacy and rivals','Leg','rivalsOf'],['Assistant career','Leg','asstStart'],['Saves','Careers','create']];
-  const scope={Match:typeof Match!=='undefined'?Match:null,Sim,Coach,Core,World,Prog,Leg,Careers:typeof Careers!=='undefined'?Careers:null};
+    ['Program layer','Prog','newSeason'],['Days, podium, offseason weeks','Desk','week'],['Job changes','Prog','takeJob'],['Legacy and rivals','Leg','rivalsOf'],['Assistant career','Leg','asstStart'],['Saves','Careers','create']];
+  const scope={Match:typeof Match!=='undefined'?Match:null,Sim,Coach,Core,World,Prog,Leg,Desk,Careers:typeof Careers!=='undefined'?Careers:null};
   const merge=sys.map(([t,m,f])=>({t,ok:!!(scope[m]&&typeof scope[m][f]==='function'),d:`${m}.${f}`}));
   const seeded=(DATA.programs||[]).reduce((a,p)=>a+p.roster.length,0),seededFic=(DATA.programs||[]).reduce((a,p)=>a+p.roster.filter(x=>x.fic).length,0);
   const rost=G.roster||[],pros=G.prospects||[];
@@ -9200,7 +10135,7 @@ function legacyHTML(){
   const asstCard=al?`<article class="card reveal" style="margin-top:18px"><header><h2>Assistant legacy</h2><span class="badge gold">${G.asst?Leg.asstLegacy(G):al.legacy} pts</span></header>
     <p class="meta">${G.asst?`On ${esc(G.asst.hc)}'s staff at ${esc(G.school)} as ${esc(Leg.FOCUS[al.focus].label.toLowerCase())}. This is kept apart from your head-coach legacy, which starts with your first head job.`:`${al.seasons} season${al.seasons===1?'':'s'} as ${esc(Leg.FOCUS[al.focus].label.toLowerCase())} at ${esc(al.school)}. Kept apart from the head-coach legacy below.`}</p>
     ${(al.hist||[]).length?`<table class="kv">${al.hist.map(h=>`<tr><th>${esc(h.season)}</th><td>${esc(h.school)} ${esc(h.record)} · ${esc(h.line)} · rating ${h.rating}</td></tr>`).join('')}</table>`:'<p class="hint">Your first review comes at the end of the season.</p>'}</article>`:'';
-  return `${asstCard}<section class="split" style="margin-top:18px">
+  return `${resumeHTML()}${asstCard}<section class="split" style="margin-top:18px">
     <article class="card reveal"><header><h2>${G.asst?'Program legacy · credited to the head coach':'Legacy'}</h2><span class="badge gold">${esc(Leg.verdict(s))}</span></header>
       <div class="bigleg"><b>${s}</b><span>of 1,000</span></div><div class="meters">${bar('Hall of Fame case',s/10)}</div>
       <div class="summary-grid" style="margin-top:12px">${[['Conf titles',r.confTitles],['NCAA trips',r.ncaa],['Sweet 16s',r.s16],['Elite Eights',r.e8],['Final Fours',r.f4],['Titles',r.titles],['Coach of the Year',r.coy],['Upsets',r.upsets],['Top-10 classes',r.topClass],['Rivalry record',`${r.rivalW}–${r.rivalL}`]].map(([l,v])=>`<div class="bigstat"><span>${l}</span><b>${v}</b></div>`).join('')}</div>
@@ -9344,7 +10279,7 @@ function render(){
     const fresh=screen!==lastScreen;
     app.innerHTML=`<div class="app" style="${teamVars(G.school)}">${railHTML()}<div class="main">${headerHTML()}${pageHead()}<main class="${fresh?'enter':''}">${body}</main></div></div>${fileInputHTML()}`;
     document.body.style.cssText=teamVars(G.school);
-    for(const m of [summaryHTML(),playerHTML(),gameBoxHTML(),slatePickHTML(),postBoxHTML(),selectionHTML(),creatorHTML(),pickHTML(),timeoutHTML(),boxHTML(),conversationHTML(),roomHTML(),saveHTML()])if(m)modals.push(m);
+    for(const m of [summaryHTML(),playerHTML(),gameBoxHTML(),slatePickHTML(),postBoxHTML(),selectionHTML(),creatorHTML(),pickHTML(),timeoutHTML(),boxHTML(),conversationHTML(),adHTML(),roomHTML(),saveHTML()])if(m)modals.push(m);
   }
   if(!G)document.body.style.cssText='';
   const m=modals[modals.length-1];
@@ -9362,10 +10297,13 @@ function render(){
 
 /* ---------------- events ---------------- */
 /* assistant career: which area an action belongs to */
-const ASST_ACTS={recruit:'action answer checkin nil offer pitch promise talk tier board-tier visit-open close-rec',practice:'day practice focus meet task',
+const ASST_ACTS={recruit:'action answer checkin nil offer pitch promise talk tier board-tier visit-open close-rec',practice:'practice focus task',
   games:'live-start t-live lineup bench insert depth rs',schedule:'slate-set slate-site slate-plan slate-pick pick-go',money:'staff-up fac-up coll alloc asst-hire asst-go asst-match ret press realign ctrl diff'};
 function asstArea(act,el){
   if(act==='tactic')return el.dataset.kind==='defense'?'defense':'offense';
+  if(act==='day')return el.dataset.key==='recruit'?'recruit':el.dataset.key==='film'&&G.asst.focus==='def'?'defense':'practice';
+  if(['off-fac','off-slate'].includes(act))return 'money';
+  if(['pl-inst','drop-set'].includes(act))return 'offense';
   if(/^pb-/.test(act))return 'offense';
   for(const [k,v] of Object.entries(ASST_ACTS))if(v.split(' ').includes(act))return k;
   return null;
@@ -9545,20 +10483,22 @@ function onClick(e){
   if(act==='cc-go'){const n=$('#cc-name');return run(()=>{Prog.create(G,(n&&n.value)||G.manager||'Coach',ccBg);Leg.setDiff(G,ccDiff);if(G.career==='asst'&&!G.asst)Leg.asstStart(G,ccFocus);},G.career==='asst'?'You are on the staff. Earn the rating; the offers follow.':'Your staff is waiting on the practice floor.');}
   if(act==='meet-take'||act==='meet-stay'){try{Prog.holdMeeting(G,act==='meet-take');save();render();scrollTo({top:0});}catch(e){toast(e.message,true);}return;}
   if(act==='room-open'){try{Prog.openRoom(G,el.dataset.id);playerModal=null;save();render();}catch(e){toast(e.message,true);}return;}
-  if(act==='room-answer'){try{const msg=Prog.answerRoom(G,el.dataset.key);playerModal=null;save();render();if(msg)toast(msg);}catch(e){toast(e.message,true);}return;}
-  if(act==='room-close'){Prog.closeRoom(G);render();return;}
-  if(act==='day'){try{Prog.doDay(G,el.dataset.key);save();render();scrollTo({top:0});}catch(e){toast(e.message,true);}return;}
+  if(act==='room-answer'){try{const msg=Prog.answerRoom(G,el.dataset.key);playerModal=null;Desk.afterEvening(G);save();render();if(msg)toast(msg);}catch(e){toast(e.message,true);}return;}
+  if(act==='room-close'){Prog.closeRoom(G);const n=Desk.afterEvening(G);save();render();if(n)scrollTo({top:0});return;}
+  if(DESK_ACTS[act]){try{const r=DESK_ACTS[act](el)||'';const n=Desk.afterEvening(G);save();render();if(r)toast(r);if(n||['beat-go','day','eve-home','day-hc'].includes(act))scrollTo({top:0});}catch(e){toast(e.message||String(e),true);}return;}
   if(act==='ret'){try{const msg=Prog.retPitch(G,el.dataset.id,el.dataset.key);save();render();toast(msg);}catch(e){toast(e.message,true);}return;}
   if(act==='skill')return run(()=>Prog.learn(G,el.dataset.key),'Skill learned.');
   if(act==='asst-match'){try{const msg=Prog.matchOffer(G,el.dataset.id);save();render();toast(msg);}catch(e){toast(e.message,true);}return;}
   if(act==='asst-go'){try{const msg=Prog.letGo(G,el.dataset.id);save();render();toast(msg);}catch(e){toast(e.message,true);}return;}
   if(act==='asst-hire'){try{const msg=Prog.hire(G,el.dataset.id);save();render();toast(msg);}catch(e){toast(e.message,true);}return;}
-  if(act==='job'){pendingJob=+el.dataset.i;render();return;}
+  if(act==='job'){pendingJob=el.dataset.asst?'a'+el.dataset.i:+el.dataset.i;render();return;}
   if(act==='job-no'){pendingJob=null;render();return;}
   if(act==='job-yes'){
     try{
-      save();const ng=Prog.takeJob(G,+el.dataset.i);G=ng;pendingJob=null;tab='hub';
-      CID=Careers.create(localStorage,G);save();render();scrollTo({top:0});toast(`${G.school} is yours.`);
+      save();const ng=Prog.takeJob(G,+el.dataset.i,!!el.dataset.asst);G=ng;pendingJob=null;tab='hub';
+      /* a full browser must never leave you without a job: the new one takes the old one's slot */
+      const was=CID;let full=false;try{CID=Careers.create(localStorage,G);}catch(err){full=true;for(const x of Careers.list(localStorage))if(x.id!==was&&!localStorage.getItem(Careers.KEY(x.id)))Careers.remove(localStorage,x.id);CID=was;}
+      save();render();scrollTo({top:0});toast(full?`${G.school} is yours. Storage is full, so this replaced your old save.`:G.career==='asst'?`You are on the staff at ${G.school}.`:`${G.school} is yours.`);
     }catch(e){toast(e.message||String(e),true);}
     return;
   }
@@ -9649,7 +10589,10 @@ function onClick(e){
   if(act&&act.startsWith('live-')&&G.live){
     const m=G.live;
     try{
-      if(act==='live-step'){stopPlay();Match.step(m);liveStepAnim=true;}
+      if(act==='live-why'){liveWhy=!liveWhy;render();return;}
+      if(act==='live-best'){toast(Match.bestMatch(m));}
+      else if(act==='live-note'){toast(Match.useNote(m));}
+      else if(act==='live-step'){stopPlay();Match.step(m);liveStepAnim=true;}
       else if(act==='live-play'){
         if(livePlaying)stopPlay();
         else{m.pause='';livePlaying=true;liveTimer=setInterval(()=>{
@@ -9725,14 +10668,16 @@ function onClick(e){
   if(act==='checkin')return run(()=>Coach.checkIn(G,el.dataset.id));
   if(act==='action')return run(()=>Coach.act(G,el.dataset.id,el.dataset.kind));
   if(act==='talk')return run(()=>{Core.conversation(G,el.dataset.id);Coach.touch(G,el.dataset.id,.3);});
-  if(act==='open-q')return run(()=>Core.openQuestion(G,el.dataset.id));
+  if(act==='open-q')return run(()=>{const p=Core.openQuestion(G,el.dataset.id);const s=Desk.soreRecruit(G,p.id);if(s)toast(s,true);});
   if(act==='answer')return run(()=>Core.answer(G,el.dataset.key));
   if(act==='offer')return run(()=>Coach.offer(G,el.dataset.id));
   if(act==='promise')return run(()=>Core.promise(G,el.dataset.id,el.dataset.kind));
   if(act==='task')return run(()=>Core.task(G,el.dataset.id,el.dataset.kind||'session'));
   if(act==='repair')return run(()=>Core.task(G,el.dataset.id,'repair'));
   if(act==='exit')return run(()=>{Core.enterPortal(G,el.dataset.id);playerModal=null;},'She is in the transfer portal.');
+  if(act==='off-skip'){let n=0;while(G.week<Sim.WEEKS&&n++<8)Sim.nextWeek(G,{auto:false});save();render();scrollTo({top:0});toast(Desk.fired(G)?'You were let go. Find your next job on the hub.':'Your staff settled the summer. Open the new season when you are ready.',!!Desk.fired(G));return;}
   if(act==='rollover')return run(()=>{
+    if(Desk.fired(G))throw Error('You do not have a team. Take one of the jobs on the hub.');
     const moved=World.roll(G);
     Prog.seasonEnd(G);
     const out=Core.rollover(G);
@@ -9749,6 +10694,7 @@ function onKey(e){
   else if(boxPost){boxPost=null;render();}
   else if(boxModal!=null){boxModal=null;render();}
   else if(visitModal){visitModal=null;render();}
+  else if(G&&G.pg&&G.pg.ad&&G.pg.ad.open){Desk.adClose(G);save();render();}
   else if(G&&G.pg&&G.pg.room&&G.pg.room.talk&&G.pg.room.talk.from!=='you'){Prog.closeRoom(G);render();}
   else if(playerModal){playerModal=null;render();}
   else if(saveModal){saveModal=null;render();}

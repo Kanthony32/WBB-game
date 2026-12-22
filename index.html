@@ -1128,6 +1128,202 @@ a.btn.primary{background:#c8202e;color:#fff}
 .lv-cap{line-height:1.4}
 @media (max-width:560px){.mplan li{grid-template-columns:66px minmax(0,1fr) auto;gap:8px}.daycard .acts{grid-template-columns:1fr 1fr}}
 .lv-grid>*,.lv-main>*{min-width:0}.lv-main{max-width:100%}
+
+/* ================= v16: beta look. The school colors the whole room. ================= */
+:root{--muted:#98a4b6;--dim:#7f8b9e;--ink:#c0c8d3;--pc:#1d2a44}
+body{background:radial-gradient(1000px 560px at 78% -12%,color-mix(in srgb,var(--pc) 70%,transparent) 0,transparent 70%),radial-gradient(900px 700px at 0% 100%,color-mix(in srgb,var(--pc) 34%,transparent) 0,transparent 70%),var(--bg);background-attachment:fixed}
+body::before{display:none}
+.crest{width:44px;height:48px;clip-path:none;background:none;padding:0;filter:drop-shadow(0 5px 9px rgba(0,0,0,.45))}
+.crest svg{width:100%;height:100%;display:block}
+.crest.lg{width:60px;height:66px}
+.card{background:linear-gradient(180deg,color-mix(in srgb,var(--surface-2) 92%,transparent),color-mix(in srgb,var(--surface) 94%,transparent));border-radius:16px;backdrop-filter:none;box-shadow:0 18px 40px -30px #000}
+.card::after{display:none}
+.rail{background:color-mix(in srgb,var(--pc) 30%,#06080c)}
+.top{background:color-mix(in srgb,var(--pc) 38%,rgba(6,8,13,.94))}
+.stat{background:rgba(4,6,10,.34);border-color:rgba(255,255,255,.08)}
+.top-mono{opacity:.07}
+.pagehead h2{background:none;color:var(--ink-2)}
+.pagehead h2 em{-webkit-text-fill-color:currentColor;color:var(--team-2)}
+.ticker{background:rgba(4,6,10,.5)}
+.sec::before{background:var(--team-2)}
+.arena{display:block;width:100%;height:100%}
+.arena.dark{filter:saturate(.35) brightness(.55)}
+.center{display:flex;justify-content:center}
+select{font:600 13px var(--body);color:var(--ink-2);background:var(--bg-2);border:1px solid var(--line-2);border-radius:9px;min-height:44px;padding:0 10px;max-width:100%}
+
+/* scenes behind the big cards */
+.scene{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,11,.42) 0,rgba(5,7,11,.72) 46%,var(--surface) 88%)}
+.scene .arena{height:290px}
+.scene~*{position:relative}
+.nextgame .scene::after{background:linear-gradient(180deg,rgba(5,7,11,.5) 0,rgba(5,7,11,.28) 90px,rgba(5,7,11,.74) 205px,var(--surface) 290px)}
+.nextgame .kicker{text-shadow:0 1px 6px #000}
+.nextgame .crest.lg{width:84px;height:92px}
+.nextgame .versus{margin:20px 0 14px}
+.nextgame .versus .side b,.nextgame .versus .mid{text-shadow:0 2px 12px #000}
+.nextgame .versus .mid em{font-size:56px}
+.nextgame .versus .mid small,.nextgame .versus .mid span{color:var(--ink-2)}
+.bench{display:flex;align-items:center;gap:12px;margin:12px 0}
+.bench p{margin:0}.bench small{display:block;color:var(--muted);font-size:13px}
+.bigline{font:800 clamp(30px,4.6vw,46px)/.98 var(--display);text-transform:uppercase;text-wrap:balance}
+
+/* the start screen */
+.hero{padding-bottom:70px}
+.hero-arena{position:absolute;inset:0;z-index:-2;height:100%}
+.hero::after{background:linear-gradient(180deg,rgba(6,8,13,.72) 0,rgba(6,8,13,.5) 45%,rgba(6,8,13,.55) 70%,var(--bg) 100%)}
+.hero-title{text-shadow:0 10px 50px rgba(0,0,0,.6)}
+.hero-sub{color:var(--ink-2);text-shadow:0 1px 10px #000}
+.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:24px 0 0}
+.hero-cta button{min-height:50px;font:700 17px/1 var(--display);letter-spacing:.05em;padding:0 26px}
+.hero-cta button:not(.primary){background:rgba(8,11,17,.72);border-color:rgba(255,255,255,.28);border-radius:0;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}
+.hero-facts{background:rgba(8,11,17,.72);border-color:rgba(255,255,255,.14)}
+.data-label{color:var(--ink)}
+.card.program{background:linear-gradient(120deg,color-mix(in srgb,var(--c1) 55%,#0d111a),#10141d 62%)}
+.card.program .crest{width:56px;height:61px}
+.ghost-mono{opacity:.08}
+
+/* portraits, players */
+.pic{display:inline-block;flex:none;width:52px;height:52px;border-radius:11px;overflow:hidden}
+.pic.lg{width:76px;height:76px}
+.pic .face{display:block;width:100%;height:100%}
+.pic.empty{display:grid;place-items:center;border:1px dashed var(--line-2);color:var(--dim);font:800 24px var(--display)}
+.ptile{overflow:hidden;padding-top:10px;background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 80%,#10141d),color-mix(in srgb,var(--pc) 20%,#0d1119))}
+.ptile .bust{width:100%;max-width:112px;height:auto;margin-bottom:-2px}
+.ptile b{font-size:18px}
+.pmbust{flex:none;width:96px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 90%,#fff 6%),color-mix(in srgb,var(--pc) 40%,#0d1119))}
+.pmbust .bust{display:block;width:100%;padding-top:8px}
+
+/* the director */
+.boardc>header{justify-content:flex-start;gap:12px}
+.boardc>header>div:nth-child(2){flex:1;min-width:0}
+.boardc>header .meta{margin:3px 0 0}
+.boardc.hot{border-color:var(--red)}
+.ultim{margin:12px 0 0;padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--red) 16%,var(--bg-2));color:var(--ink-2)}
+.ultim b{font:800 19px var(--display);color:#fff}
+.dial{position:relative;width:112px;text-align:center;flex:none}
+.dial svg{display:block;width:100%}
+.dial path{fill:none;stroke-width:9;stroke-linecap:round}
+.dial .dt{stroke:rgba(255,255,255,.1)}.dial .df{stroke:var(--c)}
+.dial b{position:absolute;left:0;right:0;top:27px;font:800 32px/1 var(--display);color:#fff}
+.dial span{display:block;margin-top:-2px;font:600 12.5px/1.2 var(--body);color:var(--c)}
+.center .dial{width:180px}.center .dial b{top:44px;font-size:50px}.center .dial span{font-size:15px}
+.goals{list-style:none;margin:14px 0 6px;padding:0}
+.goals li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.goals i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:2px solid var(--line-2);font:800 12px/1 var(--body);font-style:normal;color:#07120b}
+.goals .met i{background:var(--green);border-color:var(--green)}.goals .missed i{background:var(--red);border-color:var(--red);color:#fff}
+.goals b{display:block;font:600 14.5px/1.3 var(--body);color:var(--ink-2)}
+.goals small{font:700 15px var(--display);color:var(--muted);font-variant-numeric:tabular-nums}
+.gbar{display:block;height:4px;border-radius:9px;background:rgba(255,255,255,.09);margin-top:6px;overflow:hidden}
+.gbar em{display:block;height:100%;border-radius:9px;background:var(--team-2)}
+.goals .met .gbar em{background:var(--green)}.goals .missed .gbar em{background:var(--red)}
+.adhead{display:flex;gap:14px;align-items:center}
+.review{overflow-x:hidden}
+.rv-top{position:relative;height:150px;margin:-22px -22px 18px;overflow:hidden}
+.rv-top .arena{position:absolute;inset:0;height:100%}
+.rv-top::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,7,11,.2),rgba(5,7,11,.72))}
+.rv-top .pic{position:absolute;left:22px;bottom:14px;z-index:2;width:92px;height:92px;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.stamp{position:absolute;right:26px;bottom:16px;z-index:2;display:grid;place-items:center;width:92px;height:92px;border-radius:50%;border:5px double var(--gold-2);color:var(--gold-2);font:800 46px/1 var(--display);transform:rotate(-9deg);background:rgba(5,7,11,.6);animation:stamp .5s var(--ease) .25s both}
+.review.gone .stamp,.review.plea .stamp{border-color:var(--red);color:#ff98a2}
+@keyframes stamp{from{opacity:0;transform:rotate(6deg) scale(2.100)}to{opacity:1;transform:rotate(-9deg) scale(1)}}
+.roomopts em{font-style:normal;color:var(--team-2)}
+
+/* coaches */
+.cards.three{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.coachc .cc-top{display:flex;gap:12px;align-items:center}
+.coachc .cc-top>div{flex:1;min-width:0}.coachc h2{font-size:22px;text-transform:uppercase}
+.coachc .cc-top .meta{margin:3px 0 0}
+.coachc .chips{margin-top:10px}.coachc .chips button,.offer .chips button{min-height:44px;text-transform:none;letter-spacing:0;font-size:13px;height:auto}
+.coachc.wanted{border-color:var(--gold)}.coachc.mine{border-color:var(--team-2)}
+.offer{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.offer p{display:flex;gap:10px;align-items:center;margin:0 0 10px}.offer .crest{width:38px;height:42px}
+.offer button.primary{font:700 15px var(--display);letter-spacing:.03em}
+.crhead{position:relative;margin-top:18px;padding:74px 20px 18px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.crhead .scene::after{background:linear-gradient(180deg,rgba(5,7,11,.22),rgba(5,7,11,.7) 50%,var(--surface) 96%)}
+.crhead .scene .arena{height:100%;min-height:300px}
+.crhead .meta{color:var(--ink-2);max-width:60ch}
+.crstrip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:16px;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.12)}
+.crstrip div{padding:10px 14px;background:rgba(6,8,13,.86)}
+.crstrip b{display:block;font:800 30px/1 var(--display);color:#fff}.crstrip span{font-size:12.5px;color:var(--muted)}
+.jobsgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.jobsgrid li{display:flex;gap:11px;align-items:center;padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.jobsgrid li>div{flex:1;min-width:0}.jobsgrid b,.chain b{font:700 17px/1.1 var(--display);color:var(--ink-2)}
+.jobsgrid small,.chain small{display:block;font-size:12.5px;color:var(--muted)}
+.jobsgrid .crest{width:36px;height:40px}
+.chains{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr));gap:10px;align-items:start}
+.chain{border-radius:14px;background:var(--surface);border:1px solid var(--line);padding:4px 14px}
+.chain ol{list-style:none;margin:0;padding:0}
+.chain ol li{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr) 26px minmax(0,1fr);gap:10px;align-items:center;padding:11px 0}
+.chain ol li+li{border-top:1px dashed var(--line-2)}
+.chain ol li+li::before{content:"which opened";position:absolute;top:-8px;left:48px;padding:0 6px;font-size:11px;line-height:15px;color:var(--team-2);background:var(--surface)}
+.chain .crest{width:36px;height:40px}
+.chain .arr{height:2px;background:var(--line-2);position:relative}.chain .arr::after{content:"";position:absolute;right:0;top:-4px;border:5px solid transparent;border-left-color:var(--muted);border-right:0}
+.chain .in b{color:#fff}.chain .in b.gold,.gold{color:var(--gold-2)}
+.chain li.mine .in b,.chain li.you .in b{color:var(--gold-2)}
+.ctree .root{display:flex;align-items:center;gap:12px;margin:14px 0 0;font:700 19px var(--display);color:var(--ink-2)}
+.ctree ul{list-style:none;margin:0 0 4px 25px;padding:6px 0 0;border-left:2px solid var(--team-2)}
+.ctree li{position:relative;display:flex;gap:11px;align-items:center;padding:8px 0 8px 24px}
+.ctree li::before{content:"";position:absolute;left:0;top:50%;width:18px;height:2px;background:var(--team-2)}
+.ctree li>div{flex:1;min-width:0}.ctree li b{font:700 16px/1.1 var(--display);color:var(--ink-2)}.ctree small{display:block;font-size:12.5px;color:var(--muted)}
+.ctree li>span:last-child{font:700 15px var(--display);color:var(--ink-2);white-space:nowrap}
+.ctree .pic{width:42px;height:42px}.ctree li.off{opacity:.65}
+.seats,.wire{list-style:none;margin:10px 0 0;padding:0}
+.seats li{display:flex;gap:11px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.seats .pic{width:40px;height:40px}.seats li>div{flex:1;min-width:0}.seats small{display:block;font-size:12.5px;color:var(--muted)}
+.heat{position:relative;width:92px;height:24px;border-radius:6px;background:var(--bg-2);overflow:hidden;flex:none}
+.heat i{position:absolute;inset:0 auto 0 0;width:var(--h);background:linear-gradient(90deg,#c9702a,#e23b4c)}.heat b{position:absolute;right:7px;top:0;font:700 14px/24px var(--display);color:#fff}
+.wire{column-width:380px;column-gap:26px}.wire li{break-inside:avoid;padding:9px 0;border-top:1px solid var(--line);font-size:14px;color:var(--ink)}
+.wire span{display:inline-block;min-width:36px;margin-right:6px;font:600 11.5px var(--mono);color:var(--muted)}.wire li.mine{color:var(--gold-2)}
+
+/* time of day on the desk; the podium backdrop */
+.daycard{overflow:hidden}
+.daycard.bt-morning{background:linear-gradient(180deg,color-mix(in srgb,#d98a4a 24%,var(--surface-2)),var(--surface) 200px)}
+.daycard.bt-afternoon{background:linear-gradient(180deg,color-mix(in srgb,#7fa6cf 22%,var(--surface-2)),var(--surface) 200px)}
+.daycard.bt-evening{background:linear-gradient(180deg,color-mix(in srgb,#4a3f8f 32%,var(--surface-2)),var(--surface) 200px)}
+.daycard.bt-game{background:linear-gradient(180deg,color-mix(in srgb,var(--red) 20%,var(--surface-2)),var(--surface) 200px)}
+.pcard{background:linear-gradient(180deg,color-mix(in srgb,var(--pc) 62%,var(--surface-2)),var(--surface) 240px)}
+.pcard .qtext{font:700 clamp(21px,2.6vw,28px)/1.15 var(--display);color:#fff;text-wrap:balance}
+@media (min-width:900px){.pcard .roomopts{grid-template-columns:repeat(3,1fr)}}
+/* the live floor */
+.llines{stroke:rgba(255,255,255,.75)}
+.lmono{fill-opacity:.95;font-size:50px}
+.dot.us circle{fill:var(--pc);stroke:var(--team-2);stroke-width:3}.dot.us text{fill:#fff}
+.dot.them circle{fill:#f2f4f7;stroke:#1b2230}.dot.them text{fill:#1b2230}
+.lv-top{background:color-mix(in srgb,var(--pc) 42%,rgba(6,8,13,.94))}
+.lpanel{background:linear-gradient(180deg,var(--surface-2),var(--surface))}
+
+.toast{width:max-content}
+@media (max-width:820px){
+  .top{padding-top:10px;padding-bottom:8px}.top-grid{gap:9px}
+  .top .crest.lg{width:44px;height:48px}.top-mono{font-size:120px;top:-18px}
+  .id{gap:11px}.id h1{font-size:25px}
+  .controls{flex-wrap:nowrap;gap:6px}.controls button{flex:1 1 0;min-width:0;min-height:44px;padding:0 6px;font-size:12px;letter-spacing:.01em;white-space:nowrap}
+  .controls button.primary{flex:1.4 1 0;font-size:15px}
+  .stats{gap:6px}.stat{min-width:0;padding:6px 10px;gap:3px;border-radius:9px}.stat span{font-size:9.5px;letter-spacing:.06em}.stat b{font-size:17px}.stat.gauge svg{width:26px;height:26px}.pip{width:13px;height:8px}
+  .pagehead{margin:16px 0 2px}.pagehead h2{font-size:31px}.pagehead .meta{display:none}
+  .hub{margin-top:10px;gap:12px}
+  .rail button{color:var(--ink)}
+  .toast{left:14px;right:14px;width:auto;max-width:none;transform:translateY(24px);font-size:13px;padding:10px 14px}.toast.show{transform:none}
+}
+@media (max-width:560px){
+  .hero-title{font-size:clamp(76px,25vw,120px)}
+  .hero-cta button{flex:1 1 100%}
+  .ptiles{grid-template-columns:repeat(6,1fr)}.ptile{grid-column:span 2}.ptile:nth-child(n+4){grid-column:span 3}.ptile .bust{max-width:88px}
+  .crhead{padding:60px 14px 14px}.crstrip div{padding:9px 8px}.crstrip b{font-size:25px}.crstrip span{font-size:11px}
+  .chain{padding:4px 10px}.chain ol li{grid-template-columns:32px minmax(0,1fr) 16px minmax(0,1fr);gap:8px}.chain .crest{width:30px;height:33px}
+  .rv-top{margin:-18px -18px 14px;height:128px}
+  .boardc .dial{width:92px}.boardc .dial b{top:22px;font-size:27px}
+  .stamp,.rv-top .pic{width:80px;height:80px}
+}
+
+.rail{overflow-y:auto;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+@media (min-width:821px){.rail{gap:2px;padding-top:12px}.rail button{padding:7px 4px;gap:4px}.rail button svg{width:18px;height:18px}.rail .crest{margin-bottom:8px;flex:none}}
+.ptile small{font-family:var(--body);white-space:nowrap;letter-spacing:-.01em}
+
+svg.court .line{stroke:rgba(255,255,255,.75)}
+svg.court .spot circle{fill:var(--pc);stroke:var(--team-2);stroke-width:.9}svg.court .spot .pos{fill:#fff}svg.court .spot .avg{fill:#fff}
+
+.firedc .scene::after{background:linear-gradient(180deg,rgba(5,7,11,.3) 0,rgba(5,7,11,.62) 130px,var(--surface) 285px)}
+.firedc{padding-top:70px}
 </style>
 </head>
 <body>
@@ -5730,18 +5926,20 @@ const REGIONS=['Northeast','Mid-Atlantic','Southeast','Midwest','South Central',
 const ST={Northeast:'ME NH VT MA RI CT NY',"Mid-Atlantic":'NJ PA DE MD DC VA WV',Southeast:'NC SC GA FL AL MS TN KY',Midwest:'OH MI IN IL WI MN IA MO KS NE ND SD',"South Central":'TX OK AR LA',West:'CA WA OR NV AZ UT CO NM ID MT WY HI AK'};
 const regionOfState=s=>REGIONS.find(r=>ST[r].split(' ').includes(String(s||'').toUpperCase()))||'';
 const FIRST=['Dana','Renee','Tasha','Carla','Monique','Brooke','Alicia','Jen','Kara','Simone','Nia','Paige','Tori','Leah','Camille','Erin','Shay','Val','Maya','Joy'];
-const LAST=['Holloway','Reyes','Whitfield','Okafor','Lindqvist','Barrett','Castellano','Mbeki','Dunleavy','Sato','Fontaine','Ashby','Prentiss','Vasquez','Kowalczyk','Marsh','Ellery','Tran','Boateng','Sorensen'];
+const LAST=['Holloway','Reyes','Whitfield','Okafor','Lindqvist','Barrett','Castellano','Mbeki','Dunleavy','Sato','Fontaine','Ashby','Prentiss','Vasquez','Kowalczyk','Marsh','Ellery','Tran','Boateng','Sorensen','Aldridge','Baptiste','Cardenas','Devereaux','Emerson','Fitzgerald','Goodwin','Halvorsen','Ibarra','Jennings','Kaplan','Lombardi','Mercado','Nwosu','Osborne','Paxton','Quigley','Rollins','Schaefer','Toussaint'];
 const salary=r=>Math.round((18000+Math.max(0,r-58)*1800)/500)*500;
 const hs=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h;};
 function mkAsst(g,role,rating){
-  return {id:'a'+Math.floor(R(g)*1e9).toString(36),name:`${FIRST[(Math.floor(R(g)*20)+hs(g.school+role))%20]} ${LAST[(Math.floor(R(g)*20)+hs(role+g.school+g.season))%20]}`,role,rating:Math.round(clamp(rating,52,92)),region:REGIONS[(Math.floor(R(g)*6)+hs(g.school+role+g.season))%6],amb:1+Math.floor(R(g)*5),salary:salary(rating),yrs:0};
+  return {id:'a'+Math.floor(R(g)*1e9).toString(36),name:`${FIRST[(Math.floor(R(g)*20)+hs(g.school+role))%20]} ${LAST[(Math.floor(R(g)*LAST.length)+hs(role+g.school+g.season))%LAST.length]}`,role,rating:Math.round(clamp(rating,52,92)),region:REGIONS[(Math.floor(R(g)*6)+hs(g.school+role+g.season))%6],amb:1+Math.floor(R(g)*5),salary:salary(rating),yrs:0};
 }
 const need=l=>150+l*150;
 function ensure(g){
   const pg=g.pg=g.pg||{};
   if(!pg.me)pg.me={name:g.manager||'Coach',bg:null,xp:0,lvl:1,pts:0,skills:{},rec:{w:0,l:0,seasons:0,titles:0,stops:[g.school]}};
   if(!pg.assts){const base=60+(g.prestige||3)*3.2;pg.assts=Object.keys(ROLES).map(r=>mkAsst(g,r,base+R(g)*10-5));
-    pg.assts.forEach((x,i)=>{const [f,...l]=x.name.split(' ');if(pg.assts.slice(0,i).some(y=>y.name.split(' ')[0]===f))x.name=FIRST[(FIRST.indexOf(f)+3+i*5)%FIRST.length]+' '+l.join(' ');});}
+    pg.assts.forEach((x,i)=>{const [f,...l]=x.name.split(' ');if(pg.assts.slice(0,i).some(y=>y.name.split(' ')[0]===f))x.name=FIRST[(FIRST.indexOf(f)+3+i*5)%FIRST.length]+' '+l.join(' ');
+      const sur=x.name.split(' ')[1];if(pg.assts.slice(0,i).some(y=>y.name.split(' ')[1]===sur))x.name=x.name.split(' ')[0]+' '+LAST[(LAST.indexOf(sur)+7+i*4)%LAST.length];});}
+  for(const a of pg.assts)if(!a.age)a.age=30+hs(a.id)%17;
   if(!pg.cal||pg.cal.week!==g.week||pg.cal.season!==g.season)pg.cal={season:g.season,week:g.week,day:0,beat:0,log:[],film:0,n:{},mail:{}};
   /* a save from before the day had three beats opens on Monday morning of its week */
   if(pg.cal.beat===undefined){pg.cal.day=0;pg.cal.beat=0;pg.cal.log=[];pg.cal.mail={};pg.cal.note='';}
@@ -6471,21 +6669,17 @@ function carousel(g){
   if(g.week===25&&(!pg.car||pg.car.season!==g.season)){
     const games=g.record.w+g.record.l,wp=games?g.record.w/games:.5;
     const ev=[];
-    for(const a of pg.assts){
-      const ch=clamp(.06+(a.rating-70)*.012+a.amb*.035+(wp-.5)*.3-(perk(g,'loyalty')?.2:0),.02,.6);
-      if(R(g)<ch){const s=pick(g,progs().filter(x=>x.school!==g.school));ev.push({id:a.id,suitor:s.school,job:a.rating>=80&&a.amb>=4?'head coach':'associate head coach',raise:Math.round(a.salary*(.25+R(g)*.25)/500)*500,status:'open'});}
-    }
-    const pool=[];
-    for(let i=0;i<6;i++){const role=Object.keys(ROLES)[i%3];pool.push(mkAsst(g,role,58+(g.prestige||3)*3+R(g)*20-6));}
+    if(g.career!=='asst')ev.push(...Front.staffOffers(g,wp));
+    const pool=Front.candidates(g,(role,r)=>mkAsst(g,role,r));
     const jobs=[];
     const t=g.tournaments||{},deep=((t.ncaa&&t.ncaa.wins)||0);
     if(g.career==='asst'&&typeof Leg!=='undefined')jobs.push(...Leg.asstJobs(g));
     else if(wp>=.62||deep>=2){
-      const up=progs().map((x,i)=>({school:x.school,index:i,prestige:x.prestige||3,conference:x.conference})).filter(x=>x.school!==g.school&&x.prestige>=(g.prestige||3)&&x.prestige<=(g.prestige||3)+(deep>=2?2:1));
-      for(let i=0;i<2&&up.length;i++){const j=Math.floor(R(g)*up.length);const o=up.splice(j,1)[0];const base=Math.round((140000+o.prestige*55000)*(1.05+R(g)*.15)/5000)*5000;o.base=base;o.bonus=Math.round(base*.3/1000)*1000;o.years=4+Math.floor(R(g)*3);jobs.push(o);}
+      const pr=g.prestige||3;
+      for(const o of Front.jobsIn(g,Math.min(5,pr),Math.min(5,pr+(deep>=2?2:1)),2)){const base=Math.round((140000+o.prestige*55000)*(1.05+R(g)*.15)/5000)*5000;o.base=base;o.bonus=Math.round(base*.3/1000)*1000;o.years=4+Math.floor(R(g)*3);jobs.push(o);}
     }
     pg.car={season:g.season,ev,pool,jobs,closed:false};
-    if(ev.length)Core.log(g,`Coaching carousel: ${ev.map(e=>pg.assts.find(a=>a.id===e.id).name).join(' and ')} ${ev.length===1?'has':'have'} an offer elsewhere.`);
+    if(ev.length)Core.log(g,`Your staff: ${ev.map(e=>pg.assts.find(a=>a.id===e.id).name).join(' and ')} ${ev.length===1?'has':'have'} an offer elsewhere.`);
     if(jobs.length)Core.log(g,`${jobs.map(j=>j.school).join(' and ')} asked about you for the head coaching job.`);
     if(g.career==='asst'&&!jobs.length)Core.log(g,`No head coaching calls this year. Assistant rating ${g.asst.rating}; offers start around 66.`);
   }
@@ -6493,21 +6687,36 @@ function carousel(g){
 }
 function closeCarousel(g){
   const pg=g.pg,car=pg.car;if(!car||car.closed)return;
-  for(const e of car.ev)if(e.status==='open'){const a=pg.assts.find(x=>x.id===e.id);if(a){pg.assts=pg.assts.filter(x=>x.id!==a.id);Core.log(g,`${a.name} left to be ${e.job} at ${e.suitor}.`);if(g.lx)g.lx.tree.push({name:a.name,job:e.job,school:e.suitor,season:g.season});}e.status='left';}
+  for(const e of car.ev)if(e.status==='open'){const a=pg.assts.find(x=>x.id===e.id);if(a){pg.assts=pg.assts.filter(x=>x.id!==a.id);Core.log(g,`${a.name} left to be ${e.job} at ${e.suitor}.`);Front.depart(g,a,e,false);}e.status='left';}
+  for(const j of car.jobs||[])if(j.open)Front.release(g,j.open);
   for(const role of Object.keys(ROLES))if(!pg.assts.some(a=>a.role===role)){const a=mkAsst(g,role,56);a.name+=' (interim)';pg.assts.push(a);}
   car.closed=true;
+}
+const pg0=g=>g.pg;
+/* put your name behind her: she gets the job, and she is part of your tree */
+function back(g,id){
+  const pg=ensure(g),e=pg.car&&pg.car.ev.find(x=>x.id===id&&x.status==='open'),a=pg.assts.find(x=>x.id===id);
+  if(!e||!a)throw Error('That offer is gone.');
+  pg.assts=pg.assts.filter(x=>x.id!==id);e.status='left';Front.depart(g,a,e,true);gain(g,e.hc?120:40);
+  Core.log(g,`${a.name} leaves with your blessing to be ${e.job} at ${e.suitor}.`);
+  return e.hc?`You make the call. ${a.name} is the head coach at ${e.suitor}, and the first name on your side of the tree.`:`${a.name} takes the job at ${e.suitor}. She will remember how you handled it.`;
 }
 function matchOffer(g,id){
   const car=ensure(g).car,e=car&&car.ev.find(x=>x.id===id&&x.status==='open'),a=g.pg.assts.find(x=>x.id===id);
   if(!e||!a)throw Error('That offer is gone.');
   if(g.budget<e.raise)throw Error(`The raise costs ${Core.money(e.raise)}. The budget is short.`);
+  if(e.hc&&R(g)>=Front.stayChance(a,e)){
+    pg0(g).assts=g.pg.assts.filter(x=>x.id!==id);e.status='left';Front.depart(g,a,e,false);Core.log(g,`${a.name} turned down your raise. She is the head coach at ${e.suitor}.`);
+    return `She thought about it. ${a.name} is the head coach at ${e.suitor} now. The raise stays in your budget.`;
+  }
+  if(e.open)Front.release(g,e.open);
   g.budget-=e.raise;a.salary+=e.raise;e.status='kept';a.amb=Math.max(1,a.amb-1);
   return `${a.name} stays. Her salary is now ${Core.money(a.salary)}.`;
 }
 function letGo(g,id){
   const pg=ensure(g),a=pg.assts.find(x=>x.id===id);if(!a)throw Error('Not on staff.');
   pg.assts=pg.assts.filter(x=>x.id!==id);
-  const e=pg.car&&pg.car.ev.find(x=>x.id===id);if(e){e.status='left';if(g.lx)g.lx.tree.push({name:a.name,job:e.job,school:e.suitor,season:g.season});}
+  const e=pg.car&&pg.car.ev.find(x=>x.id===id&&x.status==='open');if(e){e.status='left';Front.depart(g,a,e,false);}else if(!/interim/.test(a.name))Front.ensure(g).up.push({n:a.name,s:'',role:a.role,r:a.rating,a:a.age,t:1,ex:g.school});
   Core.log(g,e?`${a.name} left to be ${e.job} at ${e.suitor}.`:`${a.name} was let go.`);
   return `${a.name} is gone. The ${ROLES[a.role].toLowerCase()} job is open.`;
 }
@@ -6517,7 +6726,7 @@ function hire(g,id){
   if(pg.assts.some(a=>a.role===c.role))throw Error(`You already have a ${ROLES[c.role].toLowerCase()}. Let her go first.`);
   const fee=Math.round(c.salary*.25/500)*500;
   if(g.budget<fee)throw Error(`Signing her costs ${Core.money(fee)}. The budget is short.`);
-  g.budget-=fee;car.pool=car.pool.filter(x=>x.id!==id);pg.assts.push(c);
+  g.budget-=fee;car.pool=car.pool.filter(x=>x.id!==id);pg.assts.push(c);Front.hired(g,c);
   Core.log(g,`${c.name} hired as ${ROLES[c.role].toLowerCase()}.`);
   return `${c.name} joins the staff.`;
 }
@@ -6527,8 +6736,9 @@ function takeJob(g,index,asst){
   const offer=typeof Desk!=='undefined'?Desk.jobs(g):{hc:(ensure(g).car||{}).jobs||[],asst:[]};
   const j=(asst?offer.asst:offer.hc).find(x=>x.index===index);
   if(!j)throw Error('That job has been filled.');
+  const H=typeof Front!=='undefined'?Front.handoff(g,j.school,!!asst,Desk.fired(g)?'Fired':''):null;
   seasonEnd(g);
-  const W=typeof Desk!=='undefined'?Desk.before(g,Desk.fired(g)?'Fired':g.career==='asst'?'Hired away':'Left for '+j.school):null;
+  const W=typeof Desk!=='undefined'?Desk.before(g,Desk.fired(g)?(Desk.fired(g).how||'Fired'):g.career==='asst'?(j.school===g.school?'Promoted':'Hired away'):'Left for '+j.school):null;
   const me=JSON.parse(JSON.stringify(g.pg.me));
   let ng=Core.create(index,me.name,{startYear:Core.seasonYear(g)+1,allowAny:true});
   if(W){ng=Desk.after(ng,W);me.resume=[...(me.resume||[]),W.stint];}
@@ -6536,11 +6746,12 @@ function takeJob(g,index,asst){
   me.rec.stops.push(ng.school);ng.pg.me=me;
   if(me.skills.hustle)ng.ap+=1;
   if(typeof Leg!=='undefined'){const o=Leg.ensure(g),n=Leg.ensure(ng);n.diff=o.diff;n.ctrl={...o.ctrl};n.res={...o.res};n.pts=o.pts;n.tree=o.tree.slice();n.contract={school:ng.school,base:j.base||Leg.newContract(ng,ng.prestige,5).base,bonus:j.bonus||0,years:j.years||5,left:j.years||5};}
+  if(!asst)Front.arrive(ng,H,Core.seasonYear(g));
   /* the head-coach legacy waits while you work for somebody else */
   const hcl=g.career==='asst'?g.hcLegacy:g.lx?{pts:g.lx.pts,res:g.lx.res,tree:g.lx.tree}:null;
   if(asst&&typeof Leg!=='undefined'){
     ng.hcLegacy=hcl;ng.asstLegacy=null;
-    const f=g.asst&&g.asst.focus,a=Leg.asstStart(ng,j.focus||f||'def');a.rating=Math.max(a.rating,52+Math.min(14,me.rec.seasons*2));
+    const f=g.asst&&g.asst.focus,a=Leg.asstStart(ng,j.focus||f||'def');a.rating=Math.max(a.rating,52+Math.min(14,me.rec.seasons*2));Front.arrive(ng,H,Core.seasonYear(g));
     ng.news.unshift({season:1,week:1,text:`${me.name} joins ${a.hc}'s staff at ${ng.school}. ${g.school} is in the rearview.`});
     return ng;
   }
@@ -6559,12 +6770,14 @@ function seasonEnd(g){
   const pg=ensure(g),me=pg.me;
   if(me.rec.last===g.season+'|'+g.school)return;
   me.rec.last=g.season+'|'+g.school;
-  me.rec.w+=g.record.w;me.rec.l+=g.record.l;me.rec.seasons+=1;
+  const fx=typeof Desk!=='undefined'&&Desk.fired(g),mid=fx&&fx.mid?fx.record.split('-').map(Number):null;
+  me.rec.w+=mid?mid[0]:g.record.w;me.rec.l+=mid?mid[1]:g.record.l;me.rec.seasons+=1;
   const t=g.tournaments||{};
-  if(t.ncaa&&t.ncaa.champion===g.school)me.rec.titles+=1;
+  if(!mid&&t.ncaa&&t.ncaa.champion===g.school)me.rec.titles+=1;
   gain(g,100);
   if(typeof Desk!=='undefined')Desk.prestige(g);
-  for(const a of pg.assts){a.yrs+=1;a.rating=Math.round(clamp(a.rating+R(g)*3-1,50,94));}
+  const gn=g.record.w+g.record.l,wp=gn?g.record.w/gn:.5;
+  for(const a of pg.assts){a.yrs+=1;a.age=(a.age||35)+1;a.rating=Math.round(clamp(a.rating+R(g)*3-1+(wp-.5)*2,50,94));}
 }
 /* call after Core.rollover */
 function newSeason(g){
@@ -6601,6 +6814,7 @@ function week(g,res){
   if(g.week>=2&&g.week<=23)pipelines(g);
   if(perk(g,'recovery'))for(const p of g.roster)p.fatigue=clamp((p.fatigue||0)-3,0,100);
   for(const x of g.roster)if(x.gem&&!x.gemSeen&&x.ovr-x.gemBase>=3){x.gemSeen=true;Core.log(g,`${x.name} is turning into a find: a ${x.stars||2}-star who is already better than her ranking said.`);}
+  Front.week(g);
   if(g.week>=24){retWeek(g);carousel(g);}
   if(perk(g,'hustle'))g.ap+=1;
   settleRoom(g);
@@ -6707,13 +6921,7 @@ function pollBuild(g){
 function polls(g){const pg=ensure(g);if(!pg.poll||pg.poll.season!==g.season)pollBuild(g);return pg.poll;}
 function rankOf(g,name){const p=g.pg&&g.pg.poll;if(!p||p.season!==g.season)return 0;const i=p.ap.findIndex(x=>x.name===name);return i<0?0:i+1;}
 const EXPECT=[.3,.4,.5,.6,.72];
-function security(g){
-  const games=g.record.w+g.record.l,wp=games?g.record.w/games:EXPECT[(g.prestige||3)-1],exp=EXPECT[clamp((g.prestige||3)-1,0,4)];
-  const commits=(g.prospects||[]).filter(p=>p.committed).length,rk=rankOf(g,g.school);
-  const parts=[['Wins against expectation',Math.round((wp-exp)*(games?Math.min(1,games/10):0)*90)],['Culture',Math.round((g.chemistry-55)*.3)],['Recruiting class',Math.min(10,commits*2)],['Ranking',rk?Math.round((26-rk)*.5):0],['What you have said and done',Math.round((g.pg&&g.pg.seat)||0)],['Career record',Math.min(8,(ensure(g).me.rec.titles||0)*4+ensure(g).me.rec.seasons)]];
-  const v=clamp(52+parts.reduce((s,p)=>s+p[1],0),0,100);
-  return {v,label:v>=85?'Untouchable':v>=68?'Secure':v>=45?'Steady':v>=28?'Under review':'Hot seat',parts,expect:Math.round(exp*100)};
-}
+const security=g=>Front.security(g);
 /* the recruiting calendar decides what is allowed this week */
 function period(g){
   const w=g.week;
@@ -6799,7 +7007,7 @@ function qa(g){
 
 return {polls,rankOf,security,period,calendar,PRESS,press,high,qa,mediaWeek,
   BG,TREE,ROLES,REGIONS,DAYS,ACTS,PITCH,ASKS,RGN,need,ensure,perk,asst,create,gain,canLearn,learn,detail,ddetail,filmBonus,devMult,closeBonus,plan,doDay,finishDays,skipDay,hasGame,
-  resume,project,confField,select,retPitch,NC,SITES,PLANS,deal,setGame,setSite,ncPool,autofill,slateSummary,ncSlots,canEdit,siteOf,nilCost,matchOffer,letGo,hire,payroll,takeJob,seasonEnd,newSeason,week,tourneyXp,regionOfState,salary,morning,meeting,holdMeeting,
+  resume,project,confField,select,retPitch,NC,SITES,PLANS,deal,setGame,setSite,ncPool,autofill,slateSummary,ncSlots,canEdit,siteOf,nilCost,matchOffer,back,letGo,hire,payroll,takeJob,seasonEnd,newSeason,week,tourneyXp,regionOfState,salary,morning,meeting,holdMeeting,
   endDay,dueAsk,form,TOPICS,roomOf,callIn,openRoom,closeRoom,answerRoom,roomView};
 })();
 </script>
@@ -6906,6 +7114,7 @@ function apply(g){
     const w=g.world&&g.world.t[p.school];
     if(w){const tag=p.school.replace(/[^a-z0-9]/gi,'').toLowerCase();p.roster=w.r.map(([name,pos,cls,ovr,num,ht,fic],j)=>({id:`${tag}w${g.world.v}-${j+1}`,name,pos,cls,ovr,num,ht,injured:false,fic:!!fic}));p.strength=w.s;}
     else{const e=eraRoster(g,p.school);if(e){p.roster=e;p.strength=rate(e);}else{p.roster=JSON.parse(JSON.stringify(PR[i].roster));p.strength=PR[i].strength;}}
+    const hc=g.co&&g.co.hc[p.school];if(hc&&hc.e)p.strength=Math.round((p.strength+hc.e)*10)/10;
     p.conference=eraConf(g,p.school,PR[i].conference);
     p.prestige=(g.world&&g.world.p&&g.world.p[p.school])||PR[i].prestige;
   });
@@ -6915,6 +7124,8 @@ const NEXT={FR:'SO',SO:'JR',JR:'SR'};
 /* call before Core.rollover: builds next season's world from this one */
 function roll(g){
   apply(g);
+  if(typeof Front!=='undefined')Front.settle(g);
+  const gone=(g.co&&g.co.left)||{};
   const t={},yr=Core.yb()+g.season,v=(g.world?g.world.v:0)+1;
   const signed={};
   for(const q of g.prospects||[]){
@@ -6929,7 +7140,7 @@ function roll(g){
     const rnd=()=>{s=(Math.imul(1664525,s)+1013904223)>>>0;return s/4294967296;};
     const r=[];
     for(const x of p.roster){
-      if(x.cls==='SR'||!NEXT[x.cls])continue;
+      if(x.cls==='SR'||!NEXT[x.cls]||(gone[p.school]||[]).includes(x.name))continue;
       const grow=x.cls==='FR'?2+rnd()*3.5:x.cls==='SO'?1+rnd()*2.5:rnd()*2;
       r.push([x.name,x.pos,NEXT[x.cls],Math.round(clamp(x.ovr+grow*(x.ovr>=90?.4:1),40,98)),x.num||'',x.ht||'',x.fic?1:0]);
     }
@@ -6945,6 +7156,7 @@ function roll(g){
     t[p.school]={s:rate(r.map(x=>({ovr:x[3]}))),r};
   });
   g.world={v,t,...(g.world&&g.world.p?{p:g.world.p}:{})};applied='';
+  if(typeof Front!=='undefined')Front.cleared(g);
   apply(g);
   return {made,real};
 }
@@ -7185,7 +7397,7 @@ function seasonEnd(g){
   const c=x.contract;c.left=Math.max(0,c.left-1);
   let deal='';
   if(c.left===0){
-    if(sec.v>=45){c.years=4;c.left=4;c.base=Math.round(c.base*1.12/5000)*5000;c.bonus=Math.round(c.base*.25/1000)*1000;deal=`Extended four years at ${Core.money(c.base)}.`;}
+    if(sec.v>=56){c.years=4;c.left=4;c.base=Math.round(c.base*1.12/5000)*5000;c.bonus=Math.round(c.base*.25/1000)*1000;deal=`Extended four years at ${Core.money(c.base)}.`;}
     else{c.years=1;c.left=1;deal='A one-year deal: prove it.';}
     Core.log(g,`Contract: ${deal}`);
   }
@@ -7261,11 +7473,12 @@ function asstSeasonEnd(g){
 function asstLegacy(g){const a=g.asst||g.asstLegacy;if(!a)return 0;return Math.round((a.hist||[]).reduce((s,h)=>s+Math.max(0,h.focus)*3+4,0)+Math.max(0,a.rating-45));}
 function asstJobs(g){
   const a=g.asst;if(!a)return [];
-  const r=a.rating+asstScore(g).total*.6+2;if(r<66)return [];
+  const r=a.rating+asstScore(g).total*.6+2;if(r<66&&!(r>=56&&Front.openings(g).some(o=>o.school===g.school)))return [];
   const top=r>=86?3:r>=76?2:1,n=1+(r>=76)+(r>=86);
-  const up=progs().map((x,i)=>({school:x.school,index:i,prestige:x.prestige||3,conference:x.conference,mid:x.mid})).filter(x=>x.school!==g.school&&x.prestige<=top);
-  const out=[];
-  for(let i=0;i<n&&up.length;i++){const o=up.splice(Math.floor(R(g)*up.length),1)[0];o.base=Math.round((90000+o.prestige*45000)/5000)*5000;o.bonus=Math.round(o.base*.2/1000)*1000;o.years=4;o.hc=true;out.push(o);}
+  const out=[],own=Front.openings(g).find(o=>o.school===g.school);
+  const terms=o=>{o.base=Math.round((90000+o.prestige*45000)/5000)*5000;o.bonus=Math.round(o.base*.2/1000)*1000;o.years=4;o.hc=true;return o;};
+  if(own)out.push(terms({school:g.school,index:progs().indexOf(prog(g.school)),prestige:g.prestige||3,conference:g.conference,own:true}));
+  if(r>=66)for(const o of Front.jobsIn(g,1,top,n))out.push(terms(o));
   return out;
 }
 /* ---------------- each week ---------------- */
@@ -7385,6 +7598,547 @@ return {DIFF,CTRL,TV,ALLOC0,ALLOC_NOTE,ROUNDS,ensure,D,setDiff,setCtrl,rivalsOf,
 })();
 </script>
 
+<!-- art.js -->
+<script>
+/* art.js — every picture in the game, drawn in code: crests, the arena,
+ * invented coaches' portraits, and faceless player busts. No real logos and
+ * no likenesses: a real player is only ever a jersey and a number. */
+const Art=(()=>{
+'use strict';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const hs=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0;};
+let uid=0;
+/* ---- crests: four shields, a stripe, and the monogram ---- */
+const SHAPE=['M6 5H58V38C58 52 46 60 32 67C18 60 6 52 6 38Z','M32 3 59 11V37C59 52 47 61 32 68C17 61 5 52 5 37V11Z','M7 8C16 8 25 6 32 2C39 6 48 8 57 8V36C57 53 45 62 32 68C19 62 7 53 7 36Z','M9 5H55L60 21 52 53 32 68 12 53 4 21Z'];
+const STRIPE=[c=>`<path d="M-4 44 68 20V32L-4 56Z" fill="${c}" opacity=".26"/>`,c=>`<path d="M0 0H64V15H0Z" fill="${c}" opacity=".3"/>`,c=>`<path d="M26 0H38V70H26Z" fill="${c}" opacity=".2"/>`,c=>`<path d="M-2 54 32 38 66 54V66L32 50-2 66Z" fill="${c}" opacity=".3"/>`];
+function crest(name,mono,c1,c2){
+  const h=hs(name),d=SHAPE[h%4],k='k'+(++uid),n=mono.length;
+  return `<svg viewBox="0 0 64 70" aria-hidden="true"><defs><clipPath id="${k}"><path d="${d}"/></clipPath><linearGradient id="${k}g" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient></defs>
+    <path d="${d}" fill="${c1}"/><g clip-path="url(#${k})">${STRIPE[(h>>>4)%4](c2)}<rect width="64" height="70" fill="url(#${k}g)"/></g>
+    <path d="${d}" fill="none" stroke="${c2}" stroke-width="3.2" stroke-linejoin="round"/>
+    <text x="32" y="${n>2?42:44}" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="${n>2?23:n>1?30:36}" fill="${c2}" stroke="${c1}" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${esc(mono)}</text></svg>`;
+}
+/* ---- the arena: rafters, crowd, ribbon board, floor ---- */
+function arena(c1,c2,label,cls){
+  const k='a'+(++uid);
+  const crowd=(y,h,o)=>`<path d="M0 ${y}Q600 ${y+46} 1200 ${y}V${y+h}Q600 ${y+h+46} 0 ${y+h}Z" fill="url(#${k}c)" opacity="${o}"/>`;
+  const beam=(x,t,w,o)=>`<path d="M${x-7} 0H${x+7}L${t+w} 520H${t-w}Z" fill="url(#${k}b)" opacity="${o}"/>`;
+  const lab=esc(String(label||'').toUpperCase());
+  return `<svg class="arena ${cls||''}" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs>
+    <linearGradient id="${k}s" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#05070b"/><stop offset=".55" stop-color="${c1}" stop-opacity=".75"/><stop offset="1" stop-color="#090c12"/></linearGradient>
+    <linearGradient id="${k}b" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="${k}f" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8a6236"/><stop offset="1" stop-color="#c99a5b"/></linearGradient>
+    <radialGradient id="${k}l" cx=".5" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></radialGradient>
+    <pattern id="${k}c" width="46" height="26" patternUnits="userSpaceOnUse"><rect width="46" height="26" fill="#0a0d14"/>${[[5,7,c2,.55],[16,6,'#b9c2ce',.3],[28,8,c1,1],[39,6,c2,.35],[10,19,c1,1],[22,20,c2,.5],[34,19,'#b9c2ce',.24],[45,20,c1,.9]].map(([x,y,c,o])=>`<circle cx="${x}" cy="${y}" r="3.4" fill="${c}" opacity="${o}"/><path d="M${x-5} ${y+9}a5 5 0 0 1 10 0Z" fill="${c}" opacity="${o*.75}"/>`).join('')}</pattern>
+    <clipPath id="${k}p"><path d="M210 322H990L1290 520H-90Z"/></clipPath></defs>
+    <rect width="1200" height="520" fill="#05070b"/><rect width="1200" height="520" fill="url(#${k}s)"/>
+    <path d="M0 34H1200M0 58H1200M120 0V72M360 0V72M600 0V72M840 0V72M1080 0V72M120 34 240 58 360 34 480 58 600 34 720 58 840 34 960 58 1080 34" stroke="#fff" stroke-opacity=".1" stroke-width="3" fill="none"/>
+    ${crowd(96,74,.62)}${crowd(196,82,.95)}
+    <path d="M0 172Q600 218 1200 172V194Q600 240 0 194Z" fill="${c1}"/><path d="M0 172Q600 218 1200 172" fill="none" stroke="${c2}" stroke-width="3"/>
+    ${lab?`<path id="${k}r" d="M0 190Q600 236 1200 190" fill="none"/><text font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="17" letter-spacing="3" fill="${c2}"><textPath href="#${k}r" startOffset="1%">${Array(9).fill(lab).join('   ·   ')}</textPath></text>`:''}
+    <path d="M210 322H990L1290 520H-90Z" fill="url(#${k}f)"/>
+    <g clip-path="url(#${k}p)"><g stroke="#000" stroke-opacity=".12" stroke-width="2">${[-5,-4,-3,-2,-1,0,1,2,3,4,5].map(i=>`<path d="M${600+i*78} 322 ${600+i*138} 520"/>`).join('')}</g>
+      <path d="M210 322H372L236 520H-90Z" fill="${c1}" opacity=".55"/><path d="M990 322H828L964 520H1290Z" fill="${c1}" opacity=".55"/>
+      <g fill="none" stroke="#fff" stroke-opacity=".72" stroke-width="4"><path d="M226 330H974L1254 516H-54Z"/><path d="M600 330V516"/><ellipse cx="600" cy="414" rx="118" ry="40"/><path d="M190 353Q470 410 38 455"/><path d="M1010 353Q730 410 1162 455"/></g>
+      <ellipse cx="600" cy="414" rx="112" ry="36" fill="${c1}"/><rect y="322" width="1200" height="198" fill="url(#${k}l)"/></g>
+    <g stroke="#cfd6e0" stroke-width="5" fill="none" stroke-linecap="round"><path d="M150 404V282L196 268"/><path d="M1050 404V282L1004 268"/></g>
+    <g fill="#fff" fill-opacity=".16" stroke="#fff" stroke-opacity=".75" stroke-width="3"><path d="M192 226 208 232V286L192 292Z"/><path d="M1008 226 992 232V286L1008 292Z"/></g>
+    <g fill="none" stroke="#ff8a3a" stroke-width="4"><ellipse cx="222" cy="281" rx="13" ry="4"/><ellipse cx="978" cy="281" rx="13" ry="4"/></g>
+    <g style="mix-blend-mode:screen">${beam(180,60,120,.32)}${beam(400,360,120,.38)}${beam(600,600,150,.42)}${beam(800,840,120,.38)}${beam(1020,1140,120,.32)}</g>
+    <g fill="#fff">${[180,400,600,800,1020].map(x=>`<ellipse cx="${x}" cy="4" rx="17" ry="6"/>`).join('')}</g></svg>`;
+}
+/* ---- invented coaches and directors ---- */
+const SKIN=['#5b3a26','#7a4e33','#9b6a47','#c08a63','#dcab84','#efc9a8'],HAIR=['#17120f','#2b1d14','#4a2f1d','#7a4a24','#a9713a','#3a1a14'];
+function face(name,c1,c2,age){
+  const h=hs(name),k='f'+(++uid),sk=SKIN[h%6],old=(age||0)>=56,hr=old&&(h>>>9)%3?'#a9acb2':HAIR[(h>>>3)%(h%6<3?3:6)],st=(h>>>6)%6,gl=(h>>>12)%4===0,ear=(h>>>14)%2;
+  const back=[`<path d="M27 44C24 18 72 18 69 44L73 76H23Z" fill="${hr}"/>`,`<path d="M27 46C23 18 73 18 69 46L70 60Q48 66 26 60Z" fill="${hr}"/>`,`<circle cx="48" cy="15" r="9" fill="${hr}"/>`,`<g fill="${hr}"><circle cx="32" cy="32" r="12"/><circle cx="64" cy="32" r="12"/><circle cx="48" cy="24" r="14"/><circle cx="28" cy="45" r="9"/><circle cx="68" cy="45" r="9"/></g>`,`<path d="M62 24C82 28 80 56 72 74 68 60 70 44 60 34Z" fill="${hr}"/>`,`<g stroke="${hr}" stroke-width="5" stroke-linecap="round" fill="none"><path d="M30 34C25 50 26 64 24 78"/><path d="M36 28C31 50 31 66 31 80"/><path d="M66 34C71 50 70 64 72 78"/><path d="M60 28C65 50 65 66 65 80"/></g>`][st];
+  const front=[`<path d="M30 43C28 22 68 20 66 43 60 38 58 33 55 30 48 37 38 38 30 43Z" fill="${hr}"/>`,`<path d="M30 45C27 21 69 21 66 45 63 36 60 32 40 32 34 35 32 39 30 45Z" fill="${hr}"/>`,`<path d="M30 42C29 22 67 22 66 42 60 31 36 31 30 42Z" fill="${hr}"/>`,`<path d="M31 40C32 24 64 24 65 40 56 31 40 31 31 40Z" fill="${hr}"/>`,`<path d="M30 43C28 21 68 21 66 42 62 32 50 30 44 30 38 33 33 36 30 43Z" fill="${hr}"/>`,`<path d="M30 41C29 22 67 22 66 41 60 32 36 32 30 41Z" fill="${hr}"/>`][st];
+  return `<svg class="face" viewBox="0 0 96 96" aria-hidden="true"><defs><linearGradient id="${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c2}" stop-opacity=".5"/><stop offset="1" stop-color="${c1}"/></linearGradient><clipPath id="${k}c"><rect width="96" height="96" rx="16"/></clipPath></defs><g clip-path="url(#${k}c)"><rect width="96" height="96" fill="${c1}"/><rect width="96" height="96" fill="url(#${k})"/>
+    ${back}<path d="M40 58H56V74H40Z" fill="${sk}"/><path d="M40 62Q48 70 56 62V67Q48 74 40 67Z" fill="#000" opacity=".16"/>
+    <path d="M8 98C10 78 28 73 39 71L48 82 57 71C68 73 86 78 88 98Z" fill="#161b26"/><path d="M39 71 48 82 57 71 53 69 48 74 43 69Z" fill="#eef1f5"/><path d="M39 71 34 78 44 96H48V82Z" fill="#232b3a"/><path d="M57 71 62 78 52 96H48V82Z" fill="#232b3a"/><circle cx="66" cy="84" r="2.6" fill="${c2}"/>
+    <ellipse cx="48" cy="45" rx="17.5" ry="21" fill="${sk}"/><g fill="${sk}"><circle cx="30.5" cy="47" r="3.6"/><circle cx="65.5" cy="47" r="3.6"/></g>${ear?`<circle cx="30.5" cy="52" r="1.5" fill="${c2}"/><circle cx="65.5" cy="52" r="1.5" fill="${c2}"/>`:''}
+    ${front}<g fill="#14100e"><ellipse cx="41" cy="46" rx="2.1" ry="2.5"/><ellipse cx="55" cy="46" rx="2.1" ry="2.5"/></g><path d="M37 41Q41 38.6 45 40.6M51 40.6Q55 38.6 59 41" stroke="${old&&hr==='#a9acb2'?'#7b7f86':hr}" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M48 47V53Q48 54.6 46 54.4" stroke="#000" stroke-opacity=".22" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M42 58.5Q48 ${(h>>>16)%2?63:61.5} 54 58.5" stroke="#5a1f1c" stroke-width="2" fill="none" stroke-linecap="round"/>
+    ${gl?'<g fill="none" stroke="#1b2230" stroke-width="1.8"><rect x="35" y="41.5" width="11.5" height="9" rx="3.5"/><rect x="49.5" y="41.5" width="11.5" height="9" rx="3.5"/><path d="M46.5 45H49.5"/></g>':''}</g></svg>`;
+}
+/* ---- a player: jersey, number, no face ---- */
+function bust(num,c1,c2,seed){
+  const h=hs(seed||num),t=String(num??''),st=h%3,k='b'+(++uid);
+  const hair=[`<path d="M33 30C31 10 63 10 61 30L63 40H31Z" fill="url(#${k})"/>`,`<circle cx="47" cy="7" r="7" fill="url(#${k})"/>`,`<path d="M58 16C74 22 72 42 66 52 64 40 64 30 56 24Z" fill="url(#${k})"/>`][st];
+  return `<svg class="bust" viewBox="0 0 94 88" aria-hidden="true"><defs><linearGradient id="${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b5669"/><stop offset="1" stop-color="#1c2330"/></linearGradient><linearGradient id="${k}j" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".6" stop-color="#000" stop-opacity=".22"/></linearGradient></defs>
+    ${hair}<path d="M40 36H54V52H40Z" fill="#323c4d"/><ellipse cx="47" cy="27" rx="13" ry="16" fill="url(#${k})"/><path d="M6 90C6 62 22 55 34 51L47 58 60 51C72 55 88 62 88 90Z" fill="#323c4d"/>
+    <path d="M21 90V60L32 50C35 62 59 62 62 50L73 60V90Z" fill="${c1}"/><path d="M21 90V60L32 50C35 62 59 62 62 50L73 60V90Z" fill="url(#${k}j)"/><path d="M32 50C35 62 59 62 62 50" fill="none" stroke="${c2}" stroke-width="3"/><path d="M21.500 61V90M72.500 61V90" stroke="${c2}" stroke-width="2.4"/>
+    <text x="47" y="84" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="800" font-size="23" fill="${c2}">${esc(t)}</text></svg>`;
+}
+return {crest,arena,face,bust};
+})();
+</script>
+<!-- front.js -->
+<script>
+/* front.js — the people above and beside you: a named head coach at every
+ * program, the athletic director you answer to, and the coaching carousel.
+ * One hire opens the next job, so moves come in chains, and your own
+ * assistants are in the same market. Every coach and director is invented. */
+const Front=(()=>{
+'use strict';
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const R=g=>Coach.rand(g);
+const hs=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0;};
+const progs=()=>DATA.programs||[];
+const prog=n=>progs().find(p=>p.school===n);
+const pres=(g,n)=>n===g.school?(g.prestige||3):((prog(n)||{}).prestige||3);
+const P=g=>Prog.ensure(g);
+const isHC=g=>g.career!=='asst';
+const pick=(g,a)=>a[Math.floor(R(g)*a.length)];
+const last=n=>String(n||'').split(' ').slice(-1)[0];
+const FN='Adrienne Beth Carmen Denise Elaine Faye Gwen Helena Iris Janelle Katrina Lorraine Marisol Nadine Odessa Patrice Rochelle Stacy Teresa Valerie Wendy Yvonne Bianca Colette Daphne Estelle Felicia Greta Hannah Ingrid Josephine Kendra Lydia Miriam Noelle Ophelia Priscilla Regina Sylvia Thelma'.split(' ');
+const LN='Abernathy Bellamy Castellanos Dworkin Eastman Fontenot Garrity Hargrove Ingram Jessup Kilbourne Lattimore Maddox Nakagawa Ogunleye Pemberton Quintero Rutledge Sandoval Tillery Underhill Vandermeer Winslow Yarbrough Zielinski Ambrose Broussard Crenshaw Delacruz Ellsworth Fairbanks Gallardo Hightower Kessinger Loomis Norwood Oyelaran Prescott Rosario Stavros Thackeray Whitlock Arceneaux Birdsong Colquitt Drummond Escobedo Farnsworth'.split(' ');
+const nameOf=seed=>`${FN[hs(seed+'|f')%FN.length]} ${LN[hs(seed+'|l')%LN.length]}`;
+/* what a program at this level normally hires */
+const baseOf=p=>54+p*6;
+const money=n=>Core.money(n);
+const say=(g,t)=>Core.log(g,t);
+
+/* ================= the league's coaches ================= */
+function ensure(g){
+  let c=g.co;
+  if(!c){
+    c=g.co={v:1,hc:{},up:[],tree:[],log:[],open:[],season:g.season,stage:0,left:{},n:0};
+    const used=new Set();
+    for(const p of progs()){
+      if(p.school===g.school)continue;
+      const s=`${p.school}|${g.worldSeed||0}|hc`;let i=0,n=nameOf(s);while(used.has(n)&&i<20)n=nameOf(s+i++);used.add(n);
+      c.hc[p.school]={n,a:37+hs(s+'a')%30,r:Math.round(clamp(baseOf(p.prestige||3)+hs(s+'r')%15-7,50,95)),y:1+hs(s+'y')%12,e:0};
+    }
+    for(let i=0;i<26;i++){const p=progs()[hs('up'+i+(g.worldSeed||0))%progs().length];if(p.school!==g.school)c.up.push(riser(g,p.school,`up${i}`));}
+  }
+  if(!isHC(g)&&g.asst&&!c.hc[g.school]&&!c.open.some(o=>o.school===g.school&&!o.by))c.hc[g.school]={n:g.asst.hc,a:44+hs(g.asst.hc)%18,r:baseOf(g.prestige||3),y:1+hs(g.school)%6,e:0};
+  if(isHC(g)&&c.hc[g.school])delete c.hc[g.school];
+  if(c.season!==g.season){c.season=g.season;c.stage=0;c.open=[];}
+  return c;
+}
+function riser(g,school,seed){
+  const s=`${school}|${g.season}|${seed}|${g.worldSeed||0}`,p=pres(g,school);
+  return {n:nameOf(s),s:school,role:['rec','off','def'][hs(s+'o')%3],r:Math.round(clamp(baseOf(p)-6+hs(s+'q')%14,52,90)),a:30+hs(s+'g')%16};
+}
+/* record against what the talent said */
+function heatOf(g,row,h){
+  if(!row||row.w+row.l<1)return 40;
+  const exp=clamp((row.rating-62)/28,.25,.92),wp=row.w/(row.w+row.l);
+  return Math.round(clamp(46+(exp-wp)*125*Math.min(1,(row.w+row.l)/9)+(h.y>=5?4:0)-(h.y<=1?14:0),0,99));
+}
+function seats(g){
+  const c=ensure(g);
+  return Prog.resume(g).filter(r=>!r.us&&c.hc[r.name]&&c.hc[r.name].y>0&&r.w+r.l>0).map(r=>{const h=c.hc[r.name];return {school:r.name,name:h.n,years:h.y,record:`${r.w}-${r.l}`,heat:heatOf(g,r,h),mine:!!h.t,prestige:pres(g,r.name)};}).sort((a,b)=>b.heat-a.heat);
+}
+const note=(g,x)=>{const c=ensure(g);c.log.unshift({season:g.season,week:g.week,...x});c.log=c.log.slice(0,70);};
+function vacate(g,school,why,chain){
+  const c=g.co,h=c.hc[school];if(!h||c.open.some(o=>o.school===school&&!o.by))return null;
+  const o={id:'o'+(++c.n)+'s'+g.season,school,p:pres(g,school),why,who:h.n,r:h.r,a:h.a,t:h.t||0,chain:chain||('c'+c.n),step:chain?c.open.filter(x=>x.chain===chain).length:0,by:null,hold:''};
+  c.open.push(o);
+  if(h.t){const t=c.tree.find(x=>x.name===h.n&&x.on);if(t&&why!=='hired'){t.on=0;t.end=why==='retired'?'Retired':'Let go';}}
+  /* a fired coach goes back on the market */
+  if(why==='fired'&&h.a<62)c.up.push({n:h.n,s:'',role:['off','def','rec'][hs(h.n)%3],r:Math.round(clamp(h.r-3,54,90)),a:h.a,ex:school,t:h.t||0});
+  delete c.hc[school];
+  const txt={fired:`${school} fires ${h.n}.`,retired:`${h.n} retires after ${h.y} season${h.y===1?'':'s'} at ${school}.`,hired:`${school} is looking for a coach.`,pro:`${h.n} leaves ${school} for a professional job.`}[why];
+  note(g,{k:why,school,name:h.n,text:txt,chain:o.chain});
+  return o;
+}
+/* sit somebody in the chair */
+function seat(g,o,x,quiet){
+  const c=g.co;
+  o.by=x.n;o.from=x.s||'';o.fromRole=x.hc?'Head coach':x.mine?'Your assistant':x.ex?`Former ${x.ex} coach`:x.role?Prog.ROLES[x.role]:'Assistant';o.mine=x.mine?1:0;o.hold='';
+  const e=clamp((x.r-baseOf(o.p))*.13-.6,-2.5,2.5);
+  c.hc[o.school]={n:x.n,a:x.a||42,r:Math.round(x.r),y:0,e:0,e2:Math.round(e*10)/10,...(x.mine||x.t?{t:1}:{})};
+  c.up=c.up.filter(u=>u.n!==x.n);
+  /* a new coach, and now and then a player who came for the old one */
+  if(!quiet&&R(g)<.4)follow(g,o.school,o.who);
+  const from=x.mine?`from ${x.us||g.school}`:x.s?`from ${x.s}`:x.ex?`, who was let go at ${x.ex},`:'';
+  const text=(x.s===o.school||x.us===o.school)?`${o.school} promotes ${x.n} to head coach.`:x.hc?`${o.school} hires ${x.n} away from ${x.s}.`:x.ex?`${o.school} hires ${x.n}, last at ${x.ex}.`:`${o.school} hires ${x.n} ${from}. It is her first head job.`;
+  note(g,{k:'hire',school:o.school,name:x.n,from:x.s||x.ex||'',hc:x.hc?1:0,mine:x.mine||x.t?1:0,text,chain:o.chain});
+  if(!quiet&&(o.p>=4||x.mine||x.t))say(g,text);
+  if(x.mine||x.t){const t=c.tree.find(q=>q.name===x.n);
+    if(t){if(!t.on)t.stops=(t.stops||[]).concat(t.school);else if(t.school!==o.school)t.stops=(t.stops||[]).concat(t.school);t.school=o.school;t.on=1;t.end='';}
+    else c.tree.push({name:x.n,school:o.school,since:Core.seasonYear(g)+1,on:1,w:0,l:0,titles:0,job:'Head coach',roots:g.school});}
+  return o;
+}
+/* a player whose coach is gone looks at the portal */
+function follow(g,school,who){
+  if((g.portal||[]).length>14||g.week<24)return;
+  const c=g.co,p=prog(school);if(!p)return;
+  const reach=62+(g.prestige||3)*5,q=(p.roster||[]).filter(x=>x.cls!=='SR'&&x.ovr<=reach+6&&x.ovr>=66).sort((a,b)=>b.ovr-a.ovr)[Math.floor(R(g)*3)];
+  if(!q||(c.left[school]||[]).includes(q.name)||(g.portal||[]).some(x=>x.name===q.name))return;
+  (c.left[school]=c.left[school]||[]).push(q.name);
+  g.portal.push({id:`cc${g.season}-${++c.n}`,name:q.name,pos:q.pos,cls:q.cls,ovr:q.ovr,ht:q.ht,fic:q.fic,competing:school,from:school,coachLeft:who,committed:false,signedElsewhere:false,offered:false,history:[],trustDebt:0,status:'In portal'});
+  Core.normalize(g);Coach.ensure(g);
+  note(g,{k:'portal',school,name:q.name,text:`${q.name} enters the portal after the coaching change at ${school}.`});
+}
+/* everybody who could take this job */
+function market(g,o){
+  const c=g.co,rows=Prog.resume(g),row={};rows.forEach(r=>{row[r.name]=r;});
+  const need=baseOf(o.p),out=[];
+  if(o.p>=2)for(const [s,h] of Object.entries(c.hc)){
+    const p=pres(g,s);if(s===g.school||s===o.school||p>=o.p||p<o.p-2||h.y<2||h.a>60)continue;
+    const heat=heatOf(g,row[s],h);if(heat>46||h.r<need-5)continue;
+    out.push({n:h.n,s,r:h.r+.5,a:h.a,hc:1,t:h.t||0,sc:h.r+(46-heat)*.3+R(g)*9});
+  }
+  for(const u of c.up){if(u.ex===o.school||u.r<need-11)continue;out.push({...u,sc:u.r+(o.p<=2?9:o.p===3?2:-6)+(u.ex?1:0)+R(g)*11});}
+  return out.sort((a,b)=>b.sc-a.sc);
+}
+function fill(g,o,noChain){
+  const m=market(g,o).filter(x=>!noChain||!x.hc);
+  let x=m[0];
+  if(!x){x=riser(g,o.school,'in'+o.id);x.r=Math.max(x.r,baseOf(o.p)-8);}
+  if(x.hc){const h=g.co.hc[x.s];seat(g,o,x);if(h)vacate(g,x.s,'hired',o.chain);}
+  else seat(g,o,x);
+}
+/* staff rooms turn over too */
+function shuffle(g){
+  const c=g.co;let n=0;
+  for(const u of c.up){if(u.ex&&!u.s&&R(g)<.35){const s=pick(g,progs().filter(p=>p.school!==g.school)).school;u.s=s;note(g,{k:'move',school:s,name:u.n,text:`${u.n}, the former ${u.ex} coach, joins the ${s} staff as ${Prog.ROLES[u.role].toLowerCase()}.`});n++;continue;}
+    if(u.s&&u.r>=70&&R(g)<.1&&n<5){const p0=pres(g,u.s),up=progs().filter(p=>(p.prestige||3)>p0&&p.school!==g.school);if(!up.length)continue;const t=pick(g,up).school;note(g,{k:'move',school:t,name:u.n,text:`${u.n} leaves ${u.s} to be ${Prog.ROLES[u.role].toLowerCase()} at ${t}.`});u.s=t;u.r=Math.min(90,u.r+1);n++;}}
+}
+/* call once a week, before the staff carousel */
+function week(g){
+  const c=ensure(g);
+  if((g.week===16||g.week===19)&&c.mid!==g.season*100+g.week){
+    c.mid=g.season*100+g.week;
+    const h=seats(g).find(x=>x.heat>=88&&x.years>=2&&!(!isHC(g)&&x.school===g.school));
+    if(h&&R(g)<.75){const o=vacate(g,h.school,'fired');if(o){o.interim=1;say(g,`${h.school} fires ${h.name} at ${h.record}. An interim finishes the season.`);}}
+  }
+  if(g.week>=24&&c.stage<1){c.stage=1;opening(g);}
+  if(g.week>=25&&c.stage<2){c.stage=2;shuffle(g);}
+  if(g.week>=26&&c.stage<3){c.stage=3;round(g,1);}
+  if(g.week>=27&&c.stage<4){c.stage=4;round(g,2);round(g,3);}
+}
+function opening(g){
+  const c=g.co,rows={};Prog.resume(g).forEach(r=>{rows[r.name]=r;});
+  let n=0;
+  for(const [s,h] of Object.entries(c.hc)){
+    if(s===g.school&&!isHC(g)){
+      const heat=heatOf(g,{...rows[s],us:0},h);
+      if(heat>=60&&h.y>=2){vacate(g,s,'fired');say(g,`${s} fires ${h.n}. Your boss is gone, and the chair is open.`);}
+      else if(h.a>=63&&R(g)<.4||heat<=22&&R(g)<.35){const pro=h.a<63;vacate(g,s,pro?'pro':'retired');say(g,pro?`${h.n} leaves ${s} for a professional job. The chair is open.`:`${h.n} retires. The ${s} job is open.`);}
+      continue;
+    }
+    const heat=heatOf(g,rows[s],h);
+    if(h.a>=64&&R(g)<.3){vacate(g,s,'retired');n++;}
+    else if(h.y>=2&&heat>=72&&R(g)<clamp((heat-66)/45,.1,.75)&&n<14){vacate(g,s,'fired');n++;}
+    else if(pres(g,s)>=4&&heat<=20&&R(g)<.05){vacate(g,s,'pro');n++;}
+  }
+  const o=c.open.filter(x=>!x.by);
+  if(o.length)say(g,`The carousel is moving: ${o.length} head coaching jobs are open, led by ${o.slice().sort((a,b)=>b.p-a.p).slice(0,2).map(x=>x.school).join(' and ')}.`);
+}
+/* the best jobs go first, and each one can open another */
+function round(g,k){
+  const c=g.co,open=()=>c.open.filter(o=>!o.by&&!o.hold).sort((a,b)=>b.p-a.p);
+  if(k===3){for(const o of c.open)if(o.hold)o.hold='';let i=0;while(open().length&&i++<60)fill(g,open()[0],true);return;}
+  const n=Math.ceil(open().length*(k===1?.6:1));
+  for(const o of open().slice(0,n))fill(g,o,false);
+}
+const openings=g=>ensure(g).open.filter(o=>!o.by);
+/* real openings in a prestige range; if there are none, one appears */
+function jobsIn(g,lo,hi,n,tag){
+  const c=ensure(g),free=()=>c.open.filter(o=>!o.by&&!o.hold&&o.school!==g.school&&o.p>=lo&&o.p<=hi);
+  let i=0;
+  while(free().length<n&&i++<12){const pool=Object.keys(c.hc).filter(s=>s!==g.school&&pres(g,s)>=lo&&pres(g,s)<=hi&&!c.open.some(o=>o.school===s));if(!pool.length)break;const s=pick(g,pool);vacate(g,s,c.hc[s].a>=58?'retired':'pro');}
+  const got=[],f=free();while(got.length<n&&f.length)got.push(f.splice(Math.floor(R(g)*f.length),1)[0]);
+  return got.map(o=>{o.hold=tag||'you';const p=prog(o.school);return {school:o.school,index:progs().indexOf(p),prestige:o.p,conference:p.conference,open:o.id,why:o.why,who:o.who};});
+}
+const release=(g,id)=>{const o=ensure(g).open.find(x=>x.id===id);if(o&&!o.by)o.hold='';};
+
+/* ================= your own staff in the market ================= */
+const ready=a=>a.rating+(a.assoc?4:0)+Math.min(3,a.yrs||0);
+function staffOffers(g,wp){
+  const pg=g.pg,c=ensure(g),ev=[],loyal=!!(pg.me.skills&&pg.me.skills.loyalty);
+  for(const a of pg.assts){
+    if(/interim/.test(a.name))continue;
+    const r=ready(a),max=r>=88?4:r>=81?3:r>=73?2:r>=68?1:0;
+    const hcP=clamp((r-64)*.02+a.amb*.03+(wp-.5)*.45-(loyal?.12:0),0,.62);
+    if(max&&R(g)<hcP){
+      let o=c.open.filter(x=>!x.by&&!x.hold&&x.school!==g.school&&x.p<=max).sort((x,y)=>y.p-x.p)[0];
+      if(!o&&R(g)<.6){const j=jobsIn(g,1,max,1,a.id)[0];o=j&&c.open.find(x=>x.id===j.open);}
+      if(o){o.hold=a.id;ev.push({id:a.id,suitor:o.school,open:o.id,p:o.p,job:'head coach',hc:1,raise:Math.round(a.salary*(.45+R(g)*.2)/500)*500,status:'open'});continue;}
+    }
+    const ch=clamp(.05+(a.rating-70)*.01+a.amb*.03+(wp-.5)*.25-(loyal?.2:0)-(a.assoc?.12:0),.02,.45);
+    if(R(g)<ch){const up=progs().filter(x=>x.school!==g.school&&(x.prestige||3)>=(g.prestige||3));const s=pick(g,up.length?up:progs().filter(x=>x.school!==g.school));
+      ev.push({id:a.id,suitor:s.school,p:s.prestige||3,job:a.rating>=76?'associate head coach':Prog.ROLES[a.role].toLowerCase(),raise:Math.round(a.salary*(.25+R(g)*.25)/500)*500,status:'open'});}
+  }
+  return ev;
+}
+/* a raise nearly always answers a sideways move; a head job is another matter */
+const stayChance=(a,e)=>e.hc?clamp(.3+Math.min(3,a.yrs||0)*.07+(a.assoc?.12:0)-a.amb*.05-(e.p>=3?.1:0),.05,.6):1;
+/* she is leaving, with your blessing or without it */
+function depart(g,a,e,blessed){
+  const c=ensure(g),x=g.lx;
+  if(e.hc){
+    const o=c.open.find(q=>q.id===e.open);
+    if(o&&!o.by)seat(g,o,{n:a.name.replace(' (interim)',''),r:ready(a),a:a.age||38,mine:1,role:a.role,us:g.school,s:g.school});
+    if(x){x.pts+=blessed?20:10;x.tree.push({name:a.name,job:'head coach',school:e.suitor,season:g.season});}
+  }else{
+    if(x)x.tree.push({name:a.name,job:e.job,school:e.suitor,season:g.season});
+    c.up.push({n:a.name,s:e.suitor,role:a.role,r:a.rating+1,a:a.age||36,t:1});
+    note(g,{k:'move',school:e.suitor,name:a.name,mine:1,text:`${a.name} leaves ${g.school} to be ${e.job} at ${e.suitor}.`});
+  }
+}
+/* who is on the market for your open chairs */
+function candidates(g,mk){
+  const c=ensure(g),pool=[],roles=Object.keys(Prog.ROLES);
+  for(let i=0;i<6;i++){const a=mk(roles[i%3],58+(g.prestige||3)*3+R(g)*20-6);a.from='Coming up from a smaller staff';pool.push(a);}
+  const reach=66+(g.prestige||3)*4.5;
+  const names=c.up.filter(u=>u.r<=reach+6&&u.s!==g.school).sort((a,b)=>(b.t?30:0)+(b.ex?8:0)+b.r+R(g)*8-(a.t?30:0)-(a.ex?8:0)-a.r);
+  for(const u of names.slice(0,4)){const a=mk(u.role,u.r);a.name=u.n;a.age=u.a;a.from=u.t?`Worked for you before. ${u.s?`Now at ${u.s}.`:'Out of a job.'}`:u.ex?`Was the head coach at ${u.ex}.`:`${Prog.ROLES[u.role]} at ${u.s}.`;a.up=1;if(u.ex)a.wasHC=1;if(u.t)a.back=1;pool.push(a);}
+  return pool;
+}
+const hired=(g,a)=>{const c=ensure(g);if(a.up)c.up=c.up.filter(u=>u.n!==a.name);if(a.back){const t=c.tree.find(q=>q.name===a.name);if(t)t.end='Back on your staff';}note(g,{k:'move',school:g.school,name:a.name,mine:1,text:`${a.name} joins your staff as ${Prog.ROLES[a.role].toLowerCase()}.`});};
+const assocCost=a=>Math.round(a.salary*.2/500)*500;
+function promote(g,id){
+  const pg=P(g),a=pg.assts.find(x=>x.id===id);if(!a)throw Error('Not on staff.');
+  if(a.assoc)throw Error('She already has the title.');
+  if(pg.assts.some(x=>x.assoc))throw Error('One associate head coach at a time.');
+  const c=assocCost(a);if(g.budget<c)throw Error(`The title comes with ${money(c)}. The budget is short.`);
+  Core.tx(g,-c,`${a.name}: associate head coach`);a.salary+=c;a.assoc=1;a.amb=Math.max(1,a.amb-1);
+  note(g,{k:'move',school:g.school,name:a.name,mine:1,text:`${a.name} is promoted to associate head coach.`});say(g,`${a.name} is your associate head coach.`);
+  return `${a.name} is associate head coach. Sideways offers will bounce off her. Head jobs will notice.`;
+}
+/* swap two jobs on your staff; both lose a little until they settle in */
+function reassign(g,id,role){
+  const pg=P(g),a=pg.assts.find(x=>x.id===id),b=pg.assts.find(x=>x.role===role);
+  if(!a||!Prog.ROLES[role]||a.role===role)throw Error('Pick a different job for her.');
+  if(a.moved===g.season||b&&b.moved===g.season)throw Error('One move each per season.');
+  const was=a.role;a.role=role;a.moved=g.season;a.rating=Math.max(50,a.rating-2);if(b){b.role=was;b.moved=g.season;b.rating=Math.max(50,b.rating-2);}
+  say(g,`${a.name} moves to ${Prog.ROLES[role].toLowerCase()}${b?`, and ${b.name} takes ${Prog.ROLES[was].toLowerCase()}`:''}.`);
+  return `${a.name} runs ${role==='rec'?'recruiting':role==='off'?'the offense':'the defense'} now.`;
+}
+
+/* ================= season turns over ================= */
+function treeSeason(g){
+  const c=ensure(g),rows={};Prog.resume(g).forEach(r=>{rows[r.name]=r;});
+  const champ=g.tournaments&&g.tournaments.ncaa&&g.tournaments.ncaa.champion;
+  for(const t of c.tree){const h=c.hc[t.school];if(!t.on||!h||h.n!==t.name||h.y<1)continue;const r=rows[t.school];if(!r)continue;t.w+=r.w;t.l+=r.l;t.lastRec=`${r.w}-${r.l}`;
+    if(champ===t.school){t.titles+=1;if(g.lx)g.lx.pts+=40;say(g,`${t.name}, who sat on your bench, just won the national title at ${t.school}.`);}}
+}
+/* last thing before the new world is applied */
+function settle(g){
+  const c=ensure(g);if(c.settled===g.season)return;c.settled=g.season;treeSeason(g);
+  let i=0;for(const o of c.open)o.hold='';
+  while(openings(g).filter(o=>isHC(g)||o.school!==g.school).length&&i++<80)fill(g,openings(g).filter(o=>isHC(g)||o.school!==g.school)[0],true);
+  for(const p of progs())if(p.school!==g.school&&!c.hc[p.school]){const r=riser(g,p.school,'fill');c.hc[p.school]={n:r.n,a:r.a,r:r.r,y:0,e:0};}
+  for(const h of Object.values(c.hc)){h.y+=1;h.a+=1;h.e=h.e2!==undefined?h.e2:Math.abs(h.e)<.2?0:Math.round(h.e*.7*10)/10;delete h.e2;h.r=Math.round(clamp(h.r+(R(g)*3-1.4),48,96));}
+  for(const u of c.up){u.a+=1;u.r=Math.round(clamp(u.r+R(g)*3-.8,50,92));}
+  c.up=c.up.filter(u=>u.a<62&&!(u.ex&&!u.s&&R(g)<.3)).slice(-34);
+  while(c.up.length<26)c.up.push(riser(g,pick(g,progs()).school,'n'+(++c.n)));
+  c.up=c.up.filter(u=>u.s!==g.school);
+  newBoss(g);
+}
+const cleared=g=>{if(g.co)g.co.left={};};
+/* in assistant mode, somebody new may walk into the head coach's office */
+function newBoss(g){
+  const c=ensure(g);if(isHC(g)||!g.asst)return;
+  const o=c.open.find(x=>x.school===g.school&&!x.by);
+  if(!c.hc[g.school]){const r=riser(g,g.school,'boss'+(++c.n));if(o)seat(g,o,{...r,s:pick(g,progs().filter(p=>p.school!==g.school)).school},true);else c.hc[g.school]={n:r.n,a:42,r:r.r,y:0,e:0};}
+  const h=c.hc[g.school];if(h.n!==g.asst.hc){g.asst.hc=h.n;say(g,`${h.n} is the new head coach at ${g.school}. You stay on her staff.`);}
+}
+/* you are changing jobs: who takes your old chair, and who comes with you */
+function handoff(g,to,asst,how){
+  const c=ensure(g),pg=P(g),out={co:c,bring:null,heir:''};
+  const o=c.open.find(x=>x.school===to&&!x.by);if(o){o.by=g.manager;o.from=g.school;o.fromRole='You';o.you=1;o.hold='';}
+  if(!asst)delete c.hc[to];
+  if(isHC(g)){
+    const staff=pg.assts.filter(a=>!/interim/.test(a.name)).sort((a,b)=>ready(b)-ready(a)),pr=g.prestige||3;
+    const v={id:'o'+(++c.n)+'s'+g.season,school:g.school,p:pr,why:how==='Fired'?'fired':'left',who:g.manager,r:0,chain:'c'+c.n,step:0,by:null,hold:''};c.open.push(v);
+    const heir=staff[0]&&ready(staff[0])>=baseOf(pr)-4&&R(g)<(how==='Fired'?.25:.55)?staff[0]:null;
+    if(heir){seat(g,v,{n:heir.name,r:ready(heir),a:heir.age||39,mine:1,s:g.school,us:g.school},true);out.heir=heir.name;if(g.lx)g.lx.tree.push({name:heir.name,job:'head coach',school:g.school,season:g.season});}
+    else{const m=market(g,v).filter(x=>!x.hc)[0]||{...riser(g,g.school,'heir'),r:baseOf(pr)-3};seat(g,v,m,true);}
+    if(!asst){const loyal=staff.filter(a=>a!==heir).sort((a,b)=>(b.yrs-a.yrs)*4+(b.rating-a.rating)*.3-(b.amb-a.amb))[0];if(loyal)out.bring=JSON.parse(JSON.stringify(loyal));}
+  }else if(to===g.school)delete c.hc[to];
+  out.old=c.hc[g.school]||null;out.oldSchool=g.school;
+  return out;
+}
+function arrive(ng,H,seasonYear){
+  if(!H)return;
+  ng.co=H.co;ng.co.season=ng.season;ng.co.stage=0;ng.co.open=[];ng.co.settled=0;ng.co.mid=0;ng.co.left={};
+  if(H.old&&H.oldSchool!==ng.school)ng.co.hc[H.oldSchool]={...H.old,y:1,e:H.old.e2!==undefined?H.old.e2:H.old.e||0};
+  for(const x of ng.co.log)if(!x.y)x.y=seasonYear;
+  if(ng.career!=='asst')delete ng.co.hc[ng.school];
+  else if(ng.asst&&ng.co.hc[ng.school])ng.asst.hc=ng.co.hc[ng.school].n;
+  for(const p of progs())if(p.school!==ng.school&&!ng.co.hc[p.school]){const r=riser(ng,p.school,'fill');ng.co.hc[p.school]={n:r.n,a:r.a,r:r.r,y:1,e:0};}
+  if(H.bring){const pg=P(ng),a=H.bring;pg.assts=pg.assts.filter(x=>x.role!==a.role);a.assoc=0;pg.assts.push(a);say(ng,`${a.name} comes with you as ${Prog.ROLES[a.role].toLowerCase()}.`);}
+  if(H.heir)say(ng,`${H.heir}, your old assistant, takes over the job you left.`);
+}
+/* a tree with a current record beside every name */
+function tree(g){
+  const c=ensure(g),names=new Set(c.tree.map(t=>t.name)),out=c.tree.map(t=>({...t}));
+  for(const t of (g.lx&&g.lx.tree)||[])if(!names.has(t.name)){names.add(t.name);const u=c.up.find(q=>q.n===t.name);out.push({name:t.name,school:u&&u.s||t.school,job:t.job,season:t.season,side:1});}
+  return out;
+}
+const coachOf=(g,school)=>{const c=ensure(g);return school===g.school&&isHC(g)?null:c.hc[school]||null;};
+/* the chains, longest first: who moved, and what that opened */
+function chains(g){
+  const c=ensure(g),by={};for(const o of c.open)(by[o.chain]=by[o.chain]||[]).push(o);
+  return Object.values(by).map(l=>l.sort((a,b)=>a.step-b.step)).sort((a,b)=>b.length-a.length||b[0].p-a[0].p);
+}
+
+/* ================= the athletic director ================= */
+const STYLE={
+  win:{label:'Results first',note:'She counts wins, and she remembers who they came against.'},
+  build:{label:'Program builder',note:'She wants to see next year coming.'},
+  money:{label:'Business side',note:'She watches the gate as closely as the scoreboard.'},
+  trad:{label:'Old school',note:'Beat the rival and keep your word.'}
+};
+const FUSE={1:['Short fuse','Two bad months is a long time to her.'],2:['Fair','She gives you the season.'],3:['Patient','She will wait if she can see the plan.']};
+const POST={5:'s16',4:'ncaa',3:'conf',2:'conf',1:'conf'};
+/* the target comes from your roster against your schedule, nudged by what the
+   job normally asks and by what you won last year: win big and the bar rises */
+function odds(g,s){const e=Core.strengthOf(g)-(s.oppOvr||72)+(s.neutral?0:s.home?2.5:-2.5);return 1/(1+Math.exp(-(e+3.5)/6));}
+function wantWins(g,b){
+  const w=(g.schedule||[]).reduce((t,s)=>t+odds(g,s),0),lvl=[.35,.42,.52,.65,.78][clamp((g.prestige||3)-1,0,4)]*20;
+  let n=w*.92+lvl*.1;
+  if(b&&b.last)n=n*.8+b.last*.2;
+  return Math.round(clamp(n,5,18));
+}
+function board(g){
+  if(!isHC(g))return null;
+  let b=g.board;
+  if(!b||b.school!==g.school){
+    const s=g.school+'|'+(g.worldSeed||0)+'|ad',ks=Object.keys(STYLE);
+    b=g.board={school:g.school,name:nameOf(s),style:ks[hs(s+'s')%4],fuse:1+hs(s+'p')%3,trust:g.season>1?52:56,hist:[],year:0,goals:null,stage:0,ult:null,rev:null};
+  }
+  if(!b.goals||b.goals.season!==g.season){b.goals={season:g.season,list:goals(g,b),stance:''};b.stage=0;b.ult=null;b.rk=0;b.rv=0;if(!b.rev||b.rev.season!==g.season)b.rev=null;}
+  return b;
+}
+function goals(g,b){
+  const pr=clamp(g.prestige||3,1,5),conf=(g.schedule||[]).filter(s=>s.conf).length||12,x=g.lx||{};
+  const out=[{k:'wins',n:wantWins(g,b),v:15}],pk=POST[pr],cw=(g.schedule||[]).filter(s=>s.conf).reduce((t,s)=>t+odds(g,s),0);
+  out.push(pk==='conf'?{k:'conf',n:clamp(Math.round(cw),3,conf-1),v:10}:{k:pk,n:1,v:12});
+  if(b.style==='win')out.push(pr<=2?{k:'q1',n:1,v:6}:{k:'rank',n:pr>=4?3:2,v:7});
+  if(b.style==='build')out.push({k:'class',n:5,v:7});
+  if(b.style==='money')out.push({k:'gate',n:Math.round(clamp(((x.home&&x.home.att)||60)+6,55,94)),v:7});
+  if(b.style==='trad')out.push({k:'rival',n:pr>=3?2:1,v:7});
+  return out;
+}
+const goalText=q=>({wins:`Win ${q.n} regular-season games`,conf:`Win ${q.n} conference games`,ncaa:'Make the NCAA tournament',s16:'Reach the Sweet 16',rank:q.n>1?`Beat ${q.n} ranked teams`:'Beat a ranked team',q1:'Beat a team rated 80 or better',class:`Sign a class of ${q.n}`,gate:`Fill the gym to ${q.n}%`,rival:q.n>1?'Beat your rivals twice':'Beat a rival'}[q.k]);
+function goalNow(g,q){
+  const pl=(g.schedule||[]).filter(s=>s.played),left=(g.schedule||[]).filter(s=>!s.played),t=(g.tournaments&&g.tournaments.ncaa)||null,b=g.board||{};
+  const W=pl.filter(s=>s.result==='W');
+  let now=0,can=true,done=false;
+  if(q.k==='wins'){now=W.length;can=now+left.length>=q.n;}
+  else if(q.k==='conf'){now=W.filter(s=>s.conf).length;can=now+left.filter(s=>s.conf).length>=q.n;}
+  else if(q.k==='rank'){now=b.rk||0;can=g.week<24;}
+  else if(q.k==='q1'){now=W.filter(s=>s.oppOvr>=80).length;can=left.some(s=>s.oppOvr>=80)||g.week<21;}
+  else if(q.k==='rival'){now=W.filter(s=>s.rival||(g.lx&&g.lx.rivals||[]).includes(s.opp)).length;can=left.some(s=>s.rival)||g.week<21;}
+  else if(q.k==='class'){const yr=Core.yb()+g.season;now=(g.prospects||[]).filter(p=>p.committed&&+p.cls===yr).length;can=g.week<28;}
+  else if(q.k==='gate'){now=Math.round(((g.lx&&g.lx.home&&g.lx.home.att)||0));can=true;done=g.week>=21;if(!done)return {now,state:'open',ok:now>=q.n};}
+  else if(q.k==='ncaa'||q.k==='s16'){
+    const cur=t&&t.season===g.season,sel=g.pg&&g.pg.sel&&g.pg.sel.season===g.season?g.pg.sel:null;
+    if(q.k==='ncaa'){now=cur&&!t.nobid||sel&&sel.inn?1:0;can=!(sel&&!sel.inn||cur&&t.nobid)&&g.week<24;}
+    else{now=cur&&(t.rounds||[]).some(r=>r.result==='W')?1:0;can=!(cur&&(t.nobid||(t.rounds||[]).some(r=>r.result==='L')&&!now))&&!(sel&&!sel.inn)&&g.week<24;}
+  }
+  return {now,state:now>=q.n?'met':can?'open':'missed',ok:now>=q.n};
+}
+function goalLines(g){const b=board(g);return b?b.goals.list.map(q=>({...q,text:goalText(q),...goalNow(g,q)})):[];}
+/* what she thinks of you, and why, in points */
+const EXPECT=[.3,.4,.5,.6,.72];
+function security(g){
+  const pr=clamp((g.prestige||3)-1,0,4);
+  const b=isHC(g)?board(g):null,me=P(g).me,commits=(g.prospects||[]).filter(p=>p.committed).length,rk=Prog.rankOf(g,g.school);
+  const reg=(g.schedule||[]).filter(s=>s.played),rw=reg.length?reg.filter(s=>s.result==='W').length/reg.length:0;
+  const tw=b?b.goals.list[0].n/20:EXPECT[pr],ramp=Math.min(1,reg.length/10);
+  let gl=0;if(b)for(const q of b.goals.list){if(q.k==='wins')continue;const s=goalNow(g,q);gl+=s.state==='met'?q.v*.4:s.state==='missed'?-q.v*.9:0;}
+  const yr=g.season;
+  const parts=[[`Record against the ${b?b.goals.list[0].n+'-win target':'expectation'}`,Math.round(clamp((rw-tw)*ramp*150,-44,22))],['Season goals',Math.round(gl)],['Trust from past seasons',b?Math.round(clamp((b.trust-55)*.45,-22,8)):0],
+    ['Culture',Math.round(clamp((g.chemistry-84)*.3,-15,3))],['Recruiting class',g.week>=20?clamp(commits-5,-5,4):0],['Ranking',rk?Math.round((26-rk)*.2):pr>=3&&reg.length>=9?-6:0],['What you have said and done',Math.round((g.pg&&g.pg.seat)||0)],
+    ['Career record',Math.min(8,(me.rec.titles||0)*4+Math.round((me.rec.seasons||0)*.5))]];
+  if(yr<=2)parts.push([yr===1?'First year':'Second year',yr===1?6:3]);
+  const v=clamp(51+parts.reduce((s,p)=>s+p[1],0),0,100);
+  return {v,label:v>=85?'Untouchable':v>=70?'Secure':v>=56?'Steady':v>=42?'Under review':'Hot seat',parts:parts.filter(p=>p[1]||p[0].startsWith('Record')),expect:Math.round(tw*100)};
+}
+const diffAdj=g=>({story:-40,standard:0,hard:5,legendary:10}[(g.lx&&g.lx.diff)||'standard']||0);
+/* below this number at the review, you are gone */
+const line=(g,b)=>46+(b.fuse===1?5:b.fuse===3?-5:0)+diffAdj(g)+(b.prove===g.season?6:0)-(g.season===1?9:g.season===2?2:0);
+/* the preseason conversation: agree, ask for more, or ask for time */
+function stance(g,k){
+  const b=board(g);if(!b)throw Error('That is the head coach\'s meeting.');
+  if(b.goals.stance)throw Error('The goals are set for this season.');
+  if((g.schedule||[]).some(s=>s.played))throw Error('The season has started. The goals stand.');
+  const L=b.goals.list,w=L[0];
+  if(k==='higher'){w.n=Math.min(18,w.n+2);for(const q of L)q.v=Math.round(q.v*1.3);b.trust=clamp(b.trust+4,0,100);Core.tx(g,60000,`${b.name}: added budget for higher goals`);b.goals.stance=k;say(g,`You raised your own bar: ${w.n} wins. ${b.name} added $60,000 to the budget.`);return `${w.n} wins it is. She adds $60,000 to the budget and writes the number down.`;}
+  if(k==='time'){w.n=Math.max(4,w.n-2);b.trust=clamp(b.trust-6,0,100);b.goals.stance=k;return `She lowers it to ${w.n} wins. She did not love the question.`;}
+  b.goals.stance='agree';b.trust=clamp(b.trust+1,0,100);return 'Agreed. That is what she will judge you on.';
+}
+/* after every game week: warnings, then an ultimatum, then the door */
+function pressure(g,x){
+  const b=board(g);if(!b||Desk.fired(g))return;
+  if(x&&x.win&&x.ranked)b.rk=(b.rk||0)+1;
+  const n=(g.schedule||[]).filter(s=>s.played).length,left=20-n,s=security(g),v=s.v,L=line(g,b),pg=g.pg;
+  if((g.lx&&g.lx.diff)==='story')return;
+  if(b.ult&&!b.ult.res){
+    const u=b.ult,w=(g.schedule||[]).filter(q=>q.played).slice(u.from).filter(q=>q.result==='W').length,p=n-u.from;
+    if(w>=u.need){u.res='met';b.trust=clamp(b.trust+7,0,100);Desk.seat(g,7);b.stage=1;Desk.headline(g,`${g.manager} answers the ultimatum: ${w} wins in ${p}.`);call(g,'metult',`You needed ${u.need} wins. You got them.`);}
+    else if(p>=u.of||w+(u.of-p)<u.need){u.res='missed';Desk.seat(g,-6);b.stage=3;b.trust=clamp(b.trust-8,0,100);
+      if(g.season>1&&security(g).v<L-15&&left>=1&&left<=9&&!pg.noFire){dismiss(g,'mid');return;}
+      call(g,'missult',`${w} win${w===1?'':'s'} when she asked for ${u.need}.`);}
+    return;
+  }
+  if(b.stage<1&&n>=6&&v<L+13){b.stage=1;call(g,'notice',`${g.record.w}-${g.record.l}, and she wanted ${b.goals.list[0].n} wins.`);return;}
+  if(b.stage===1&&!b.ult&&n>=9&&left>=5&&v<L+4){
+    const next=(g.schedule||[]).slice(n,n+5),e=next.reduce((t,q)=>t+odds(g,q),0);
+    b.ult={from:n,of:5,need:clamp(Math.round(e+.2),1,4),res:''};b.stage=2;
+    Desk.headline(g,`${g.school} gives ${g.manager} five games: win ${b.ult.need}.`);call(g,'ult',`Win ${b.ult.need} of the next five.`);
+  }
+}
+function call(g,kind,why){const pg=P(g);pg.adLast=Core.wk(g);pg.ad={season:g.season,week:g.week,kind,why,status:'open',res:''};}
+const GR=v=>v>=92?'A+':v>=84?'A':v>=76?'B+':v>=66?'B':v>=58?'C+':v>=50?'C':v>=38?'D':'F';
+function dismiss(g,kind){
+  const pg=P(g),b=board(g),c=(g.lx&&g.lx.contract)||{base:0,left:1},mid=kind==='mid',res=kind==='resign';
+  const pr=g.prestige||3,lo=Math.max(1,pr-2),hi=Math.max(1,pr-(res?0:1));
+  pg.fireDone=g.season;
+  pg.fired={season:g.season,v:Math.round(security(g).v),record:`${g.record.w}-${g.record.l}`,jobs:[],asst:[],how:res?'Resigned':'Fired',mid:mid?1:0,week:g.week,ad:b.name,buyout:res?0:Math.round(c.base*Math.max(1,c.left)*.6/5000)*5000,seen:0,wait:g.week<24?1:0};
+  if(g.week>=24)offers(g,lo,hi);
+  if(b.rev)b.rev.status='done';
+  pg.ad=null;pg.presser=null;
+  Desk.headline(g,res?`${g.manager} resigns at ${g.school}.`:mid?`${g.school} fires ${g.manager} in the middle of the season.`:`${g.school} fires ${g.manager} after a ${g.record.w}-${g.record.l} season.`);
+}
+function terms(g,o){o.base=Math.round((110000+o.prestige*45000)/5000)*5000;o.bonus=Math.round(o.base*.2/1000)*1000;o.years=4;return o;}
+function offers(g,lo,hi){const f=g.pg.fired;f.jobs=jobsIn(g,lo,hi,3).map(o=>terms(g,o));f.asst=Desk.asstOffers(g,2);f.wait=0;}
+/* the end-of-season review */
+function review(g){
+  const b=board(g),pg=P(g);if(!b)return;
+  const f=Desk.fired(g);if(f){if(f.wait)offers(g,Math.max(1,(g.prestige||3)-2),Math.max(1,(g.prestige||3)-1));return;}
+  if(pg.noFire||b.rev&&b.rev.season===g.season)return;
+  const story=(g.lx&&g.lx.diff)==='story',s=security(g),v=s.v,L=line(g,b),gl=goalLines(g),c=(g.lx&&g.lx.contract)||{left:3};
+  const out=!story&&v<L-9?'fired':!story&&v<L+5?'plea':v<56&&!story?'prove':v>=78&&c.left<=2?'extend':'safe';
+  b.rev={season:g.season,v:Math.round(v),grade:GR(v),goals:gl.map(q=>({text:q.text,ok:q.state==='met',now:q.now,n:q.n,k:q.k})),out,status:out==='plea'?'open':'done',seen:0,line:L,res:''};
+  b.last=(g.schedule||[]).filter(q=>q.result==='W').length;
+  b.trust=Math.round(clamp(b.trust*.55+v*.45,5,97));
+  b.hist.unshift({season:g.season,y:Core.seasonLabel(g),grade:b.rev.grade,v:b.rev.v,rec:`${g.record.w}-${g.record.l}`,met:gl.filter(q=>q.state==='met').length,of:gl.length});b.hist=b.hist.slice(0,12);
+  if(out==='fired'){b.rev.res='She has already made up her mind.';dismiss(g,'end');}
+  if(out==='prove'){b.prove=g.season+1;b.rev.res='You are back, on a short rope. Next season starts under review.';}
+  if(out==='extend'){const x=g.lx.contract;x.left+=2;x.years=Math.max(x.years,x.left);x.base=Math.round(x.base*1.1/5000)*5000;x.bonus=Math.round(x.base*.25/1000)*1000;b.rev.res=`Two more years and a raise to ${money(x.base)}.`;say(g,`Contract extended: ${x.left} years at ${money(x.base)}.`);Desk.headline(g,`${g.school} extends ${g.manager}.`);}
+  if(out==='safe')b.rev.res='You are back next season. Same standard.';
+}
+const PLEA=[['plan','Lay out next year','Name the class, the returners and the fix.'],['staff','Change the staff','Your lowest-rated assistant goes. The room feels it.'],['cut','Take less money','A 20% cut to show you mean it.'],['resign','Resign','Leave on your own terms. Better jobs will take the call.']];
+function pleaOdds(g,k){
+  const b=board(g),r=b.rev;const com=(g.prospects||[]).filter(p=>p.committed&&+p.cls===Core.yb()+g.season).length;
+  const d=r.v+({plan:2+Math.min(5,com*1.5),staff:7,cut:6}[k]||0)-r.line;
+  return clamp(.5+d*.09,.08,.95);
+}
+function pleaView(g){const b=board(g);if(!b||!b.rev||b.rev.status!=='open')return [];return PLEA.map(([k,l,n])=>{const o=k==='resign'?null:pleaOdds(g,k);return {k,l,n,odds:o===null?'':o>=.72?'She would probably take it':o>=.45?'Could go either way':'A long shot'};});}
+function plea(g,k,auto){
+  const b=board(g),r=b&&b.rev;if(!r||r.status!=='open')throw Error('She has already decided.');
+  if(!PLEA.some(x=>x[0]===k))throw Error('Unknown answer.');
+  if(k==='resign'){r.out='resign';r.res='You hand in the letter before she can write hers.';dismiss(g,'resign');return r.res;}
+  const odds=pleaOdds(g,k)-(auto?.05:0);let line='';
+  if(k==='staff'){const a=P(g).assts.slice().sort((x,y)=>x.rating-y.rating)[0];if(a){g.pg.assts=g.pg.assts.filter(x=>x.id!==a.id);const e=g.pg.car&&g.pg.car.ev.find(x=>x.id===a.id);if(e){e.status='left';if(e.open)release(g,e.open);}ensure(g).up.push({n:a.name,s:'',role:a.role,r:a.rating,a:a.age||40,t:1,ex:g.school});g.chemistry=clamp(g.chemistry-2,0,100);line=`${a.name} is out. `;}}
+  if(k==='cut'&&g.lx&&g.lx.contract){const c=g.lx.contract;c.base=Math.round(c.base*.8/5000)*5000;line=`Your salary drops to ${money(c.base)}. `;}
+  if(R(g)<odds){r.status='done';r.out='prove';b.prove=g.season+1;b.trust=clamp(b.trust+4,0,100);r.res=`${line}She gives you one more year. Next season starts under review.`;Desk.headline(g,`${g.school} is keeping ${g.manager} for one more year.`);}
+  else{r.out='fired';r.res=`${line}She thanks you for coming in. It was not enough.`;dismiss(g,'end');}
+  say(g,`Season review: ${r.res}`);return r.res;
+}
+/* nobody answered by the next week: the staff sends the plan */
+function lapse(g){const b=g.board;if(isHC(g)&&b&&b.rev&&b.rev.season===g.season&&b.rev.status==='open'&&g.week>=25)plea(g,'plan',true);}
+return {STYLE,FUSE,ensure,board,security,goalLines,goalText,line,stance,pressure,review,plea,pleaView,lapse,dismiss,offers,seats,heatOf,week,openings,jobsIn,release,staffOffers,stayChance,depart,candidates,hired,promote,assocCost,reassign,ready,treeSeason,settle,cleared,newBoss,handoff,arrive,tree,coachOf,chains,terms,baseOf,GR};
+})();
+</script>
 <!-- desk.js -->
 <script>
 /* desk.js — the week between games: morning mail, the evening, the podium,
@@ -7398,6 +8152,7 @@ const R=g=>Coach.rand(g);
 const hs=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h;};
 const P=g=>Prog.ensure(g);
 const isHC=g=>g.career!=='asst';
+const an=n=>/^(8|11$|18$|8\d$)/.test(String(n))?'An':'A';
 const last=n=>String(n||'').split(' ').slice(-1)[0];
 const progs=()=>DATA.programs||[];
 const str=n=>{const p=progs().find(x=>x.school===n);return p&&Number.isFinite(p.strength)?p.strength:70;};
@@ -7507,7 +8262,7 @@ function mail(g){
     if(s)x.sore=x.key==='ad'?'You never called back last time.':x.key.startsWith('s:')?'':`You ignored ${s.n>1?`${s.n} messages from her`:'her last one'}. She has not forgotten.`;
     items.push(x);
   };
-  if(pg.ad&&pg.ad.status==='open'&&pg.ad.season===g.season)add({id:'ad',key:'ad',who:'Athletic director',text:`She wants ten minutes. ${pg.ad.why}`,act:'ad-open',label:'Take the meeting'});
+  if(pg.ad&&pg.ad.status==='open'&&pg.ad.season===g.season)add({id:'ad',key:'ad',who:(Front.board(g)||{}).name||'Athletic director',text:`She wants ten minutes. ${pg.ad.why}`,act:'ad-open',label:'Take the meeting'});
   const ask=Prog.dueAsk(g);
   if(ask){
     const p=man(g,ask.id),suitor=ask.kind==='portal'&&pg.ret&&((pg.ret.list||[]).find(r=>r.id===ask.id)||{}).suitor;
@@ -7597,11 +8352,11 @@ function questions(g,x){
     {k:'praise',l:'Praise the work',n:'The room hears it.',fx:[['team',1],['chem',1]],h:'likes what practice looks like'},
     {k:'bar',l:'“It is not good enough yet”',n:'Sharper practices. A cost in the locker room.',fx:[['fam',1.5],['chem',-1]],h:'is not satisfied'},
     {k:'fans',l:'Talk to the fans',n:'Job security up.',fx:[['seat',2]],h:'asks fans to fill the building'}]});
-  else if(x.win)out.push({t:x.margin>=15?`You won by ${x.margin}. Is this team as good as it looked tonight?`:x.ranked?`That is a ranked win over ${x.opp}. What does it say about this group?`:`A ${x.margin}-point win over ${x.opp}. What did you like?`,o:[
+  else if(x.win)out.push({t:x.margin>=15?`You won by ${x.margin}. Is this team as good as it looked tonight?`:x.ranked?`That is a ranked win over ${x.opp}. What does it say about this group?`:`${an(x.margin)} ${x.margin}-point win over ${x.opp}. What did you like?`,o:[
     {k:'credit',l:'Credit the players',n:'Chemistry and morale up.',fx:[['team',1],['chem',1]],h:'gives the players the credit'},
     {k:'demand',l:'“We left points out there”',n:'Practice sharpens. Chemistry dips.',fx:[['fam',1.5],['chem',-1]],h:'wants more after a win'},
     {k:'me',l:'Talk up the program',n:'Job security up. The players notice who you talked about.',fx:[['seat',3],['chem',-1]],h:'says the program is ahead of schedule'}]});
-  else out.push({t:x.margin<=-15?`A ${-x.margin}-point loss. What went wrong?`:`You were in it against ${x.opp} and came up short. Who is that on?`,o:[
+  else out.push({t:x.margin<=-15?`${an(-x.margin)} ${-x.margin}-point loss. What went wrong?`:`You were in it against ${x.opp} and came up short. Who is that on?`,o:[
     {k:'shield',l:'“Put it on me”',n:'Chemistry up. Job security down.',fx:[['chem',3],['seat',-2]],h:'takes the blame'},
     {k:'effort',l:'Question the effort',n:'Job security holds. The room takes it personally.',fx:[['chem',-3],['fam',1.5],['seat',1]],h:'questions the effort'},
     {k:'film',l:'“I need to see the film”',n:'Nothing gained, nothing lost.',fx:[],h:'wants to see the film first'}]});
@@ -7619,8 +8374,8 @@ function questions(g,x){
     {k:'work',l:'Talk about her work',n:'She likes that you saw it.',fx:[['morale',3,star.id]],h:`praises ${last(star.name)}'s work habits`}]});
   /* the third one: the seat, the ceiling or recruiting */
   const sec=isHC(g)?Prog.security(g).v:60,commit=(g.prospects||[]).filter(p=>p.offered&&!p.committed&&!p.signedElsewhere&&p.rp&&p.rp.tier!=='watch').sort((a,b)=>b.ovr-a.ovr)[0];
-  if(x&&(x.ranked||x.round||Math.abs(x.margin)>=15||x.streak<=-3||sec<40)){
-    if(sec<45||x.streak<=-3)out.push({t:'People are asking about your job. Are you?',o:[
+  if(x&&(x.ranked||x.round||Math.abs(x.margin)>=15||x.streak<=-3||sec<50)){
+    if(sec<52||x.streak<=-3)out.push({t:'People are asking about your job. Are you?',o:[
       {k:'march',l:'Promise a winning finish',n:'A winning record from here on. It goes on the ledger today.',fx:[['seat',4]],pr:['finish'],h:'guarantees a winning finish'},
       {k:'calm',l:'“I coach the team in front of me”',n:'The players like it.',fx:[['chem',1]],h:'shrugs off the hot seat'},
       {k:'mad',l:'Take offense',n:'Good theater. Job security down.',fx:[['seat',-3],['chem',2]],h:'bristles at job questions'}]});
@@ -7636,7 +8391,7 @@ function questions(g,x){
   return out.slice(0,x?3:1);
 }
 function openPresser(g,x){
-  const pg=P(g);if(!isHC(g))return null;
+  const pg=P(g);if(!isHC(g)||fired(g))return null;
   if(pg.presser&&pg.presser.status==='open')pg.presser.status='staff';
   const qs=questions(g,x).filter(q=>!(q.o||[]).some(o=>o.pr&&o.pr[0]==='finish'&&(g.promises||[]).some(p=>p.kind==='finish'&&p.status==='Open')));
   settleSore(g,'m');
@@ -7674,12 +8429,13 @@ function postGame(g,x){
   const rk=Prog.rankOf(g,x.opp);
   openPresser(g,{...x,streak:st,ranked:!!rk});
   adCheck(g,{...x,streak:st,ranked:rk});
+  Front.pressure(g,{win:x.win,ranked:!!rk});
 }
 
 /* ---------------- the athletic director ---------------- */
 function adCheck(g,x){
   const pg=P(g),abs=Core.wk(g);
-  if(!isHC(g)||(pg.ad&&pg.ad.status==='open'&&pg.ad.season===g.season))return;
+  if(!isHC(g)||fired(g)||(pg.ad&&pg.ad.status==='open'&&pg.ad.season===g.season))return;
   let why='',kind='';
   const broken=(g.promises||[]).filter(p=>p.status==='Broken'&&!p.adSeen);
   if(broken.length>=2||broken.some(p=>p.kind==='nil-guarantee'||p.kind==='finish')){kind='trust';why=`${broken.length===1?`A broken promise to ${broken[0].name}`:`${broken.length} broken promises`} reached her desk.`;for(const p of broken)p.adSeen=1;}
@@ -7691,14 +8447,18 @@ function adCheck(g,x){
   pg.adLast=abs;
   pg.ad={season:g.season,week:g.week,kind,why,status:'open',res:''};
 }
-const AD_TEXT={slump:'“I am not here to panic. I am here to ask what changes.”',big:'“I wanted to say it in person. That was a big night for this department.”',trust:'“Families call me when this happens. Tell me it is handled.”',portal:'“I have seen rosters empty out in a week. Where are we?”'};
+const AD_TEXT={notice:'“I do not send this letter often. You have my attention now, so use it.”',ult:'“Five games. I would rather say it to your face than to the paper.”',metult:'“You did what I asked. That matters here.”',missult:'“I gave you a number. I have to think about what comes next.”',slump:'“I am not here to panic. I am here to ask what changes.”',big:'“I wanted to say it in person. That was a big night for this department.”',trust:'“Families call me when this happens. Tell me it is handled.”',portal:'“I have seen rosters empty out in a week. Where are we?”'};
 const AD_OPTS={
+  notice:[['plan','Lay out the plan','Specifics: practice, rotation, schedule.',6],['own','Own it','No excuses. It buys respect more than time.',3],['luck','Blame the schedule','She has heard it before.',-8]],
+  ult:[['take','“Five games is fair”','She respects that. Job security up a little.',4],['more','Ask for seven','More games, and one more win.',0],['mad','Push back','She did not ask for your opinion.',-10]],
+  metult:[['thanks','Thank her and credit the players','Chemistry up.',6],['ask','Ask for travel money','If she is happy enough, the budget grows.',4]],
+  missult:[['own','Own it','It is your record.',2],['plan','Show her what changes tomorrow','Names and minutes.',4],['luck','Point to the injuries','She has the same report you do.',-8]],
   slump:[['plan','Lay out the plan','Specifics: practice, rotation, schedule.',6],['own','Own it','No excuses. It buys respect more than time.',3],['luck','Blame the schedule','She has heard it before.',-8]],
   big:[['thanks','Thank her and credit the players','Chemistry up.',4],['ask','Ask for travel money','If she is happy enough, the budget grows.',0],['raise','Bring up your contract','Too soon can sour a good night.',-6]],
   trust:[['fix','Say how you will make it right','She wants names and dates.',6],['deny','Say it is overblown','It is not.',-10],['own','Own it','It should not have happened.',3]],
   portal:[['plan','Go player by player','You know who needs what.',6],['calm','Tell her this is the sport now','True, and not what she asked.',-2],['money','Ask for NIL help','She can call donors.',0]]
 };
-function adView(g){const a=P(g).ad;if(!a||!a.open)return null;return {why:a.why,line:a.res||AD_TEXT[a.kind],opts:a.status==='open'?AD_OPTS[a.kind].map(([k,l,n])=>({k,l,n})):[],done:a.status!=='open',sore:sore(g,'ad')};}
+function adView(g){const a=P(g).ad;if(!a||!a.open)return null;return {kind:a.kind,name:(Front.board(g)||{}).name||'The athletic director',why:a.why,line:a.res||AD_TEXT[a.kind],opts:a.status==='open'?AD_OPTS[a.kind].map(([k,l,n])=>({k,l,n})):[],done:a.status!=='open',sore:sore(g,'ad')};}
 function adOpen(g){const a=P(g).ad;if(!a||a.status!=='open')throw Error('She is not waiting.');a.open=1;}
 function adClose(g){const a=P(g).ad;if(a)a.open=0;}
 function adAnswer(g,k){
@@ -7708,10 +8468,13 @@ function adAnswer(g,k){
   const v=Prog.security(g).v+o[3]+(s?-12:0)+(R(g)*12-6)+(a.kind==='big'?18:a.kind==='trust'?-6:0);
   let line='';
   if(k==='thanks')chem(g,2);
+  if(k==='take')seat(g,2);
+  const u=g.board&&g.board.ult;
+  if(k==='more'&&u&&!u.res&&v>=30){u.of=7;u.need+=1;line=`Seven games, ${u.need} wins. `;}
   if(k==='ask'&&v>=68){Core.tx(g,25000,'Athletic director travel support');line='She finds $25,000 for travel. ';}
   if(k==='money'&&!Core.nilLocked(g)&&v>=48){Core.tx(g,15000,'Donor calls from the athletic director','nil');line='She makes two calls. $15,000 lands in the NIL pool. ';}
-  if(v>=62){a.out='vote';seat(g,5);line+='She gives you a vote of confidence, and says it to the paper.';headline(g,`${g.school}'s athletic director backs ${g.manager}.`);}
-  else if(v<=38){a.out='warning';seat(g,-3);g.pg.warn=g.pg.warn&&g.pg.warn.season===g.season?{season:g.season,n:g.pg.warn.n+1}:{season:g.season,n:1};line+='It ends in a warning. She wrote it down.';}
+  if(v>=70){a.out='vote';seat(g,5);line+='She gives you a vote of confidence, and says it to the paper.';headline(g,`${g.school}'s athletic director backs ${g.manager}.`);}
+  else if(v<=48){a.out='warning';seat(g,-3);g.pg.warn=g.pg.warn&&g.pg.warn.season===g.season?{season:g.season,n:g.pg.warn.n+1}:{season:g.season,n:1};line+='It ends in a warning. She wrote it down.';}
   else{a.out='nothing';line+='She listens, nods, and lets you get back to work. Nothing changes.';}
   if(s)line='She starts with the call you never returned. '+line;
   a.status='done';a.res=`${line} ${moved(g,b)}`.trim();if(g.pg.cal)g.pg.cal.mail.ad='done';
@@ -7891,27 +8654,11 @@ function prestige(g){
 }
 
 /* ---------------- losing the job, leaving the job ---------------- */
-function smaller(g,n){
-  const P0=g.prestige||3,pool=progs().map((x,i)=>({school:x.school,index:i,prestige:x.prestige||3,conference:x.conference})).filter(x=>x.school!==g.school&&x.prestige<=Math.max(1,P0-1));
-  const out=[];
-  for(let i=0;i<n&&pool.length;i++){const o=pool.splice(Math.floor(R(g)*pool.length),1)[0];o.base=Math.round((110000+o.prestige*45000)/5000)*5000;o.bonus=Math.round(o.base*.2/1000)*1000;o.years=4;out.push(o);}
-  return out;
-}
 const FOC=['recruit','dev','def'];
 function asstOffers(g,n){
   const P0=g.prestige||3,pool=progs().map((x,i)=>({school:x.school,index:i,prestige:x.prestige||3,conference:x.conference})).filter(x=>x.school!==g.school&&x.prestige>P0||x.school!==g.school&&P0>=5&&x.prestige===5),out=[];
   for(let i=0;i<n&&pool.length;i++){const o=pool.splice(Math.floor(R(g)*pool.length),1)[0];o.focus=FOC[Math.floor(R(g)*3)];o.asst=true;o.base=Math.round((60000+o.prestige*28000)/5000)*5000;out.push(o);}
   return out;
-}
-function firing(g){
-  const pg=P(g);if(!isHC(g)||pg.noFire||(pg.fired&&pg.fired.season===g.season)||pg.fireDone===g.season)return;
-  pg.fireDone=g.season;
-  const d=(g.lx&&g.lx.diff)||'standard';if(d==='story')return;
-  const v=Prog.security(g).v,warn=pg.warn&&pg.warn.season===g.season?pg.warn.n:0;
-  const line=(g.season===1?18:35)+(warn?6:0)+(d==='hard'?3:d==='legendary'?7:0);
-  if(v>=line)return;
-  pg.fired={season:g.season,v:Math.round(v),record:`${g.record.w}-${g.record.l}`,jobs:smaller(g,3),asst:asstOffers(g,2)};
-  headline(g,`${g.school} fires ${g.manager} after a ${g.record.w}-${g.record.l} season.`);
 }
 const fired=g=>{const f=g.pg&&g.pg.fired;return f&&f.season===g.season?f:null;};
 function jobs(g){
@@ -7963,13 +8710,15 @@ function week(g,res){
   endPlan(g);
   if(pg.ad&&pg.ad.status==='open'&&pg.ad.week<g.week-1){pg.ad.status='missed';seat(g,-2);}
   const gm=((res&&res.games)||[]).slice(-1)[0];
+  if(isHC(g)&&res&&res.games&&Front.board(g))for(const q of res.games.slice(0,-1))if(q.result==='W'&&Prog.rankOf(g,q.opp))g.board.rk=(g.board.rk||0)+1;
   if(gm)postGame(g,{opp:gm.opp,win:gm.result==='W',margin:gm.score[0]-gm.score[1],score:gm.score,oppOvr:gm.oppOvr});
   if(g.week===1)adCheck(g,null);
   if(g.week===24){
     const n=((pg.ret&&pg.ret.season===g.season&&pg.ret.list)||[]).filter(r=>r.status==='open'&&r.risk>=50).length;
     if(n>=2)adCheck(g,{portal:n,streak:0});
-    firing(g);
+    Front.review(g);
   }
+  Front.lapse(g);
   if(g.week===25&&pg.car&&pg.car.season===g.season&&isHC(g)&&!pg.car.asst)pg.car.asst=asstOffers(g,1);
 }
 /* nobody plays four on five: open tryouts fill a roster that is too thin */
@@ -7991,7 +8740,7 @@ function newSeason(g){
 }
 return {snap,moved,apply,seat,snub,sore,soreTalk,soreRecruit,beat,BEATS,startDay,block,home,evening,afterEvening,visitors,mail,mailDo,mailDefer,mailIgnore,staffMail,
   openPresser,pressAnswer,duck,postGame,headline,adView,adOpen,adClose,adAnswer,adCheck,extras,planOn,planToggle,takePlan,endPlan,livePlan,planLines,calls,
-  fav,film,noteFor,noteToggle,install,dropSet,worked,stage,stageName,offs,projCost,project,slateOpts,slate,applySlate,prestige,firing,fired,jobs,asstOffers,stint,before,after,week,newSeason};
+  fav,film,noteFor,noteToggle,install,dropSet,worked,stage,stageName,offs,projCost,project,slateOpts,slate,applySlate,prestige,fired,jobs,asstOffers,stint,before,after,week,newSeason};
 })();
 </script>
 <!-- ui.js -->
@@ -8039,11 +8788,11 @@ function initials(name){
   if(words.length===1){const w=words[0];return /^[A-Z]{2,4}$/.test(w)?w:w.replace(/[a-z]/g,'').length>=2?w.replace(/[a-z]/g,'').slice(0,3):w.slice(0,2).toUpperCase();}
   return words.filter(w=>!/^(of|the)$/i.test(w)).slice(0,3).map(w=>w[0]).join('').toUpperCase();
 }
-const crest=(name,lg)=>{const [c1,c2]=colors(name);return `<span class="crest${lg?' lg':''}" style="--c1:${c1};--c2:${c2}" aria-hidden="true">${esc(initials(name))}</span>`;};
+const crest=(name,lg)=>{const [c1,c2]=colors(name);return `<span class="crest${lg?' lg':''}" aria-hidden="true">${Art.crest(name,initials(name),c1,c2)}</span>`;};
 function teamVars(name){
   const [c1,c2]=colors(name);
   /* the primary is often too dark for an accent on black, so accents use the lighter of the pair */
-  return `--team:color-mix(in srgb,${c2} 75%,${c1});--team-2:${c2}`;
+  return `--pc:${c1};--team:color-mix(in srgb,${c2} 75%,${c1});--team-2:${c2};--bg:color-mix(in srgb,${c1} 11%,#07090e);--bg-2:color-mix(in srgb,${c1} 14%,#0b0e15);--surface:color-mix(in srgb,${c1} 15%,#10141d);--surface-2:color-mix(in srgb,${c1} 17%,#171c27);--surface-3:color-mix(in srgb,${c1} 20%,#1f2735);--line:color-mix(in srgb,${c1} 22%,#252d3b);--line-2:color-mix(in srgb,${c1} 24%,#36425a)`;
 }
 
 function save(){
@@ -8148,24 +8897,6 @@ function issuesHTML(){
   if(!issues.length)return '';
   return `<div class="issues"><b>Data notes</b><ul>${issues.slice(0,8).map(i=>`<li>${esc(i)}</li>`).join('')}</ul>${issues.length>8?`<p class="hint">${issues.length-8} more…</p>`:''}</div>`;
 }
-function heroCourt(){
-  /* full court, drawn on load, then drifts with the scroll */
-  const L=(d,delay,hot)=>`<path class="draw${hot?' hot':''}" pathLength="1" style="--d:${delay}s" d="${d}"/>`;
-  return `<svg class="hero-court" viewBox="0 0 1000 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    ${L('M40 40 H960 V520 H40 Z',0)}
-    ${L('M500 40 V520',.15)}
-    ${L('M500 210 a70 70 0 1 0 0.1 0',.3,true)}
-    ${L('M40 200 H230 V360 H40',.35)}
-    ${L('M960 200 H770 V360 H960',.35)}
-    ${L('M230 280 m-60 0 a60 60 0 1 0 120 0 a60 60 0 1 0 -120 0',.5)}
-    ${L('M770 280 m-60 0 a60 60 0 1 0 120 0 a60 60 0 1 0 -120 0',.5)}
-    ${L('M40 70 H120 A215 215 0 0 1 120 490 H40',.6,true)}
-    ${L('M960 70 H880 A215 215 0 0 0 880 490 H960',.6,true)}
-    ${L('M70 255 V305',.8)}${L('M930 255 V305',.8)}
-  </svg>`;
-}
-
-
 /* ---------------- header ---------------- */
 function liveTimeout(){
   const t=(G&&G.tournaments)||{};
@@ -8277,9 +9008,9 @@ function courtHTML(){
   }).join('');
   return `<figure class="court-wrap" style="margin-inline:0">
     <svg class="court" viewBox="0 0 100 96" role="img" aria-label="Starting five on the court">
-      <defs><linearGradient id="wood" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#3a2a17"/><stop offset="1" stop-color="#21180d"/></linearGradient></defs>
+      <defs><linearGradient id="wood" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#a87a45"/><stop offset="1" stop-color="#7d5830"/></linearGradient></defs>
       <rect class="floor" x="0" y="0" width="100" height="96" rx="3"/>
-      <rect x="37" y="0" width="26" height="33" fill="rgba(255,255,255,.04)"/>
+      <rect x="37" y="0" width="26" height="33" style="fill:var(--pc)" opacity=".85"/>
       <rect class="line" x="37" y="0" width="26" height="33" fill="none"/>
       <circle class="line" cx="50" cy="33" r="9.5" fill="none"/>
       <path class="line" d="M6 0 L6 13 A44 44 0 0 0 94 13 L94 0" fill="none"/>
@@ -8585,6 +9316,8 @@ function boxHTML(){
 function conversationHTML(){
   const c=G.recruitConversation;
   if(!c)return '';
+  /* an assistant who does not recruit can never be left holding a recruit's question */
+  if(!c.answered&&Leg.asstLocked(G,'recruit')){G.recruitConversation=null;return '';}
   const person=Core.findPerson(G,c.id)||{name:'Recruit'};
   const s=(DATA.scenarios||[]).find(x=>x.id===c.scenarioId);
   if(!s)return '';
@@ -8662,6 +9395,7 @@ function onInput(e){
 function onChange(e){
   const el=e.target;
   if(el&&el.dataset&&el.dataset.act==='alloc'&&G){Leg.setAlloc(G,el.dataset.key,+el.value);save();render();return;}
+  if(el&&el.dataset&&el.dataset.actChange==='asst-role'&&G&&el.value){try{toast(Front.reassign(G,el.dataset.id,el.value));save();render();}catch(err){toast(err.message,true);render();}return;}
   if(!el||el.id!=='save-file')return;
   const file=el.files&&el.files[0];
   el.value='';
@@ -8755,20 +9489,18 @@ function startHTML(){
   const players=(DATA.programs||[]).reduce((a,p)=>a+p.roster.length,0);
   return `<div class="progress" aria-hidden="true"></div>
   <section class="hero">
-    ${heroCourt()}
-    <div class="hero-glow" aria-hidden="true"></div>
+    ${Art.arena('#1d2a44','#f5b72e','','hero-arena')}
     <div class="hero-inner">
       <p class="kicker">Women's college basketball · 2026-27 · front office sim</p>
       <h1 class="hero-title"><span><i class="outline" style="--d:.15s">Program</i></span><span><i class="solid" style="--d:.3s">Builder</i></span></h1>
       <p class="hero-sub">Take over a real 2026-27 roster. Set the system, run practice, win the recruiting race, and keep the promises you make.</p>
-      <div class="row" style="margin:14px 0 4px"><button class="primary" data-act="demo">Play the demo career ▸</button></div>
+      <div class="hero-cta"><button class="primary" data-act="demo">Play the demo career ▸</button><button data-act="scroll-pick">Pick your program</button></div>
       <div class="hero-facts">
         <div><b>${(DATA.programs||[]).length}</b><span>Programs</span></div>
         <div><b>${players}</b><span>Real players</span></div>
         <div><b>${(DATA.prospects||[]).length}</b><span>4PN recruits</span></div>
         <div><b>4</b><span>AP / week</span></div>
       </div>
-      <div class="scroll-cue"><button class="ghost" data-act="scroll-pick">Pick your program <span class="arrow">↓</span></button></div>
       <p class="hint data-label">${dataLabel()}</p>
     </div>
   </section>
@@ -8814,12 +9546,12 @@ function headerHTML(){
       <p class="meta"><span class="phase${live?' live':''}">${esc(ph)}</span><span>${esc(G.manager)}</span><span>${esc(Core.seasonLabel(G))}</span>${G.career==='asst'?'<span class="badge">Assistant</span>':''}${G.week<24?`<span>${esc(Prog.morning(G).day)} ${esc(Desk.beat(G).label.toLowerCase())}</span>`:''}<span>Week ${G.week}/${Sim.WEEKS}</span><b>${G.record.w}–${G.record.l}</b></p></div>
     </div>
     <div class="controls">
-      ${waiting?`<button class="primary" data-act="game">${Sim.pendingGame(G)?'Sim next game ▸':'Continue ▸'}</button>${Sim.pendingGame(G)&&G.career!=='asst'?'<button class="livebtn" data-act="t-live">● Coach it live</button>':''}`
+      ${out&&G.week<24?`<button class="primary" data-act="fired-go">Skip to the carousel ▸</button>`:waiting?`<button class="primary" data-act="game">${Sim.pendingGame(G)?'Sim next game ▸':'Continue ▸'}</button>${Sim.pendingGame(G)&&G.career!=='asst'?'<button class="livebtn" data-act="t-live">● Coach it live</button>':''}`
         :canRoll?`<button class="primary" data-act="rollover" ${out?'disabled':''}>Start ${esc(nextLabel())} ▸</button>`
-        :off?`<button class="primary" data-act="week">${esc(Desk.stageName(G.week+1))} ▸</button><button data-act="off-skip">Staff, run the offseason</button>`
+        :off?`<button class="primary" data-act="week">${esc(Desk.stageName(G.week+1))} ▸</button><button data-act="off-skip">Skip the offseason</button>`
         :`<button class="${bt.k==='off'||bt.k==='game'?'primary':''}" data-act="week">${bt.k==='game'?'Sim the game ▸':bt.k==='off'?'Next week ▸':'Finish the week'}</button>`}
-      ${canCoachLive()?`<button class="livebtn" data-act="live-start">● Coach it live</button>`:''}
-      ${G.week<24&&!off?'<button data-act="sim">Sim to offseason</button>':''}
+      ${canCoachLive()&&!out?`<button class="livebtn" data-act="live-start">● Coach it live</button>`:''}
+      ${G.week<24&&!off&&!out?'<button data-act="sim">Sim to offseason</button>':''}
     </div>
     <div class="stats">
       <div class="stat"><span>Action points</span><div class="pips">${pips(G.ap)}</div></div>
@@ -8837,6 +9569,7 @@ Object.assign(ICONS,{
   legacy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM17 6h3a3 3 0 01-3 3M7 6H4a3 3 0 003 3"/>',
   media:'<path d="M4 5h13v14H6a2 2 0 01-2-2zM17 9h3v8a2 2 0 01-2 2M8 9h5M8 13h5"/>',
   qa:'<path d="M9 12l2 2 4-4M5 4h14v16H5z"/>',
+  carousel:'<path d="M4 12a8 8 0 0 1 13.700-5.600L20 8.500M20 4v4.500h-4.500M20 12a8 8 0 0 1-13.700 5.600L4 15.500M4 20v-4.500h4.500"/>',
   coach:'<path d="M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 3.6-6 8-6s8 2 8 6"/>',
   analytics:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
   hub:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/>',
@@ -8844,7 +9577,7 @@ Object.assign(ICONS,{
   schedule:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3M8 17.5h7"/>',
   program:'<path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9.5 21v-6h5v6M9 10.5h.01M15 10.5h.01"/>'
 });
-const TABS=[['hub','Hub'],['board','Recruit'],['roster','Roster'],['tactics','Tactics'],['schedule','Schedule'],['analytics','Data'],['media','Media'],['legacy','Legacy'],['coach','Coach'],['promises','Promises'],['program','Program'],['postseason','Brackets'],['history','History'],['qa','QA']];
+const TABS=[['hub','Hub'],['board','Recruit'],['roster','Roster'],['tactics','Tactics'],['schedule','Schedule'],['analytics','Data'],['media','Media'],['legacy','Legacy'],['coach','Coach'],['carousel','Carousel'],['promises','Promises'],['program','Program'],['postseason','Brackets'],['history','History'],['qa','QA']];
 const PAGES={
   hub:['Coach\'s <em>desk</em>','Next opponent, where your edge comes from, and what needs you this week.'],
   board:['Recruiting <em>war room</em>','Discover, evaluate, court, close, retain. You cannot chase everyone: who you leave on the watchlist is a decision.'],
@@ -8854,6 +9587,7 @@ const PAGES={
   legacy:['Your <em>legacy</em>','The résumé, the rivals, the honors and the record book.'],
   media:['Media <em>desk</em>','Headlines, both polls, the podium and the recruiting calendar.'],
   qa:['Developer <em>QA</em>','Loop check, merge check, cleanup scan, the build checklist and the launch tests, all on a copy of your save.'],
+  carousel:['Coaching <em>carousel</em>','Every job, every move, and where your people end up.'],
   coach:['The <em>coach</em>','Your profile, your skill tree, and who is calling about you.'],
   analytics:['Analytics <em>hub</em>','What the numbers say about how you win and lose.'],
   promises:['Promise <em>ledger</em>','Every promise is judged when the season ends. Log follow-ups as evidence, repair the ones you break.'],
@@ -8896,7 +9630,7 @@ function nextGameCard(){
   const sc=Coach.scout(G,ng.opp),ours=Sim.teamStrength(G,ng.opp);
   const p=1/(1+Math.exp(-(ours-ng.oppOvr+(ng.home?2.5:0))/7));
   const inWeeks=ng.week-G.week;
-  return `<article class="card nextgame reveal">
+  return `<article class="card nextgame reveal"><div class="scene">${Art.arena(...colors(ng.home||ng.neutral?G.school:ng.opp),ng.home?G.school:ng.neutral?'':ng.opp)}</div>
     <header><p class="kicker">Next game · ${inWeeks<=1?'this week':`in ${inWeeks} weeks`} · ${ng.conf?'Conference':'Non-conference'}</p>${G.coach.prep?'<span class="badge good">Film prepped</span>':''}</header>
     <div class="versus">
       <div class="side">${crest(G.school,true)}<b>${esc(G.school)}</b><span class="rate ${tier(ours)}">${Math.round(ours)}</span></div>
@@ -8905,7 +9639,7 @@ function nextGameCard(){
     </div>
     <div class="winbar"><i style="width:${Math.round(p*100)}%"></i></div>
     <div class="chips tags"><span>They run <b>${esc(sc.style.off)}</b></span><span>They defend <b>${esc(sc.style.def)}</b></span><span>Pace <b>${esc(sc.style.pace)}</b></span></div>
-    ${noteHTML(ng.opp)}<ul class="tips">${sc.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    ${rivalBench(ng.opp)}${noteHTML(ng.opp)}<ul class="tips">${sc.tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
     <div class="row">${canCoachLive()?`<button class="primary" data-act="live-start">Coach it live ▸</button>`:''}<button data-act="tab" data-tab="tactics">Adjust tactics</button><button class="ghost" data-act="tab" data-tab="schedule">Scouting report</button></div>
   </article>`;
 }
@@ -8947,9 +9681,11 @@ function practiceStrip(){
     <div class="seg" role="group" aria-label="Practice intensity">${Object.entries(Coach.INTENSITY).map(([k,f])=>`<button class="${pr.intensity===k?'active':''}" data-act="practice" data-field="intensity" data-val="${k}">${esc(f.label)}</button>`).join('')}</div>`;
 }
 function hubHTML(){
+  if(Desk.fired(G)&&G.week<24)return `<div class="hub">${firedCard()}<article class="card reveal wide">${sec('Newsroom')}<ul class="feed">${G.news.slice(0,8).map(n=>`<li><span class="when">S${n.season} · W${n.week}</span>${esc(n.text)}</li>`).join('')}</ul></article></div>`;
   const ng=Coach.nextGame(G),rep=Coach.report(G,ng&&G.week<=20?ng.opp:null),al=alerts();
   return `<div class="hub">
-    ${firedCard()}${offseasonCard()}${presserCard()}${dayCard()}
+    ${firedCard()}${offseasonCard()}${Desk.fired(G)?'':presserCard()+dayCard()}
+    ${boardCard()}
     ${G.week<24?nextGameCard():''}
     ${Prog.canEdit(G)&&G.week<=4?`<article class="card reveal"><header><h2>Your non-conference schedule is open</h2><span class="badge gold">Until week 5</span></header><p class="meta">Book eight games: who, where, and how much they pay or cost.</p><div class="row"><button class="primary" data-act="tab" data-tab="schedule">Build the schedule ▸</button></div></article>`:''}${realignCard()}
     ${fitCard()}
@@ -9063,7 +9799,7 @@ function lineupCard(){
   const five=(G.lineup||[]).map(id=>G.roster.find(p=>p.id===id)).filter(Boolean);
   const tiles=Array.from({length:5},(_,i)=>{
     const p=five[i];
-    return p?`<button class="ptile ${tier(p.ovr)}" data-act="player" data-id="${p.id}">${jersey(p.num,G.school)}
+    return p?`<button class="ptile ${tier(p.ovr)}" data-act="player" data-id="${p.id}">${Art.bust(p.num,...colors(G.school),p.id)}
         <span class="pt-ovr">${p.ovr}</span><b>${esc(p.name.split(' ').slice(-1)[0])}</b><small>${esc(p.pos)} · ${p.cls}${p.ht?` · ${esc(p.ht)}`:''}</small>
         <span class="pt-bars"><i class="${moodClass(p.morale??70)}" style="width:${Math.round(p.morale??70)}%" title="Morale"></i><i class="legs" style="width:${100-Math.round(p.fatigue||0)}%" title="Legs"></i></span></button>`
       :`<div class="ptile open"><b>Open</b><small>filled by rating</small></div>`;
@@ -9113,7 +9849,7 @@ function playerHTML(){
   const rows=Coach.ATTRS.map(([k,l])=>`<button class="arow${p.focus===k?' active':''}" data-act="focus" data-id="${p.id}" data-key="${k}" title="Make this her development focus">
     <span>${esc(l)}${w[k]>=.15?'<em>key</em>':''}</span><span class="track ${mClass(p.attr[k])}"><i style="width:${clamp(p.attr[k],0,100)}%"></i></span><b>${p.attr[k]}</b></button>`).join('');
   return {key:'pl'+p.id,html:`<div class="modal pmodal" role="dialog" aria-modal="true" aria-label="${esc(p.name)}">
-    <div class="pm-head">${jersey(p.num,G.school,'lg')}
+    <div class="pm-head"><span class="pmbust">${Art.bust(p.num,...colors(G.school),p.id)}</span>
       <div><p class="kicker">${esc(Coach.archetype(p))}</p><h2>${esc(p.name)}</h2>
       <p class="meta">${esc(p.pos)} · ${p.cls}${p.ht?` · ${esc(p.ht)}`:''} · ${starting?'Starter':'Bench'}${p.injured?` · out ${p.injuredWeeks}w`:''}</p></div>
       <div class="pm-ovr">${ovr(p.ovr)}<span class="pot g${Coach.potGrade(p)}">POT ${p.pot}</span></div>
@@ -9376,12 +10112,14 @@ function courtSVG(m){
     ball=`<circle class="ball" r="9" data-path="${path.map(p=>p.map(Math.round).join(',')).join(' ')}" cx="0" cy="0" transform="translate(${path[path.length-1].map(Math.round).join(' ')})"/>`;
     if(!L.to&&!L.ft&&L.x){const [sx,sy]=place([L.x,L.y]);mark=`<g class="shotmark ${L.made?'made':'miss'}" transform="translate(${sx} ${sy})">${L.made?'<circle r="26"/>':'<path d="M-12-12 12 12M12-12-12 12"/>'}</g>`;}
   }
+  const hc=colors(m.home?m.us.name:m.them.name);
   const half=x=>`<path d="M${x?940:0} 30H${x?801:139}A232 232 0 0 ${x?0:1} ${x?801:139} 470H${x?940:0}"/><rect x="${x?750:0}" y="170" width="190" height="160"/><circle cx="${x?750:190}" cy="250" r="60"/><circle class="rimc" cx="${x?887:53}" cy="250" r="9"/><path d="M${x?900:40} 220V280"/>`;
   return `<svg class="lcourt" viewBox="0 0 940 500" role="img" aria-label="Court">
-    <defs><linearGradient id="lwood" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#3b2b18"/><stop offset="1" stop-color="#22190e"/></linearGradient></defs>
+    <defs><linearGradient id="lwood" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#a87a45"/><stop offset="1" stop-color="#7d5830"/></linearGradient><pattern id="lplank" width="260" height="34" patternUnits="userSpaceOnUse"><path d="M0 0H260M0 17H260M70 0V17M200 17V34" stroke="#000" stroke-opacity=".09" stroke-width="1.200"/></pattern></defs>
     <rect class="lfloor" width="940" height="500" rx="10"/>
+ <rect width="940" height="500" rx="10" fill="url(#lplank)"/><g fill="${hc[0]}"><path d="M0 0H940V16H0ZM0 484H940V500H0Z"/><rect x="0" y="170" width="190" height="160" opacity=".82"/><rect x="750" y="170" width="190" height="160" opacity=".82"/><circle cx="470" cy="250" r="60" opacity=".9"/></g>
     <g class="llines"><rect x="1" y="1" width="938" height="498" rx="10"/><path d="M470 0V500"/><circle cx="470" cy="250" r="60"/>${half(0)}${half(1)}</g>
-    <text class="lmono" x="470" y="262" text-anchor="middle">${esc(initials(m.home?m.us.name:m.them.name))}</text>
+    <text class="lmono" x="470" y="268" text-anchor="middle" style="fill:${hc[1]}">${esc(initials(m.home?m.us.name:m.them.name))}</text>
     ${mark}${dots.join('')}${ball}
   </svg>`;
 }
@@ -9621,6 +10359,7 @@ function meetingHTML(m){
 function dayCard(){
   const pg=PGS(),c=pg.cal,pl=Prog.plan(G),today=pl[c.day];
   if(G.week>=23||Sim.queuedTournament(G))return '';
+  if(Desk.fired(G))return '';
   const mo=Prog.morning(G),bt=Desk.beat(G),asst=G.career==='asst';
   let meet=null;try{meet=Prog.meeting(G);}catch(e){meet=null;}
   const lab=p=>p.done?(Prog.ACTS[p.done]?Prog.ACTS[p.done].label:p.done==='game'?'Game':'Off'):p.type==='game'?'Game':p.type==='off'?'Off':'—';
@@ -9643,7 +10382,7 @@ function dayCard(){
       <div class="row"><button class="primary" data-act="eve-home">Go home ▸</button></div>`;
   }
   const beats=['morning','afternoon','evening'].includes(bt.k)&&!meet?`<ol class="beats">${Desk.BEATS.map((b,i)=>`<li class="${i===bt.i?'now':i<bt.i?'done':''}">${b}</li>`).join('')}</ol>`:'';
-  return `<article class="card daycard reveal"><header><div><p class="kicker">${meet?'Staff meeting':esc(bt.label)} · ${esc(mo.date)}</p><h2 class="dayclock">${esc(mo.full)}, ${esc(bt.time)}</h2></div><span class="badge">${G.ap} AP</span></header>
+  return `<article class="card daycard bt-${meet?'morning':bt.k} reveal"><header><div><p class="kicker">${meet?'Staff meeting':esc(bt.label)} · ${esc(mo.date)}</p><h2 class="dayclock">${esc(mo.full)}, ${esc(bt.time)}</h2></div><span class="badge">${G.ap} AP</span></header>
     ${mo.note&&!meet?`<p class="whyline">${esc(mo.note)}</p>`:''}${beats}${meet?'':planStrip()}${body}
     <ol class="days">${pl.map(p=>`<li class="${p.now?'now':''}${p.done?' done':''} ${p.type}"><span>${p.day}</span><b>${esc(lab(p))}</b></li>`).join('')}</ol>
     ${bt.k==='game'||bt.k==='off'?'':`<div class="row"><button class="ghost" data-act="week">Staff, finish the week</button></div>`}</article>`;
@@ -9665,9 +10404,123 @@ function presserCard(){
 function adHTML(){
   if(!G)return '';const v=Desk.adView(G);if(!v)return '';
   return {key:'ad'+G.season+G.pg.ad.week,html:`<div class="modal room" role="dialog" aria-modal="true" aria-label="Athletic director">
-    <p class="kicker">The athletic director's office</p><h2>${esc(v.why)}</h2><p class="whyline">${esc(v.line)}</p>
+    <div class="adhead">${face(v.name,G.school,50,'lg')}<div><p class="kicker">${esc(v.name)} · athletic director</p><h2>${esc(v.why)}</h2></div></div><p class="whyline">${esc(v.line)}</p>
     ${v.done?'':`<div class="roomopts">${v.opts.map(o=>`<button data-act="ad-a" data-key="${o.k}"><b>${esc(o.l)}</b><small>${esc(o.n)}</small></button>`).join('')}</div>`}
     <div class="row"><button class="${v.done?'primary':'ghost'}" data-act="ad-close">${v.done?'Back to work':'Not now'}</button></div></div>`};
+}
+/* ================= the front office: director, review, carousel ================= */
+const colorsOf=n=>n?colors(n):['#2a3140','#c3cad5'];
+const face=(name,school,age,cls)=>{const [a,b]=colorsOf(school);return `<span class="pic ${cls||''}">${Art.face(name,a,b,age)}</span>`;};
+const starsOf=n=>`<span class="stars" aria-label="${n} star${n===1?'':'s'}">${'★'.repeat(n)}</span>`;
+function goalList(L,final){
+  return `<ul class="goals">${L.map(q=>{const st=final?(q.ok?'met':'missed'):q.state,pct=Math.round(clamp(q.now/Math.max(1,q.n),0,1)*100);
+    return `<li class="${st}"><i aria-hidden="true">${st==='met'?'✓':st==='missed'?'✕':''}</i><div><b>${esc(q.text)}</b><span class="gbar"><em style="width:${pct}%"></em></span></div><small>${q.n>1?`${q.now} / ${q.n}`:st==='met'?'Done':st==='missed'?'Missed':'Open'}</small></li>`;}).join('')}</ul>`;
+}
+function dial(v,label){
+  const c=v>=70?'var(--green)':v>=56?'var(--lime)':v>=42?'var(--orange)':'var(--red)',a=Math.PI*(1-clamp(v,0,100)/100),x=60+46*Math.cos(a),y=60-46*Math.sin(a);
+  return `<div class="dial" style="--c:${c}"><svg viewBox="0 0 120 70" role="img" aria-label="Job security ${Math.round(v)} of 100"><path d="M14 60A46 46 0 0 1 106 60" class="dt"/>${v>1?`<path d="M14 60A46 46 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}" class="df"/>`:''}</svg><b>${Math.round(v)}</b><span>${esc(label)}</span></div>`;
+}
+/* the short version, on the hub */
+function boardCard(){
+  const b=Front.board(G);if(!b||G.week>=24||Desk.fired(G))return '';
+  const s=Prog.security(G),st=Front.STYLE[b.style],fresh=!b.goals.stance&&!(G.schedule||[]).some(x=>x.played),u=b.ult&&!b.ult.res?b.ult:null;
+  const pl=(G.schedule||[]).filter(x=>x.played),uw=u?pl.slice(u.from).filter(x=>x.result==='W').length:0;
+  return `<article class="card boardc reveal${u?' hot':''}"><header>${face(b.name,G.school,50)}<div><h2>${esc(b.name)}</h2><p class="meta">Athletic director · ${esc(st.label)}</p></div>${dial(s.v,s.label)}</header>
+    ${u?`<p class="ultim"><b>Win ${u.need} of ${u.of}.</b> ${uw} win${uw===1?'':'s'} so far, ${u.of-(pl.length-u.from)} left to play.</p>`:''}
+    ${goalList(Front.goalLines(G))}
+    ${fresh?`<p class="meta">${esc(st.note)} Set the bar before the first game.</p><div class="row"><button class="primary" data-act="stance" data-key="agree">Agree to these</button><button data-act="stance" data-key="higher">Aim higher · +$60,000</button><button class="ghost" data-act="stance" data-key="time">Ask for time</button></div>`:''}</article>`;
+}
+/* the long version, on the Coach page */
+function securityHTML(){
+  const s=Prog.security(G),b=Front.board(G);if(!b)return '';
+  const st=Front.STYLE[b.style],f=Front.FUSE[b.fuse];
+  return `${sec('The athletic director','who you answer to, and what she wants')}<section class="split"><article class="card boardc reveal"><header>${face(b.name,G.school,50,'lg')}<div><h2>${esc(b.name)}</h2><p class="meta">${esc(st.label)}. ${esc(st.note)}</p><p class="meta"><b>${esc(f[0])}.</b> ${esc(f[1])}</p></div></header>${goalList(Front.goalLines(G))}
+      ${b.hist.length?`<table class="kv">${b.hist.slice(0,5).map(h=>`<tr><th>${esc(h.y)}</th><td>${esc(h.rec)} · ${h.met} of ${h.of} goals · <b>${esc(h.grade)}</b></td></tr>`).join('')}</table>`:'<p class="hint">Your first review comes in portal week.</p>'}</article>
+    <article class="card reveal"><header><h2>Job security</h2></header><div class="center">${dial(s.v,s.label)}</div>
+      <ul class="lnotes">${s.parts.map(([l,v])=>`<li>${esc(l)} <b class="${v>0?'pos':v<0?'neg':''}">${sgn(v)}</b></li>`).join('')}</ul>
+      <p class="hint">Fall behind and it goes in order: a warning, an ultimatum with a number on it, then the door.</p></article></section>`;
+}
+function reviewHTML(){
+  const b=G&&Front.board(G),r=b&&b.rev;if(!r||r.season!==G.season||r.seen||G.week<24||G.pg.sel&&G.pg.sel.season===G.season&&!G.pg.sel.seen)return '';
+  const opts=Front.pleaView(G),gone=r.out==='fired'||r.out==='resign';
+  const head={extend:'You are getting an extension',safe:'You are coming back',prove:'One more year',plea:'Convince me',fired:`${G.school} is making a change`,resign:'You walked away'}[opts.length?'plea':r.out];
+  return {key:'rev'+G.season+r.status,html:`<div class="modal review ${gone?'gone':r.out}" role="dialog" aria-modal="true" aria-label="Season review">
+    <div class="rv-top">${Art.arena(...colorsOf(G.school),'',gone?'dark':'')}${face(b.name,G.school,50,'lg')}<span class="stamp" aria-label="Season grade ${esc(r.grade)}">${esc(r.grade)}</span></div>
+    <p class="kicker">Season review · ${esc(b.name)}</p><h2>${esc(head)}</h2>
+    <p class="meta"><b>${G.record.w}–${G.record.l}.</b> Job security ${r.v}. ${r.goals.filter(q=>q.ok).length} of ${r.goals.length} goals met.</p>
+    ${goalList(r.goals,true)}${r.res?`<p class="whyline">${esc(r.res)}</p>`:''}
+    ${opts.length?`<p class="meta">She has not decided. You get one answer.</p><div class="roomopts">${opts.map(o=>`<button data-act="plea" data-key="${o.k}"><b>${esc(o.l)}</b><small>${esc(o.n)}${o.odds?` <em>${esc(o.odds)}.</em>`:''}</small></button>`).join('')}</div>`:''}
+    <div class="row"><button class="${opts.length?'ghost':'primary'}" data-act="rev-close">${opts.length?'Sleep on it':gone?'See who is calling ▸':'Back to work ▸'}</button></div></div>`};
+}
+function firedCard(){
+  const f=Desk.fired(G);if(!f)return '';
+  const wait=G.week<24;
+  return `<article class="card daycard firedc reveal"><div class="scene">${Art.arena(...colorsOf(G.school),'','dark')}</div><header><div><p class="kicker">${esc(Core.seasonLabel(G))}${f.mid?` · week ${f.week}`:''}</p><h2 class="bigline">${f.how==='Resigned'?`You resigned at ${esc(G.school)}`:`${esc(G.school)} let you go`}</h2></div><span class="badge bad">${esc(f.record)}</span></header>
+    <p class="meta">${f.ad?`${esc(f.ad)} made the call. `:''}${f.buyout?`Your buyout is ${money(f.buyout)}. `:''}The year goes on your résumé.</p>
+    ${wait?`<p class="meta">An interim finishes the season. The phone starts ringing when the carousel opens in week 24.</p><div class="row"><button class="primary" data-act="fired-go">Skip to the carousel ▸</button></div>`:jobsHTML()}</article>`;
+}
+/* ---- your staff ---- */
+const roleSwap=a=>`<select data-act-change="asst-role" data-id="${esc(a.id)}" aria-label="Move ${esc(a.name)} to another job"><option value="">Move her to…</option>${Object.entries(Prog.ROLES).filter(([k])=>k!==a.role).map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('')}</select>`;
+function offerHTML(a,e){
+  const p=Math.round(Front.stayChance(a,e)*100);
+  return `<div class="offer"><p>${crest(e.suitor)}<span><b>${esc(e.suitor)}</b> wants her as ${esc(e.job)}.${e.hc?` A raise keeps her about ${p}% of the time.`:' A raise keeps her.'}</span></p>
+    <div class="chips"><button class="${e.hc?'':'primary'}" data-act="asst-match" data-id="${a.id}" ${G.budget<e.raise?'disabled':''}>${e.hc?'Try to keep her':'Keep her'} · ${money(e.raise)}</button><button class="${e.hc?'primary':''}" data-act="asst-back" data-id="${a.id}">${e.hc?'Back her for the job':'Wish her well'}</button></div></div>`;
+}
+function staffRow(role,car,open){
+  const pg=PGS(),a=pg.assts.find(x=>x.role===role),e=a&&car&&car.ev.find(x=>x.id===a.id&&x.status==='open');
+  if(!a)return `<article class="card coachc vacancy reveal"><div class="cc-top"><span class="pic empty" aria-hidden="true">?</span><div><h2>Open</h2><p class="meta">${esc(Prog.ROLES[role])}</p></div></div><p class="meta">Hire from the market below, or an interim fills in.</p></article>`;
+  const eff=role==='rec'?`Pipeline: <b>${esc(a.region)}</b>. Recruits from there gain momentum on their own.`:role==='off'?`Execution on every call <b>${sgn(Math.round((a.rating-70)/45*10)/10)}</b>.`:`Reads their calls <b>${sgn(Math.round((a.rating-70)/45*10)/10)}</b>.`,rd=Front.ready(a);
+  const p=rd>=88?'Ready for a big job':rd>=81?'Ready for a head job':rd>=73?'A small program would take her now':rd>=68?'Close to a first head job':'Still learning';
+  return `<article class="card coachc reveal${e?' wanted':''}"><div class="cc-top">${face(a.name,G.school,a.age)}<div><h2>${esc(a.name)}</h2><p class="meta">${a.assoc?'<span class="badge gold">Associate head coach</span> ':''}${esc(Prog.ROLES[role])}</p></div><span class="rate ${tier(a.rating)}">${a.rating}</span></div>
+    <p class="meta">${eff}</p><p class="meta">${money(a.salary)} · year ${a.yrs+1} · age ${a.age}. ${p}.</p>
+    ${e?offerHTML(a,e):`<div class="chips">${pg.assts.some(x=>x.assoc)||/interim/.test(a.name)?'':`<button data-act="asst-assoc" data-id="${a.id}" ${G.budget<Front.assocCost(a)?'disabled':''}>Name associate head coach · ${money(Front.assocCost(a))}</button>`}${open?`${roleSwap(a)}<button class="ghost" data-act="asst-go" data-id="${a.id}">Let her go</button>`:''}</div>`}</article>`;
+}
+function marketHTML(car){
+  const pg=PGS();if(!car||!car.pool.length)return '';
+  return `${sec('On the market','signing fee is a quarter of salary')}<div class="cards">${car.pool.slice().sort((a,b)=>b.rating-a.rating).map(c=>{const taken=pg.assts.some(a=>a.role===c.role),fee=Math.round(c.salary*.25/500)*500;
+    return `<article class="card coachc reveal${c.back?' mine':''}"><div class="cc-top">${face(c.name,c.back?G.school:'',c.age)}<div><h2>${esc(c.name)}</h2><p class="meta">${esc(Prog.ROLES[c.role])}</p></div><span class="rate ${tier(c.rating)}">${c.rating}</span></div>
+      <p class="meta">${esc(c.from||'')} ${c.role==='rec'?`Pipeline: <b>${esc(c.region)}</b>.`:''}</p>
+      <div class="chips"><button data-act="asst-hire" data-id="${c.id}" ${taken||G.budget<fee?'disabled':''}>${taken?'That chair is filled':`Hire · ${money(fee)}`}</button></div></article>`;}).join('')}</div>`;
+}
+const liveCar=()=>{const c=PGS().car;return c&&c.season===G.season&&!c.closed?c:null;};
+function staffHTML(){
+  if(G.career==='asst')return '';
+  const car=liveCar(),open=G.week>=24;
+  return `${sec('Your bench',`payroll ${money(Prog.payroll(G))} a season`)}<div class="cards three">${Object.keys(Prog.ROLES).map(r=>staffRow(r,car,open)).join('')}</div>${marketHTML(car)}`;
+}
+/* ---- the carousel page ---- */
+const WHY={fired:'Fired',retired:'Retired',hired:'Hired away',pro:'Left for the pros',left:'Left'};
+function chainHTML(l){
+  return `<li class="chain reveal"><ol>${l.map((o,i)=>`<li class="${o.mine?'mine':''}${o.you?' you':''}">${crest(o.school)}<div><b>${esc(o.school)}</b><small>${esc(o.who)} · ${WHY[o.why]||''}</small></div><span class="arr" aria-hidden="true"></span><div class="in">${o.by?`<b>${esc(o.by)}</b><small>${esc(o.fromRole==='Head coach'?`from ${o.from}`:o.fromRole)}</small>`:`<b class="gold">Open</b><small>${starsOf(o.p)}</small>`}</div></li>`).join('')}</ol></li>`;
+}
+function treeHTML(){
+  const T=Front.tree(G);
+  if(!T.length)return `<article class="card reveal"><h2>Your coaching tree</h2><p class="meta">Nobody yet. Assistants grow when you win and stay together. Back one for a head job and her record shows up here every season.</p></article>`;
+  const heads=T.filter(t=>!t.side),side=T.filter(t=>t.side);
+  return `<article class="card treec reveal"><header><h2>Your coaching tree</h2><span class="badge gold">${heads.filter(t=>t.on).length} head coach${heads.filter(t=>t.on).length===1?'':'es'}</span></header>
+    <div class="ctree"><div class="root">${face(G.manager,G.school,48)}<b>${esc(G.manager)}</b></div><ul>${heads.map(t=>`<li class="${t.on?'':'off'}">${face(t.name,t.on?t.school:'',42)}<div><b>${esc(t.name)}</b><small>${t.on?`Head coach, ${esc(t.school)}`:`${esc(t.end||'Out of a job')}${t.end==='Back on your staff'?'':`, last at ${esc(t.school)}`}`}</small></div><span>${t.w+t.l?`${t.w}–${t.l}`:'New'}${t.titles?` · ${t.titles} title${t.titles===1?'':'s'}`:''}</span></li>`).join('')}
+      ${side.map(t=>`<li class="side">${face(t.name,t.school,38)}<div><b>${esc(t.name)}</b><small>${esc(t.job)}, ${esc(t.school)}</small></div><span>Assistant</span></li>`).join('')}</ul></div></article>`;
+}
+function carouselHTML(){
+  const c=Front.ensure(G),off=G.week>=24,op=c.open,free=op.filter(o=>!o.by).sort((a,b)=>b.p-a.p),ch=Front.chains(G).filter(l=>l.length>1||l[0].by),hot=Front.seats(G),car=liveCar(),mine=G.career!=='asst'&&car?car.ev.filter(e=>e.status==='open'):[];
+  const log=c.log.filter(x=>x.season===G.season&&!x.y).slice(0,40),old=c.log.filter(x=>x.season!==G.season||x.y).slice(0,14);
+  const jobs=G.week===25||Desk.fired(G)&&G.week>=24?jobsHTML():'';
+  const strip=`<div class="crstrip reveal"><div><b>${op.length}</b><span>Jobs opened</span></div><div><b>${free.length}</b><span>Still open</span></div><div><b>${op.filter(o=>o.by).length}</b><span>Filled</span></div><div><b>${ch.length?Math.max(...ch.map(l=>l.length)):0}</b><span>Longest chain</span></div></div>`;
+  return `<section class="crhead reveal"><div class="scene">${Art.arena(...colorsOf(G.school),'')}</div><p class="kicker">${off?`Offseason · week ${G.week-23} of 5`:`Week ${G.week}`}</p><h2 class="bigline">${off?(free.length?`${free.length} job${free.length===1?' is':'s are'} open`:'The carousel has stopped'):op.length?`${op.length} job${op.length===1?' has':'s have'} already opened`:'The seats are warming up'}</h2>
+      <p class="meta">${off?'The biggest jobs fill first. When a sitting coach takes one, her old job opens next.':'Most jobs open in week 24, after the national tournament. A few coaches do not make it that far.'}</p>${op.length?strip:''}</section>
+    ${mine.length?`${sec('Your staff is wanted','decide before staff week ends')}<div class="cards three">${mine.map(e=>staffRow((PGS().assts.find(a=>a.id===e.id)||{}).role,car,true)).join('')}</div>`:''}
+    ${jobs?`<article class="card reveal" style="margin-top:14px">${jobs}</article>`:''}
+    ${free.length?`${sec('Open jobs')}<ul class="jobsgrid">${free.map(o=>`<li class="reveal">${crest(o.school)}<div><b>${esc(o.school)}</b><small>${starsOf(o.p)} ${esc(((DATA.programs||[]).find(p=>p.school===o.school)||{}).conference||'')}</small></div><span class="badge${o.why==='fired'?' bad':''}">${o.interim&&G.week<24?'Interim':WHY[o.why]}</span></li>`).join('')}</ul>`:''}
+    ${ch.length?`${sec('Who moved','one hire opens the next job')}<ul class="chains">${ch.slice(0,14).map(chainHTML).join('')}</ul>`:''}
+    <section class="split" style="margin-top:18px">${treeHTML()}
+      <article class="card reveal"><header><h2>Hot seat</h2><span class="badge">record against talent</span></header>${hot.length?`<ul class="seats">${hot.slice(0,8).map(h=>`<li>${face(h.name,h.school,44)}<div><b>${esc(h.name)}${h.mine?' <span class="badge gold">Your tree</span>':''}</b><small>${esc(h.school)} · ${h.record} · year ${h.years}</small></div><span class="heat" style="--h:${h.heat}%"><i></i><b>${h.heat}</b></span></li>`).join('')}</ul>`:'<p class="meta">Games start in week 5.</p>'}</article></section>
+    ${log.length?`${sec('The wire','every move this year')}<ul class="wire">${log.map(x=>`<li class="${x.mine?'mine':''}"><span>W${x.week}</span>${esc(x.text)}</li>`).join('')}</ul>`:''}
+    ${old.length?`<details class="why"><summary>Past years</summary><ul class="wire">${old.map(x=>`<li class="${x.mine?'mine':''}"><span>${x.y?x.y+1:'S'+x.season}</span>${esc(x.text)}</li>`).join('')}</ul></details>`:''}`;
+}
+/* the other bench, on the next-game card */
+function rivalBench(opp){
+  const h=Front.coachOf(G,opp);if(!h)return '';
+  return `<div class="bench">${face(h.n,opp,h.a)}<p><b>${esc(h.n)}</b> ${h.t?'<span class="badge gold">Worked for you</span>':''}<small>${h.y<=1?'First year there':`Year ${h.y} there`} · rated ${h.r}</small></p></div>`;
 }
 /* ---- offseason, one week at a time ---- */
 function offseasonCard(){
@@ -9677,10 +10530,7 @@ function offseasonCard(){
   if(s.key==='staff'){
     const car=PGS().car,pg=PGS();
     if(asst)body='<p class="meta">Your phone is the one that matters this week. Any offers are below.</p>';
-    else body=`<ul class="stlist">${Object.keys(Prog.ROLES).map(role=>{
-      const a=pg.assts.find(x=>x.role===role),e=a&&car&&car.ev.find(x=>x.id===a.id&&x.status==='open'),pool=(car&&car.pool||[]).filter(x=>x.role===role).sort((x,y)=>y.rating-x.rating);
-      return `<li><div class="rhead"><b>${esc(a?a.name:'Vacant')}</b><small>${esc(Prog.ROLES[role])}${a?` · ${a.rating} · ${money(a.salary)}`:''}</small>${e?`<span class="badge bad">${esc(e.suitor)} called</span>`:''}</div>
-        <div class="chips">${e?`<button data-act="asst-match" data-id="${a.id}" ${G.budget<e.raise?'disabled':''}>Keep · ${money(e.raise)} raise</button>`:''}${a?`<button class="ghost" data-act="asst-go" data-id="${a.id}">Let her go</button>`:pool.map(x=>`<button data-act="asst-hire" data-id="${x.id}">Hire ${esc(x.name)} · ${x.rating} · ${money(Math.round(x.salary*.25/500)*500)}</button>`).join('')||'<span class="hint">An interim fills in.</span>'}</div></li>`;}).join('')}</ul>`;
+    else body=`<div class="cards three" style="margin-top:12px">${Object.keys(Prog.ROLES).map(r=>staffRow(r,car,true)).join('')}</div>${pg.assts.length<3&&car?marketHTML(car):''}<div class="row"><button data-act="tab" data-tab="carousel">Open the carousel ▸</button></div>`;
     body+=jobsHTML();
   }
   if(s.key==='facility')body=asst?'<p class="meta">The head coach is with the architects.</p>':`<ul class="stlist">${(G.facilities||[]).map(f=>{const c=Desk.projCost(f),max=f.level>=5;return `<li><div class="rhead"><b>${esc(f.name)}</b><small>Level ${f.level} of 5. ${FAC_NOTE[f.id]||''}</small></div>
@@ -9707,11 +10557,6 @@ function jobsHTML(){
   return `<h3 class="subh">Your phone</h3><ul class="stlist">${j.hc.map(x=>`<li><div class="rhead"><b>${esc(x.school)}</b><small>Head coach · ${'★'.repeat(x.prestige)} · ${esc(x.conference)}${x.base?` · ${money(x.base)}`:''}</small></div><div class="chips">${pendingJob===x.index?`<button class="primary" data-act="job-yes" data-i="${x.index}">Confirm</button><button class="ghost" data-act="job-no">Not yet</button>`:`<button data-act="job" data-i="${x.index}">Take the job</button>`}</div></li>`).join('')}
     ${j.asst.map(x=>{const me='a'+x.index;return `<li><div class="rhead"><b>${esc(x.school)}</b><small>Assistant, ${esc(Leg.FOCUS[x.focus].label.toLowerCase())} · ${'★'.repeat(x.prestige)} · ${money(x.base)}</small></div><div class="chips">${pendingJob===me?`<button class="primary" data-act="job-yes" data-asst="1" data-i="${x.index}">Confirm</button><button class="ghost" data-act="job-no">Not yet</button>`:`<button data-act="job" data-asst="1" data-i="${x.index}">Take the job</button>`}</div></li>`;}).join('')}</ul>
     <p class="hint">The league keeps going when you move. ${esc(G.school)} keeps the players, prestige and buildings you leave it.</p>`;
-}
-function firedCard(){
-  const f=Desk.fired(G);if(!f)return '';
-  return `<article class="card daycard firedc reveal"><header><div><p class="kicker">${esc(Core.seasonLabel(G))}</p><h2 class="dayclock">${esc(G.school)} let you go</h2></div><span class="badge bad">${esc(f.record)}</span></header>
-    <p class="meta">Job security finished at ${f.v}. The year goes on your résumé. These programs called anyway.</p>${jobsHTML()}</article>`;
 }
 function resumeHTML(){
   const me=PGS().me,r=me.resume||[];if(!r.length)return '';
@@ -9741,6 +10586,7 @@ const DESK_ACTS={
   'mail-do':el=>Desk.mailDo(G,el.dataset.id),
   'mail-defer':el=>Desk.mailDefer(G,el.dataset.id),
   'mail-ignore':el=>Desk.mailIgnore(G,el.dataset.id),
+  stance:el=>Front.stance(G,el.dataset.key),plea:el=>{Front.plea(G,el.dataset.key);},'rev-close':()=>{G.board.rev.seen=1;},'asst-back':el=>Prog.back(G,el.dataset.id),'asst-assoc':el=>Front.promote(G,el.dataset.id),
   'ad-open':()=>{Desk.adOpen(G);},'ad-a':el=>{Desk.adAnswer(G,el.dataset.key);},'ad-close':()=>{Desk.adClose(G);},
   'pl-tog':el=>{Desk.planToggle(G,el.dataset.key);},
   'note-use':()=>{Desk.noteToggle(G);},
@@ -9907,23 +10753,6 @@ function coachHTML(){
     <article class="card reveal"><header><h2>How you coach</h2></header><ul class="lnotes">${Object.keys(me.skills).map(k=>{for(const b of Object.values(Prog.TREE)){const s=b.skills.find(x=>x[0]===k);if(s)return `<li><b>${esc(s[1])}.</b> ${esc(s[2])}</li>`;}return '';}).join('')||'<li>No skills yet.</li>'}</ul></article>
   </section>${securityHTML()}${sec('Skill tree',`${me.pts} point${me.pts===1?'':'s'} to spend`)}<div class="tree reveal">${tree}</div>${jobs}`;
 }
-function staffHTML(){
-  const pg=PGS(),off=G.week>=24,car=pg.car&&pg.car.season===G.season&&!pg.car.closed?pg.car:null;
-  const eff=a=>a.role==='rec'?`Pipeline: <b>${esc(a.region)}</b>. Recruits from there on your board gain momentum on their own.`:a.role==='off'?`Execution on every call: <b>${sgn(Math.round((a.rating-70)/45*10)/10)}</b>.`:`Recognising their calls: <b>${sgn(Math.round((a.rating-70)/45*10)/10)}</b>.`;
-  const cards=Object.keys(Prog.ROLES).map(role=>{
-    const a=pg.assts.find(x=>x.role===role),e=a&&car&&car.ev.find(x=>x.id===a.id&&x.status==='open');
-    if(!a)return `<article class="card reveal vacancy"><header><h2>${esc(Prog.ROLES[role])}</h2><span class="badge bad">Vacant</span></header><p class="meta">Hire from the candidates below, or an interim fills in when the season starts.</p></article>`;
-    return `<article class="card reveal"><header><h2>${esc(a.name)}</h2><span class="rate ${tier(a.rating)}">${a.rating}</span></header>
-      <p class="kicker">${esc(Prog.ROLES[role])} · ${money(a.salary)} · year ${a.yrs+1}</p><p class="meta">${eff(a)}</p>
-      ${e?`<p class="warn">${esc(e.suitor)} wants her as ${esc(e.job)}.</p><div class="row"><button class="primary" data-act="asst-match" data-id="${a.id}">Match · ${money(e.raise)} raise</button><button class="ghost" data-act="asst-go" data-id="${a.id}">Let her go</button></div>`
-        :off?`<div class="row"><button class="ghost" data-act="asst-go" data-id="${a.id}">Let her go</button></div>`:''}</article>`;
-  }).join('');
-  const pool=car&&car.pool.length?`${sec('Candidates','signing fee is a quarter of salary')}<div class="cards">${car.pool.map(c=>`<article class="card reveal"><header><h2>${esc(c.name)}</h2><span class="rate ${tier(c.rating)}">${c.rating}</span></header>
-      <p class="kicker">${esc(Prog.ROLES[c.role])} · ${money(c.salary)}</p><p class="meta">${c.role==='rec'?`Pipeline: <b>${esc(c.region)}</b>.`:c.role==='off'?'Offensive detail.':'Defensive detail.'}</p>
-      <div class="row"><button data-act="asst-hire" data-id="${c.id}" ${pg.assts.some(a=>a.role===c.role)?'disabled':''}>Hire · ${money(Math.round(c.salary*.25/500)*500)}</button></div></article>`).join('')}</div>`:'';
-  return `${sec('Assistant coaches',`payroll ${money(Prog.payroll(G))} a season · invented staff names`)}<div class="cards">${cards}</div>${pool}`;
-}
-
 window.PB={get G(){return G;}};
 /* ================= v7: schedule builder ================= */
 let slatePick=null,slateFilter='all',slateSite='home';
@@ -9993,13 +10822,6 @@ function mediaHTML(){
     <section class="split" style="margin-top:14px">${classRankHTML()}</section>
     <section class="split" style="margin-top:14px">${pollTable(pl.ap,'AP Top 25','The writers react to last week. First-place votes in brackets.')}${pollTable(pl.co,'Coaches Poll','Stickier: the coaches trust the body of work.')}</section>${log}`;
 }
-function securityHTML(){
-  const s=Prog.security(G),tone=s.v>=68?'good':s.v>=45?'gold':'bad';
-  return `<article class="card reveal"><header><h2>Job security</h2><span class="badge ${tone}">${esc(s.label)}</span></header>
-    <div class="meters">${bar('Security',s.v)}</div>
-    <ul class="lnotes">${s.parts.map(([l,v])=>`<li>${esc(l)} <b class="${v>0?'pos':v<0?'neg':''}">${sgn(v)}</b></li>`).join('')}</ul>
-    <p class="hint">The school expects about ${s.expect}% wins from a program at your level. Offers from bigger jobs come when you beat that.</p></article>`;
-}
 function highsHTML(){
   const H=(G.an&&G.an.highs)||{},T=(G.an&&G.an.thighs)||{},L={pts:'Points',reb:'Rebounds',ast:'Assists',stl:'Steals',tpm:'Threes made'};
   if(!Object.keys(H).length)return '';
@@ -10016,7 +10838,7 @@ const PRD=[
   ['Rivalries: two conference rivals plus one out-of-conference rival per school','built'],['Start-year picker: any recruiting class from 2015 to 2026, or today','built'],['Big 12 with real 2026-27 rosters','built'],['The American and the SoCon with made-up rosters','built'],
   ['Historic recruiting classes 2015 to 2025 load year by year','built'],['NIL locked before 2022, unlocked from 2022','built'],
   ['Career mode: assistant to head coach, separate legacies','built'],['4PN signup link-out (no email stored)','built'],['Developer QA tab','built'],
-  ['2014-15 rosters for 64 programs and the 2014-15 conferences','built'],['2014-15 rosters for the other 62 programs (generated for now)','pending'],['The day as three beats: morning mail, afternoon work, evening','built'],['Press conferences, AD check-ins, five kinds of player talk','built'],['Monday plan: starter, doghouse, calls, take-away','built'],['One plain sentence per possession; installable sets; scouting note','built'],['Offseason by weeks, firing, leaving, assistant jobs, résumé','built'],['Historic rosters for start years other than 2014','pending'],
+  ['2014-15 rosters for 64 programs and the 2014-15 conferences','built'],['2014-15 rosters for the other 62 programs (generated for now)','pending'],['The day as three beats: morning mail, afternoon work, evening','built'],['Press conferences, AD check-ins, five kinds of player talk','built'],['Monday plan: starter, doghouse, calls, take-away','built'],['One plain sentence per possession; installable sets; scouting note','built'],['Athletic director goals, ultimatums and season reviews','built'],['League-wide coaching carousel, coaching tree, staff moves','built'],['Offseason by weeks, firing, leaving, assistant jobs, résumé','built'],['Historic rosters for start years other than 2014','pending'],
   ['2018 class from a PN/4PN file (current file is ESPN)','pending'],
   ['Real email capture on a back end','pending'],['Assistant can be let go after bad reviews','pending']];
 const genProg=()=>{const p=(DATA.programs||[]).find(x=>x.school===G.school);return !!(p&&p.gen);};
@@ -10143,7 +10965,7 @@ function legacyHTML(){
     <article class="card reveal"><header><h2>Contract</h2><span class="badge">${c.left} of ${c.years} years left</span></header>
       <table class="kv"><tr><th>School</th><td>${esc(c.school)}</td></tr><tr><th>Base salary</th><td>${money(c.base)}</td></tr><tr><th>Incentives</th><td>${money(c.bonus)}</td></tr><tr><th>Career</th><td>${me.rec.w+G.record.w}–${me.rec.l+G.record.l} · ${me.rec.stops.map(esc).join(' → ')}</td></tr></table>
       <p class="hint">When the deal runs out, a secure coach is extended four years with a raise; anyone else gets one year to prove it.</p>
-      ${x.tree.length?`<h3 class="subh">Coaching tree</h3><ul class="lnotes">${x.tree.slice().reverse().map(t=>`<li><b>${esc(t.name)}</b> → ${esc(t.job)}, ${esc(t.school)} (S${t.season})</li>`).join('')}</ul>`:''}</article>
+      <div class="row"><button class="ghost" data-act="tab" data-tab="carousel">Your coaching tree ▸</button></div></article>
   </section>
   ${sec('Rivalries','')}<div class="cards">${x.rivals.map(rivalCard).join('')}</div>
   ${awards.length?`${sec('Honors','national and conference awards, every season')}<div class="cards">${awards.slice(0,4).map(a=>`<article class="card reveal"><header><h2>Season ${a.season}</h2><span class="badge">Coach of the Year: ${esc(a.coy||'—')}</span></header>
@@ -10153,7 +10975,7 @@ function legacyHTML(){
   ${recs.length?`${sec('Record book',esc(G.school))}<div class="tablewrap reveal"><table class="grid boxt"><thead><tr><th>Record</th><th>Mark</th><th>Holder</th><th>Season</th></tr></thead><tbody>${recs.map(q=>`<tr><td>${esc(q.label)}</td><td><b>${q.v}${esc(q.fmt||'')}</b></td><td>${esc(q.who)}</td><td>${q.season}</td></tr>`).join('')}</tbody></table></div>`:''}
   ${x.archives.length?`${sec('Program archive','players who finished their careers here')}<div class="tablewrap reveal"><table class="grid boxt"><thead><tr><th>Player</th><th>Seasons</th><th>Games</th><th>Points</th><th>Peak</th><th>Honors</th></tr></thead><tbody>${x.archives.slice().reverse().map(a=>`<tr><td>${esc(a.name)} <small>${esc(a.pos)}</small></td><td>${a.seasons}</td><td>${a.games}</td><td>${a.pts}</td><td>${a.best}</td><td><small>${a.honors.map(esc).join('; ')||'—'}</small></td></tr>`).join('')}</tbody></table></div>`:''}
   ${x.champs.length?`${sec('National champions','in this career')}<ul class="heads small reveal">${x.champs.slice().reverse().map(z=>`<li class="${z.us?'lead':''}"><span>S${z.season}</span> ${esc(z.champion)}</li>`).join('')}</ul>`:''}
-  ${sec('The hot seat','around the league, by record against talent')}<div class="tablewrap reveal"><table class="grid boxt"><thead><tr><th>Program</th><th>Record</th><th>Heat</th></tr></thead><tbody>${Leg.hotSeat(G).map(h=>`<tr><td>${esc(h.school)}</td><td>${h.record}</td><td class="${h.heat>=75?'neg':''}">${h.heat}</td></tr>`).join('')||'<tr><td colspan="3">Games start in week 5.</td></tr>'}</tbody></table></div>`;
+`;
 }
 function classRankHTML(){
   const rows=Leg.classes(G),me=rows.find(r=>r.us);
@@ -10274,12 +11096,12 @@ function render(){
     World.apply(G);Coach.ensure(G);Prog.ensure(G);
     G.coach.book=Match.checkBook(G.coach.book,G.tactics.offense);
     screen='game:'+CID+':'+tab;
-    const bodies={hub:hubHTML,board:boardHTML,roster:rosterHTML,tactics:tacticsHTML,schedule:scheduleHTML,analytics:analyticsHTML,coach:coachHTML,legacy:legacyHTML,media:mediaHTML,qa:qaHTML,promises:promisesHTML,program:programHTML,postseason:postseasonHTML,history:historyHTML};
+    const bodies={hub:hubHTML,board:boardHTML,roster:rosterHTML,tactics:tacticsHTML,schedule:scheduleHTML,analytics:analyticsHTML,coach:coachHTML,carousel:carouselHTML,legacy:legacyHTML,media:mediaHTML,qa:qaHTML,promises:promisesHTML,program:programHTML,postseason:postseasonHTML,history:historyHTML};
     const body=asstBanner()+(bodies[tab]||hubHTML)();
     const fresh=screen!==lastScreen;
     app.innerHTML=`<div class="app" style="${teamVars(G.school)}">${railHTML()}<div class="main">${headerHTML()}${pageHead()}<main class="${fresh?'enter':''}">${body}</main></div></div>${fileInputHTML()}`;
     document.body.style.cssText=teamVars(G.school);
-    for(const m of [summaryHTML(),playerHTML(),gameBoxHTML(),slatePickHTML(),postBoxHTML(),selectionHTML(),creatorHTML(),pickHTML(),timeoutHTML(),boxHTML(),conversationHTML(),adHTML(),roomHTML(),saveHTML()])if(m)modals.push(m);
+    for(const m of [summaryHTML(),playerHTML(),gameBoxHTML(),slatePickHTML(),postBoxHTML(),selectionHTML(),creatorHTML(),pickHTML(),timeoutHTML(),boxHTML(),reviewHTML(),conversationHTML(),adHTML(),roomHTML(),saveHTML()])if(m)modals.push(m);
   }
   if(!G)document.body.style.cssText='';
   const m=modals[modals.length-1];
@@ -10297,8 +11119,8 @@ function render(){
 
 /* ---------------- events ---------------- */
 /* assistant career: which area an action belongs to */
-const ASST_ACTS={recruit:'action answer checkin nil offer pitch promise talk tier board-tier visit-open close-rec',practice:'practice focus task',
-  games:'live-start t-live lineup bench insert depth rs',schedule:'slate-set slate-site slate-plan slate-pick pick-go',money:'staff-up fac-up coll alloc asst-hire asst-go asst-match ret press realign ctrl diff'};
+const ASST_ACTS={recruit:'action open-q answer checkin nil offer pitch promise talk tier board-tier visit-open close-rec',practice:'practice focus task',
+  games:'live-start t-live lineup bench insert depth rs',schedule:'slate-set slate-site slate-plan slate-pick pick-go',money:'staff-up fac-up coll alloc asst-hire asst-go asst-match asst-back asst-assoc asst-role stance plea ret press realign ctrl diff'};
 function asstArea(act,el){
   if(act==='tactic')return el.dataset.kind==='defense'?'defense':'offense';
   if(act==='day')return el.dataset.key==='recruit'?'recruit':el.dataset.key==='film'&&G.asst.focus==='def'?'defense':'practice';
@@ -10325,6 +11147,7 @@ function onClick(e){
   if(act==='mode-career'){const b=$('#coach');if(b)coachDraft=b.value;startCareer=el.dataset.val;render();return;}
   if(act==='mode-year'){const b=$('#coach');if(b)coachDraft=b.value;startYear=+el.dataset.val;render();return;}
   if(act==='mode-whatif'){startWhatIf=el.checked;return;}
+  if(G&&G.week<24&&Desk.fired(G)&&!/^(tab|menu|export|import|fired-go|sel-close|yes-close|rev-close|player|close|save|box|post|answer|room|summary)/.test(act)){toast('You are not coaching this team any more. Skip to the carousel to find your next job.',true);return;}
   if(G&&G.career==='asst'&&G.asst){const area=asstArea(act,el);if(area&&Leg.asstLocked(G,area)){toast(`${G.asst.hc} handles that. Your job is ${Leg.FOCUS[G.asst.focus].label.toLowerCase()}.`,true);return;}}
   if(act==='scroll-pick'){const t=document.getElementById('pick');if(t)t.scrollIntoView({behavior:REDUCE.matches?'auto':'smooth'});return;}
   if(act==='conf'){
@@ -10675,7 +11498,8 @@ function onClick(e){
   if(act==='task')return run(()=>Core.task(G,el.dataset.id,el.dataset.kind||'session'));
   if(act==='repair')return run(()=>Core.task(G,el.dataset.id,'repair'));
   if(act==='exit')return run(()=>{Core.enterPortal(G,el.dataset.id);playerModal=null;},'She is in the transfer portal.');
-  if(act==='off-skip'){let n=0;while(G.week<Sim.WEEKS&&n++<8)Sim.nextWeek(G,{auto:false});save();render();scrollTo({top:0});toast(Desk.fired(G)?'You were let go. Find your next job on the hub.':'Your staff settled the summer. Open the new season when you are ready.',!!Desk.fired(G));return;}
+  if(act==='fired-go'){let n=0;while(G.week<24&&n++<40)Sim.nextWeek(G);if(G.pg.sel)G.pg.sel.seen=true;tab='hub';save();render();scrollTo({top:0});return;}
+  if(act==='off-skip'){if(G.board&&G.board.rev)G.board.rev.seen=1;let n=0;while(G.week<Sim.WEEKS&&n++<8)Sim.nextWeek(G,{auto:false});save();render();scrollTo({top:0});toast(Desk.fired(G)?'You were let go. Find your next job on the hub.':'Your staff settled the summer. Open the new season when you are ready.',!!Desk.fired(G));return;}
   if(act==='rollover')return run(()=>{
     if(Desk.fired(G))throw Error('You do not have a team. Take one of the jobs on the hub.');
     const moved=World.roll(G);

@@ -83,3 +83,24 @@ Old saves open without a step from the player. On first load: the event record s
 | Browser storage is about 5 MB | Archives keep full rosters for the Top 25 and your league, standings for everyone. Weekly events are folded into counts when the season is sealed |
 | Balance | Title share and upset checks run in the game's own QA. A multi-season test compares before and after |
 | Live AI dialogue needs a server and a paid key | Not built. `Talk` is the only place text is chosen, so it can be swapped later |
+
+## 8. What was built, and what was not
+
+| Part | Where | State |
+|---|---|---|
+| Event record, cause chains, relationship readings, sealed seasons, checks | `kernel.js` | Built |
+| Programs that run themselves | `auto.js` | Built |
+| Twelve preferences, people around a recruit, assistants, tasks, advice | `coach.js`, `people.js` | Built |
+| Talks you lead, talks with family and coaches | `talk.js`, `voices.js` | Built, hand-written |
+| Three meetings, minutes graded after the game | `meet.js` | Built |
+| Packed saves, spare copy, damaged-save recovery | `careers.js` | Built |
+| World test and report | `scripts/world_test.js`, `docs/SIMULATION-REPORT.md` | Built |
+
+Not built yet, in the order they are worth doing:
+
+1. **Live AI dialogue.** Needs a server and a paid key. `Talk` is the only place text is chosen, and it receives facts, never writes them, so it can be swapped there.
+2. **The other programs' staffs.** Rivals have a head coach, a budget and a plan. They do not have named assistants with assignments.
+3. **Relationships between other people.** The store takes any pair, but only your own program's pairs are used for decisions so far.
+4. **Conference moves by the other programs.** Realignment still only happens around you.
+5. **Contracts and eligibility for other programs.** They follow the 15-player limit and class years, not signed contracts.
+6. **Your roster when you do not recruit.** Nobody fills it for you, so an ignored program falls apart in about four years. That is on purpose for a career, not for a spectator mode.

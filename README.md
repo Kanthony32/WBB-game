@@ -7,3 +7,7 @@ A women's college basketball program sim that runs in the browser. Open `index.h
 - Live match engine, recruiting decision model, bracketology, assistant-to-head-coach career mode
 
 Player ratings and attributes are invented game values, not real metrics. Saves live in the browser (localStorage).
+
+## World test
+
+`node scripts/world_test.js 10` plays four careers for ten seasons with nobody at the wheel, then checks the rules of the world: rosters, titles, talent, money, history, recovery and a recruit's path from first look to enrollment. Add `--report docs/SIMULATION-REPORT.md` to rewrite the report.

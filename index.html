@@ -922,7 +922,7 @@ table.boxt td:not(:first-child),table.boxt th:not(:first-child){text-align:right
 .days b{display:block;font:600 11.5px/1.2 var(--body);color:var(--muted);margin-top:4px;overflow:hidden;text-overflow:ellipsis}
 .days li.done{opacity:.55}.days li.done b{color:var(--ink-2)}
 .days li.now{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--bg-2));opacity:1}.days li.now span{color:var(--gold)}
-.days li.game b{color:var(--team-2)}
+.days li.gday b{color:var(--team-2)}
 .daycard,.retcard{grid-column:1/-1}
 .dayclock{font:800 26px/1 var(--display);letter-spacing:.01em;margin:2px 0 0}
 .daywhen{margin:4px 0 0;color:var(--muted);font-size:13px}
@@ -1326,6 +1326,46 @@ svg.court .spot circle{fill:var(--pc);stroke:var(--team-2);stroke-width:.9}svg.c
 .firedc{padding-top:70px}
 
 .bench{flex-wrap:nowrap}.bench p{flex:1;min-width:0}.bench em{font:700 14px var(--display);font-style:normal;white-space:nowrap}
+
+/* ================= v17: the inbox and your own time ================= */
+.apn{font:800 17px/1 var(--display);color:var(--gold-2);margin-right:4px}.pips{align-items:center}
+.dayseg{flex-wrap:nowrap}.dayseg button{min-height:44px;font-size:14px;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 6px}
+.dayseg i{font:700 12px/20px var(--body);font-style:normal;min-width:20px;padding:0 5px;border-radius:99px;background:var(--gold);color:var(--gold-ink)}.dayseg i.ok{background:none;color:var(--green)}
+.daybody{margin-top:12px}.dayend{align-items:center;gap:12px}.dayend small{color:var(--muted);font-size:13px}
+.mlist{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.mlist li{border-top:1px solid var(--line)}.mlist li:first-child{border-top:0}
+.mrow{width:100%;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:start;text-align:left;padding:12px 4px;background:none;border:0;border-radius:0;height:auto;white-space:normal;text-transform:none;letter-spacing:0;color:var(--ink)}
+.mrow:hover{background:color-mix(in srgb,var(--surface-3) 60%,transparent)}
+.mav{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 15px/1 var(--display);background:var(--surface-3);color:var(--ink-2);overflow:hidden}
+.mav .pic,.mav .pic svg{width:40px;height:40px}.mav .crest{width:34px;height:37px}
+.mav.t-player{background:var(--pc);color:#fff}.mav.t-recruit{background:#5b4312;color:#ffe2a1}.mav.t-staff{background:#1d3b46;color:#c9eef9}.mav.t-media{background:#3a2a52;color:#e6d8ff}.mav.t-sponsor{background:#173f2c;color:#c5f2da}.mav.t-booster{background:#4a2a1c;color:#ffd9c2}
+.mmain{display:grid;gap:3px;min-width:0}.mmain i{font:500 13px/1.25 var(--body);font-style:normal;color:var(--muted)}.mmain i small{font:400 12px/1.25 var(--body);letter-spacing:0;text-transform:none;opacity:1;color:var(--dim);margin-left:7px}
+.mmain b{font:600 16px/1.25 var(--body);color:var(--ink)}.mmain em{font:400 13.5px/1.35 var(--body);font-style:normal;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.new .mmain b{color:var(--ink-2);font-weight:700}.new .mmain i{color:var(--ink-2)}
+.new .mrow{box-shadow:inset 3px 0 0 -1px var(--gold)}.mlist .new .mrow{padding-left:12px}
+.mlist .done .mmain b{color:var(--muted);font-weight:500}
+.mrow time{font:500 12px/1.4 var(--body);color:var(--dim)}
+.mbody{padding:0 4px 16px 56px}.mtext{font-size:15.5px;line-height:1.55;color:var(--ink);max-width:68ch;margin:0}
+.mout{margin:12px 0 0;padding:12px 14px;border-radius:10px;background:var(--bg-2);font-size:14.5px;line-height:1.5}.mout b{display:block;color:var(--ink-2);margin-bottom:3px}
+.roomopts small em{color:var(--orange)}
+.mfilter{margin-top:14px}.mfilter .chip{min-height:40px}
+.mailpage{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}.mread{display:none}.mhead{display:flex;gap:12px;align-items:center}
+@media (min-width:1000px){.mailpage{grid-template-columns:minmax(320px,5fr) 7fr}.mread{display:block;position:sticky;top:150px}.mailpage .mlist .mbody{display:none}.mailpage .mlist li.on{background:var(--surface-3)}}
+.tleft{display:flex;gap:12px;align-items:center}.tleft p{margin:0;font-size:14.5px;color:var(--muted)}.tleft b{color:var(--ink-2)}
+.blocks{display:flex;gap:5px;flex:none}.blocks i{width:16px;height:26px;border-radius:5px;border:1px solid var(--line-2)}.blocks i.on{background:var(--gold);border-color:var(--gold)}
+.wchips{margin:8px 0 10px}.wchips .chip{min-height:44px;color:var(--ink);border-radius:12px;display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;padding:6px 12px}.wchips .chip small{font:400 11.5px/1 var(--body);color:var(--muted);opacity:1}.wchips .chip.active{border-color:var(--gold);color:var(--ink-2)}
+.wsel{padding:0 8px!important}.wsel select{background:transparent;border:0;color:var(--ink);font:600 13px var(--body);height:42px;max-width:150px}.wsel option{color:#111}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.subh small{font:400 13px var(--body);color:var(--muted);text-transform:none;letter-spacing:0;margin-left:6px}
+.daycard .acts{margin-top:0;padding-top:4px}.daycard .acts button small em{color:var(--orange);font-style:normal}.tick{color:var(--green);font-style:normal}
+@media (max-width:560px){.mbody{padding-left:4px}.dayseg button{font-size:13px;gap:6px}.dayend button{width:100%}.dayend small{width:100%;text-align:center}}
+.mtext{white-space:pre-line}
+.roadc{margin-top:14px}.roadc summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;list-style:none}.roadc summary::-webkit-details-marker{display:none}.roadc summary::after{content:"▾";color:var(--gold);font-size:18px}.roadc[open] summary::after{transform:rotate(180deg)}
+.roadc summary b{display:block;font:700 19px/1.1 var(--display);color:var(--ink-2)}.roadc summary small,.road small{font:400 13px/1.35 var(--body);color:var(--muted);opacity:1}
+.road{list-style:none;margin:12px 0 0;padding:0}.road li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.road li b{display:block;color:var(--ink-2)}.road .meta{margin:0}
+.roadgo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.roadgo select{min-width:0;width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line-2);background:var(--bg-2);color:var(--ink);font:500 14px var(--body);padding:0 10px}.roadgo button{min-height:44px}
+.evalc{margin:10px 0;padding:12px 14px;border-radius:10px;background:var(--bg-2);border-left:3px solid var(--gold)}.evalc p{margin:0}.evalc p small{margin-left:8px;font:400 12px var(--body);color:var(--muted)}.evn{display:flex;flex-wrap:wrap;gap:4px 18px;margin:7px 0;font-size:13px;color:var(--muted)}.evn b{font:800 19px/1 var(--display);color:var(--ink-2);margin-left:4px}
+@media (max-width:560px){.road li{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -1666,7 +1706,7 @@ const PROGRAMS=[
   /* By request: the 2014-15 Georgia Tech team (roster: 2014-15 team page), plus Sadie Edwards.
      Positions and every rating are game values. */
   {school:"Georgia Tech",conference:"ACC",prestige:3,strength:80.0,roster:[
-    ["Kaela Davis","Wing","SO",94,"3","6-2"],["Sadie Edwards","PG","FR",85,"1","5-10"],["Aaliyah Whiteside","Wing","JR",82,"2","6-0"],
+    ["Kaela Davis","Wing","SO",94,"3","6-2"],["Sadie Edwards","PG","FR",88,"1","5-10"],["Aaliyah Whiteside","Wing","JR",82,"2","6-0"],
     ["Zaire O'Neil","F","FR",80,"21","5-11"],["Sydney Wallace","G","SR",80,"23","5-8"],["Roddreka Rogers","F","JR",79,"54","6-0"],
     ["Katarina Vuckovic","F","SO",76,"10","6-3"],["Antonia Peresson","G","FR",74,"55","5-9"],["Imani Tilford","PG","FR",72,"0","5-5"],
     ["Nariah Taylor","C","JR",71,"11","6-5"],["Erin Garner","C","FR",70,"13","6-3"],["De'Ashia Jones","G","FR",68,"24","5-10"],
@@ -2566,6 +2606,8 @@ function scenarioFor(p){
   return list.length?list[hash(p.id||p.name||'x')%list.length].id:'playing-time';
 }
 
+/* the week's allowance. Every day you run yourself adds one more action point. */
+const AP_WEEK=6,TALKS=4;
 let YB=2026;
 const yb=()=>YB;
 function setYear(y){YB=Number.isFinite(+y)&&+y>2000?+y:2026;}
@@ -2582,12 +2624,19 @@ function histClass(cls){
   return rows.filter(r=>!taken.has(r[0])).map(([name,pos,pos4,ht,state,grade,rank,college,src])=>({id:`hx${cls}-${String(name).replace(/[^a-z]/gi,'').toLowerCase()}`,name,pos,pos4,cls:String(cls),ht,state,grade,rank,commit:GT_COMMITS.includes(name)?'Georgia Tech':'',real:true,era:true,histCollege:college,src,
     ovr:Math.round(grade*0.9+2.5),stars:grade>=90?5:grade>=80?4:grade>=70?3:2}));
 }
+/* by request: Sadie Edwards is the second-best player at Georgia Tech. Saves made before the change are lifted once. */
+function liftSadie(g){
+  if(g.sadie88||g.school!=='Georgia Tech')return;g.sadie88=1;
+  const p=(g.roster||[]).find(x=>x.name==='Sadie Edwards');if(!p||!Number.isFinite(p.ovr)||p.ovr>=88)return;
+  const d=88-p.ovr;p.ovr=88;p.pot=Math.min(99,Math.max(88,(p.pot||88)+d));
+  if(p.attr)for(const k in p.attr)p.attr[k]=Math.min(99,p.attr[k]+d);
+}
 function histRoster(whatIf){
-  const H=DATA.HIST||{},list=(H.gt2014||[]).concat(whatIf&&H.sadie?[H.sadie]:[]);
+  const H=DATA.HIST||{},list=(H.gt2014||[]).concat(whatIf&&H.sadie?[[...H.sadie.slice(0,3),88,...H.sadie.slice(4)]]:[]);
   return list.map(([name,pos,cls,ovr,num,ht],i)=>({id:`gt14-${i+1}`,name,pos,cls,ovr,num,ht,injured:false,hist2014:true}));
 }
 function normalize(g){
-  setYear(g.startYear);
+  setYear(g.startYear);liftSadie(g);
   g.prospects=g.prospects||[];g.portal=g.portal||[];g.schedule=g.schedule||[];
   g.ui3=g.ui3||{};g.ui3.shortlist=g.ui3.shortlist||[];g.promises=g.promises||[];g.alumni=g.alumni||[];g.portalExits=g.portalExits||[];g.chemistrySnapshot=g.chemistrySnapshot||{broken:0,repaired:0,kept:0,exits:0,w:0,l:0};g.record={w:0,l:0,...(g.record||{})};g.incomingTransfers=g.incomingTransfers||[];g.recruitLog=g.recruitLog||{};g.news=g.news||[];g.transactions=g.transactions||[];g.history=g.history||[];g.inbox=g.inbox||[];g.tournaments=g.tournaments||{};g.portal=g.portal||[];g.staff=g.staff||[];g.facilities=g.facilities||[];g.rivalPrograms=g.rivalPrograms||{};g.worldSeed=g.worldSeed||hash(g.school);g.tactics={offense:'Motion',defense:'Man-to-Man',pace:'Balanced',...(g.tactics||{})};
   g.lineup=(Array.isArray(g.lineup)?g.lineup:[]).filter(id=>Array.isArray(g.roster)&&g.roster.some(p=>p&&p.id===id)).slice(0,5);
@@ -2596,7 +2645,7 @@ function normalize(g){
   if(!g.lineup.length&&Array.isArray(g.roster)&&g.roster.length){
     g.lineup=g.roster.filter(p=>!p.injured).slice().sort((a,b)=>b.ovr-a.ovr).slice(0,5).map(p=>p.id);
   }
-  g.benched=(Array.isArray(g.benched)?g.benched:[]).filter(id=>Array.isArray(g.roster)&&g.roster.some(p=>p&&p.id===id)&&!g.lineup.includes(id));g.prestige=Math.round(clamp(g.prestige,1,5));g.job=clamp(g.job??62);g.ap=clamp(g.ap??4,0,4);g.budget=Number.isFinite(+g.budget)?+g.budget:650000;g.nilPool=Number.isFinite(+g.nilPool)?+g.nilPool:52000;
+  g.benched=(Array.isArray(g.benched)?g.benched:[]).filter(id=>Array.isArray(g.roster)&&g.roster.some(p=>p&&p.id===id)&&!g.lineup.includes(id));g.prestige=Math.round(clamp(g.prestige,1,5));g.job=clamp(g.job??62);g.ap=clamp(g.ap??AP_WEEK,0,30);g.budget=Number.isFinite(+g.budget)?+g.budget:650000;g.nilPool=Number.isFinite(+g.nilPool)?+g.nilPool:52000;
   for(const p of [...g.prospects,...g.portal]){
     p.history=p.history||[];
     p.meters={...METERS,...(p.meters||{})};
@@ -2712,7 +2761,7 @@ function create(index,name,opts={}){
     x.drafted=x.drafted||false;
     x.fatigue=0;x.games=0;x.ppg=0;x.rpg=0;x.apg=0;
   });
-  const g=normalize({school:p.school,mode:p.mode,manager:name||'Coach',conference:conf,prestige:p.prestige,season:1,week:1,ap:4,budget:650000,nilPool:52000,job:62,chemistry:70,record:{w:0,l:0},roster,prospects:board(1),portal:board(1,true),staff:[{id:'rec',name:'Recruiting staff',role:'Recruiting',rating:74},{id:'dev',name:'Development staff',role:'Development',rating:74},{id:'tac',name:'Tactical staff',role:'Tactics',rating:74}],facilities:[{id:'practice',name:'Practice facility',level:2},{id:'recovery',name:'Recovery center',level:2},{id:'academic',name:'Academic support',level:2}],inbox:[{id:'welcome',from:'Staff',subject:'Build the program, not just the pitch',body:'Use your four weekly AP carefully. Scout fit, make credible offers, and deliver on promises.',read:false}],history:[],news:[],transactions:[],schedule:[]});
+  const g=normalize({school:p.school,mode:p.mode,manager:name||'Coach',conference:conf,prestige:p.prestige,season:1,week:1,ap:AP_WEEK,budget:650000,nilPool:52000,job:62,chemistry:70,record:{w:0,l:0},roster,prospects:board(1),portal:board(1,true),staff:[{id:'rec',name:'Recruiting staff',role:'Recruiting',rating:74},{id:'dev',name:'Development staff',role:'Development',rating:74},{id:'tac',name:'Tactical staff',role:'Tactics',rating:74}],facilities:[{id:'practice',name:'Practice facility',level:2},{id:'recovery',name:'Recovery center',level:2},{id:'academic',name:'Academic support',level:2}],inbox:[{id:'welcome',from:'Staff',subject:'Build the program, not just the pitch',body:'Use your four weekly AP carefully. Scout fit, make credible offers, and deliver on promises.',read:false}],history:[],news:[],transactions:[],schedule:[]});
   g.startYear=sy;g.whatIf=!!opts.whatIf;setYear(sy);if(stub.co)g.co=stub.co;
   if(opts.career==='asst')g.career='asst';
   if(nilLocked(g))g.nilPool=0;
@@ -3094,7 +3143,7 @@ function rollover(g){
   g.alumni=[...(g.alumni||[]),...graduated.map(p=>({...p,graduatedSeason:closed.season}))];
   /* a redshirt year keeps her class: she practiced, she did not use a season */
   g.roster=g.roster.filter(p=>p.cls!=='SR'||p.rs).map(p=>({...p,cls:p.rs?p.cls:classes[Math.min(3,classes.indexOf(p.cls)+1)],rs:false,rsUsed:p.rsUsed||p.rs,xp:(p.xp||0)+(p.rs?.6:0),tot:null,games:0,ppg:0,rpg:0,apg:0,fatigue:0,injuredWeeks:0,injured:false}));
-  g.season=fin.season;g.week=1;g.ap=4;g.record={w:0,l:0};g.chemistrySnapshot.w=0;g.chemistrySnapshot.l=0;g.tournaments={};
+  g.season=fin.season;g.week=1;g.ap=AP_WEEK;g.record={w:0,l:0};g.chemistrySnapshot.w=0;g.chemistrySnapshot.l=0;g.tournaments={};
   const due=[...oldProspects.filter(p=>p.committed&&Number.isFinite(+p.cls)&&(+p.cls-(YB-1))<=g.season),...g.incomingTransfers.filter(p=>(p.arrivalSeason||0)>0&&(p.arrivalSeason||0)<=g.season)];
   const arrivals=due.filter(p=>!g.roster.some(x=>x.id===p.id));
   for(const p of arrivals){
@@ -3122,7 +3171,7 @@ function rollover(g){
   return {season:g.season,finances:fin,graduated:graduated.length,arrivals:arrivals.length,forfeited:fin.forfeited,promises:{kept:promises.kept.length,broken:promises.broken.length,deferred:promises.deferred.length}};
 }
 
-return {yb,setYear,seasonYear,seasonLabel,nilLocked,histClass,SAVE_FORMAT,SAVE_VERSION,saveFile,loadSave,setStarter,rotationOf,strengthOf,DECISION_WINDOW,PROMISE_TERMS,settlePromises,promiseVerdict,CARRYOVER_RATE,CARRYOVER_CAP,CHEMISTRY,chemistry,applyChemistry,enterPortal,rollover,finances,CAP,WEEKS,money,COSTS,pos,phase,log,tx,normalize,schedule,board,create,arrival,projected,slotCount,playerBy,findPerson,contact,action,EFFECTS,conversation,answer,openQuestion,eligibility,offer,promise,templates,task,spend,delta,wk,weekLabel,scenarioFor};
+return {AP_WEEK,TALKS,yb,setYear,seasonYear,seasonLabel,nilLocked,histClass,SAVE_FORMAT,SAVE_VERSION,saveFile,loadSave,setStarter,rotationOf,strengthOf,DECISION_WINDOW,PROMISE_TERMS,settlePromises,promiseVerdict,CARRYOVER_RATE,CARRYOVER_CAP,CHEMISTRY,chemistry,applyChemistry,enterPortal,rollover,finances,CAP,WEEKS,money,COSTS,pos,phase,log,tx,normalize,schedule,board,create,arrival,projected,slotCount,playerBy,findPerson,contact,action,EFFECTS,conversation,answer,openQuestion,eligibility,offer,promise,templates,task,spend,delta,wk,weekLabel,scenarioFor};
 })();
 
 </script>
@@ -3437,7 +3486,7 @@ function ensure(g){
   c.practice=c.practice||{focus:'balanced',intensity:'normal'};
   if(!FOCI[c.practice.focus])c.practice.focus='balanced';
   if(!INTENSITY[c.practice.intensity])c.practice.intensity='normal';
-  c.depth=clamp(+c.depth||8,7,10);
+  c.depth=clamp(+c.depth||8,7,11);
   c.cond=clamp(+c.cond||0,0,100);
   c.prep=c.prep||0;c.met=c.met||{};
   /* hidden recruit traits are re-rolled for every career */
@@ -3626,7 +3675,7 @@ function setTactic(g,kind,value){
   if(kind==='offense'){g.coach.fam.off=Math.round(g.coach.fam.off*.45);Core.log(g,`Offense changed to ${value}. Familiarity resets to ${g.coach.fam.off}.`);}
   if(kind==='defense'){g.coach.fam.def=Math.round(g.coach.fam.def*.45);Core.log(g,`Defense changed to ${value}. Familiarity resets to ${g.coach.fam.def}.`);}
 }
-function setDepth(g,n){ensure(g);g.coach.depth=clamp(Math.round(+n)||8,7,10);}
+function setDepth(g,n){ensure(g);g.coach.depth=clamp(Math.round(+n)||8,7,11);}
 function setPractice(g,field,value){
   ensure(g);
   if(field==='focus'&&FOCI[value])g.coach.practice.focus=value;
@@ -3824,7 +3873,7 @@ const ARCHES={
   developer:{label:'Developer',w:{dev:3,time:1.5,acad:1,win:1,home:.6,nil:.4},stops:['practice','film','academic','dinner'],line:'Picks the staff that makes her better.'}
 };
 const STOPS=[['practice','Practice with the team'],['film','Film session with you'],['campus','Campus tour'],['nil','NIL / collective meeting'],['dinner','Dinner with the team'],['academic','Academic meeting'],['game','Game-day experience'],['city','City and family time']];
-const BOARD_MAX=25,TOP_MAX=5;
+const BOARD_MAX=25,TOP_MAX=7;
 const RIVAL_MOVES=['hosted her on campus','sent a coach to watch her play','made a home visit','improved their NIL offer','checked in twice this week','brought her to a home game'];
 const CX={'Motion':1,'Five-Out':2,'Inside-Out':1,'Dribble Drive':2,'Princeton':3,'Man-to-Man':1,'Pack Line':1,'2-3 Zone':2,'Full-Court Press':3,'Switch Everything':2,'Matchup Zone':3,'1-3-1':3,'Box-and-1':2,'Blitz':2};
 const CX_LABEL={1:'Simple',2:'Moderate',3:'Complex'},CX_LEARN={1:1.3,2:1,3:.7},CX_PAY={1:.8,2:1,3:1.35};
@@ -3881,7 +3930,7 @@ function setTier(g,id,tier){
   if(!p||!p.rp)throw Error('Unknown recruit.');
   if(tier===p.rp.tier)return p;
   if(tier!=='watch'&&p.rp.tier==='watch'&&!closed(p)&&activeCount(g)>=BOARD_MAX)throw Error(`Your Active Board is full (${BOARD_MAX}). Drop someone first.`);
-  if(tier==='top'&&g.prospects.filter(x=>x.rp&&x.rp.tier==='top'&&!closed(x)).length>=TOP_MAX)throw Error(`Only ${TOP_MAX} recruits can be in your Top 5.`);
+  if(tier==='top'&&g.prospects.filter(x=>x.rp&&x.rp.tier==='top'&&!closed(x)).length>=TOP_MAX)throw Error(`Only ${TOP_MAX} recruits can be on your shortlist.`);
   p.rp.tier=tier;
   return p;
 }
@@ -4400,11 +4449,11 @@ function mkPlayer(p){
   const a=derive(q.attr),acc=p.fatigue||0;
   return {id:p.id,name:p.name,pos:p.pos,num:p.num,cls:p.cls,ovr:p.ovr,a,acc,cap:p.restrict?16:0,en:clamp(100-acc*.3,66,100),pf:0,st:line()};
 }
-function team(name,players,sys,edge){
+function team(name,players,sys,edge,deep){
   const p=players.map(mkPlayer);
   const on=[0,1,2,3,4].filter(i=>i<p.length);
   /* a rotation is 200 player-minutes; this is the plan the bench works to */
-  const W=[32,31,30,28,27,18,14,10,6,4],use=p.map((x,i)=>W[i]||2),wsum=use.reduce((a,b)=>a+b,0);
+  const W=[32,31,30,28,27,18,14,10,6,4],use=p.map((x,i)=>W[i]||(i===10?(deep?3:0):2)),wsum=use.reduce((a,b)=>a+b,0);
   const plan=use.map((w,i)=>{const t=w/wsum*200;return p[i].cap?Math.min(t,p[i].cap):t;});
   const h=hash(name);
   return {name,p,on,start:on.slice(),depth:p.length,edge,sys,adj:{tempo:'normal',cover:'base',boards:'normal',man:'standard',press:false,double:false,foul:false},
@@ -4416,11 +4465,11 @@ function create(g,gm){
   const rot=Core.rotationOf(g),depth=(g.coach&&g.coach.depth)||8;
   const ids=rot.map(x=>x.id);
   const rest=g.roster.filter(p=>!p.injured&&!p.rs&&!ids.includes(p.id)).sort((a,b)=>b.ovr-a.ovr);
-  const mine=[...ids.map(id=>g.roster.find(p=>p.id===id)).filter(Boolean),...rest].slice(0,10);
+  const mine=[...ids.map(id=>g.roster.find(p=>p.id===id)).filter(Boolean),...rest].slice(0,11);
   /* a trainer's room night: whoever can stand up dresses */
   if(mine.length<5)for(const p of g.roster.slice().sort((a,b)=>(a.injuredWeeks||0)-(b.injuredWeeks||0)))if(mine.length<5&&!mine.includes(p))mine.push(p);
   const rep=Coach.report(g,gm.opp);
-  const us=team(g.school,mine,{off:g.tactics.offense,def:g.tactics.defense},rep.edge-rep.parts.fatigue+(g.chemistry-50)/12+(gm.home?(typeof Leg!=='undefined'?Leg.homeEdge(g):2.5):gm.neutral?1.25:0)+PARITY);
+  const us=team(g.school,mine,{off:g.tactics.offense,def:g.tactics.defense},rep.edge-rep.parts.fatigue+(g.chemistry-50)/12+(gm.home?(typeof Leg!=='undefined'?Leg.homeEdge(g):2.5):gm.neutral?1.25:0)+PARITY,depth>10);
   us.depth=Math.min(mine.length,Math.max(7,depth));
   g.coach.book=checkBook(g.coach.book,g.tactics.offense);
   us.book=JSON.parse(JSON.stringify(g.coach.book));
@@ -4479,13 +4528,15 @@ function create(g,gm){
     const named=them.p.find(p=>p.name===wp.deny);
     if(named)us.gp.deny=named.id;
   }
+  const inboxPlan=typeof Inbox!=='undefined'?Inbox.applyPlan(g,us,them,gm.opp):'';
   autoMatch(them,us.on.map(i=>us.p[i]));
   const seed=(hash(g.school+gm.opp+g.season)^Math.floor(Coach.rand(g)*4294967296))>>>0||7;
   const rules=RULES[g.rules]?g.rules:'ncaaw';
   const m={v:4,ft:null,injMul:(typeof Leg!=='undefined'?Leg.injMult(g):1),rules,per:1,seed,opp:gm.opp,home:!!gm.home,half:1,clock:RULES[rules].len,ot:0,done:false,hist:[],media:{},pause:'',mode:(g.coach&&g.coach.liveMode)||'coach',stop:null,restart:null,canSub:true,runId:0,injOn:!g.injOff,mom:0,us,them,log:[],feed:[],shots:[],last:null,auto:true,run:{side:'',pts:0},trips:0};
   m.ball=rnd(m)<.5?'us':'them';
   say(m,'',`Tip-off: ${us.name} ${gm.home?'vs':'at'} ${them.name}.`);
-  if(us.gp.deny){const named=them.p.find(p=>p.id===us.gp.deny);if(named&&g.pg&&g.pg.weekPlan&&g.pg.weekPlan.taken&&g.pg.weekPlan.opp===gm.opp)say(m,'us',`Staff plan: load up on ${named.name}. The other four are looser.`);}
+  if(inboxPlan)say(m,'us',inboxPlan);
+  if(us.gp.deny&&!inboxPlan){const named=them.p.find(p=>p.id===us.gp.deny);if(named&&g.pg&&g.pg.weekPlan&&g.pg.weekPlan.taken&&g.pg.weekPlan.opp===gm.opp)say(m,'us',`Staff plan: load up on ${named.name}. The other four are looser.`);}
   return m;
 }
 const floor=T=>T.on.map(i=>T.p[i]).sort((a,b)=>(ORDER[a.pos]??2)-(ORDER[b.pos]??2));
@@ -5152,7 +5203,7 @@ function autoSub(m,T){
     /* who keeps the five working? not: who has the same label */
     let best=-1,bv=-1e9;
     for(const j of bench){
-      const five=T.on.map(x=>x===i?T.p[j]:T.p[x]),v=lineupValue(m,five,opp);
+      const five=T.on.map(x=>x===i?T.p[j]:T.p[x]),v=lineupValue(m,five,opp)+(T.depth>8&&j<T.depth&&T.plan&&T.p[j].st.min<T.plan[j]*(el+.1)?12:0);
       if(v>bv){bv=v;best=j;}
     }
     if(best>=0){T.on[k]=best;T.ent[best]=m.trips;if(T===m.us)say(m,'us',`Sub: ${T.p[best].name} for ${p.name} (${why==='gone'?(p.out?'injury':'fouled out'):why}).`);}
@@ -5890,7 +5941,7 @@ function nextWeek(g,opts){
   Coach.ensure(g);
   Prog.ensure(g);if(typeof Leg!=='undefined')Leg.autoRecruit(g);Prog.finishDays(g);
   g.week+=1;
-  g.ap=4;
+  g.ap=Core.AP_WEEK;
   const games=g.schedule.filter((gm,i)=>!gm.played&&gameWeek(i)<=g.week).map(gm=>playGame(g,gm));
   /* practice, development, fatigue, morale, then the recruiting race. */
   const moved=Coach.week(g,games),commits=moved.commits,lost=moved.lost;
@@ -5918,7 +5969,7 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const R=g=>Coach.rand(g);
 const pick=(g,list)=>list[Math.floor(R(g)*list.length)%list.length];
 const BG={
-  recruiter:{label:'Ace recruiter',note:'Starts with Hustle: a fifth action point every week.',skill:'hustle'},
+  recruiter:{label:'Ace recruiter',note:'Starts with Hustle: an extra action point every week.',skill:'hustle'},
   tactician:{label:'Tactician',note:'Starts with Detail: every set is executed better.',skill:'detail'},
   developer:{label:'Teacher',note:'Starts with Teacher: players develop 15% faster.',skill:'teacher'},
   ceo:{label:'Program builder',note:'Starts with Brand: a bigger NIL pool every season.',skill:'brand'},
@@ -5964,7 +6015,7 @@ function create(g,name,bg){
   pg.me.name=(name||'Coach').trim().slice(0,28)||'Coach';g.manager=pg.me.name;
   pg.me.bg=bg;pg.me.skills[BG[bg].skill]=1;
   if(!pg.me.granted){pg.me.pts+=1;pg.me.granted=true;}
-  if(bg==='recruiter'&&g.ap<5)g.ap+=1;
+  if(bg==='recruiter'&&g.ap<=Core.AP_WEEK)g.ap+=1;
 }
 function gain(g,n,why){
   const me=ensure(g).me;me.xp+=Math.round(n);
@@ -5993,7 +6044,7 @@ const ACTS={
   practice:{label:'Practice',note:'System understanding up on both ends. Legs a little heavier.'},
   film:{label:'Film',note:'Scout the next opponent: your defense recognises their favourite calls sooner. Two sessions max.',max:2},
   recover:{label:'Recovery',note:'Fresh legs for everyone.'},
-  recruit:{label:'Recruiting calls',note:'+1 action point to spend today. Twice a week max.',max:2},
+  recruit:{label:'Recruiting calls',note:'+2 action points to spend this week. Twice a week max.',max:2},
   team:{label:'Team time',note:'Morale and chemistry rise. Twice a week max.',max:2},
   skill:{label:'Skill work',note:'Extra development for your four youngest players.'}
 };
@@ -6023,13 +6074,14 @@ function doDay(g,key){
   if(key==='practice'){fam.off=clamp(fam.off+1.2,0,100);fam.def=clamp(fam.def+1.2,0,100);for(const x of g.roster)x.fatigue=clamp((x.fatigue||0)+1.5,0,100);}
   if(key==='film')c.film=Math.min(2,c.film+1);
   if(key==='recover')for(const x of g.roster)x.fatigue=clamp((x.fatigue||0)-(perk(g,'recovery')?8:5),0,100);
-  if(key==='recruit')g.ap+=1;
+  if(key==='recruit')g.ap+=2;
   if(key==='team'){for(const x of g.roster)x.morale=clamp((x.morale??70)+2,0,100);g.chemistry=clamp(g.chemistry+1,0,100);}
   if(key==='skill'){const ord={FR:0,SO:1,JR:2,SR:3};g.roster.filter(x=>!x.injured).sort((a,b)=>(ord[a.cls]??2)-(ord[b.cls]??2)||b.pot-a.pot).slice(0,4).forEach(x=>{x.xp=(x.xp||0)+.22*devMult(g);});}
   c.note=dayResult(g,key)+(typeof Desk!=='undefined'?Desk.worked(g,key):'');
   return a.label;
 }
-function endDay(g){const c=ensure(g).cal;c.day+=1;c.beat=0;}
+/* every new day you reach yourself brings one more action point */
+function endDay(g){const c=ensure(g).cal;c.day+=1;c.beat=0;if(c.day<7)g.ap+=1;}
 /* the staff runs whatever you left unscheduled */
 function finishDays(g){
   const c=ensure(g).cal;let guard=0;
@@ -6132,12 +6184,12 @@ function holdMeeting(g,take){
   return c.note;
 }
 /* ---------------- locker room ----------------
-   Two talks you start each week (1 AP). A player who asks does not use one,
+   Four talks you start each week (1 AP). A player who asks does not use one,
    and ignoring her until the week turns costs morale. The words matter. */
 function roomOf(g){
   const pg=ensure(g);
   if(!pg.room||pg.room.season!==g.season||pg.room.week!==g.week){
-    pg.room={season:g.season,week:g.week,left:2,met:{},asks:[],seeded:false,talk:null};
+    pg.room={season:g.season,week:g.week,left:Core.TALKS,met:{},asks:[],seeded:false,talk:null};
   }
   return pg.room;
 }
@@ -6223,15 +6275,15 @@ function settleRoom(g){
   }
   if(hit)g.chemistry=clamp(g.chemistry-1,0,100);
 }
-function callIn(g,id){
+function callIn(g,id,free){
   const rm=roomOf(g);
   if(rm.talk)throw Error('Finish the conversation you are already in.');
   const p=g.roster.find(x=>x.id===id);
   if(!p)throw Error('That player is not on the roster.');
   const stamp=`${g.season}:${g.week}`;
   if(rm.met[id]||(g.coach.met&&g.coach.met[id]===stamp))throw Error('You already sat down with her this week.');
-  if(rm.left<1)throw Error('You have already called in two players this week.');
-  Core.spend(g);
+  if(rm.left<1)throw Error('You have used all your sit-downs for this week.');
+  if(!free)Core.spend(g);
   rm.left-=1;
   g.coach.met=g.coach.met||{};
   g.coach.met[id]=stamp;
@@ -6822,7 +6874,7 @@ function week(g,res){
   if(g.week>=2&&g.week<=23)pipelines(g);
   if(perk(g,'recovery'))for(const p of g.roster)p.fatigue=clamp((p.fatigue||0)-3,0,100);
   for(const x of g.roster)if(x.gem&&!x.gemSeen&&x.ovr-x.gemBase>=3){x.gemSeen=true;Core.log(g,`${x.name} is turning into a find: a ${x.stars||2}-star who is already better than her ranking said.`);}
-  Front.week(g);
+  Front.week(g);if(typeof Inbox!=='undefined')Inbox.week(g,res);
   if(g.week>=24){retWeek(g);carousel(g);}
   if(perk(g,'hustle'))g.ap+=1;
   settleRoom(g);
@@ -6998,12 +7050,14 @@ function qa(g){
     const open=(h.prospects||[]).filter(p=>p.rp&&!p.committed&&!p.signedElsewhere).slice(0,40);
     for(const p of open)Coach.dm(h,p);
     ok(open.every(p=>Math.abs(Object.values(p.rp.w).reduce((x,y)=>x+y,0)-1)<1e-6),'Every recruit has a full priority profile',`${open.length} checked`);
+    ok(Match.create(JSON.parse(s),{...gm}).us.p.length<=11&&Coach.setDepth(h,11)===undefined&&h.coach.depth===11,'Up to six players off the bench');
     const pl=polls(h);ok(pl.ap.length===25&&pl.co.length===25,'Both polls rank 25 teams');
     const pr=project(h);ok(pr.field.length===32,'Bracket projects 32 teams');
     ok((h.prospects||[]).filter(p=>p.fan).length>=1||(h.week>20),'Fallback prospects are on the board',`${(h.prospects||[]).filter(p=>p.fan).length} want to be here`);
     ok(ncSlots(h).length===NC,'Eight non-conference games to book');
     ok(JSON.stringify(JSON.parse(s))===s,'Save round-trips unchanged',`${Math.round(s.length/1024)} KB`);
     ok(s.length<2.5e6,'Save fits comfortably in browser storage');
+    if(typeof Inbox!=='undefined')for(const [c,t,d] of Inbox.qa(h))ok(c,t,d);
     if(typeof Leg!=='undefined'){
       const hz=Leg.health(h);ok(!hz.length,'Save health: no duplicates, no missing ratings',hz.join('; ')||'clean');
       const cb=Leg.calibrate(h);ok(cb.share<=25,'No program wins more than 25% of simulated titles',`${cb.top} ${cb.share}% of 2,000`);
@@ -7094,7 +7148,7 @@ function eraRows(g,school){
   const E=ERA(g);if(!E)return null;
   const i=DATA.programs.findIndex(p=>p.school===school),level=i>=0&&PR?PR[i].t8:70;
   let r;
-  if(school==='Georgia Tech'&&DATA.HIST.gt2014)r=DATA.HIST.gt2014.map(x=>x.slice(0,6)).concat(g.whatIf&&SADIE()?[SADIE().slice(0,6)]:[]);
+  if(school==='Georgia Tech'&&DATA.HIST.gt2014)r=DATA.HIST.gt2014.map(x=>x.slice(0,6)).concat(g.whatIf&&SADIE()?[[...SADIE().slice(0,3),88,...SADIE().slice(4,6)]]:[]);
   else if(E.teams[school])r=E.teams[school].map(x=>x.slice(0,6)).concat(school==='UConn'&&!g.whatIf&&SADIE()?[SADIE().slice(0,6)]:[]);
   else r=[];
   /* high school class of 2015: still a year away from campus */
@@ -8317,7 +8371,7 @@ function mail(g){
   }
   if(!(typeof Leg!=='undefined'&&Leg.asstLocked(g,'recruit'))){
     const qs=(g.questions||[]).filter(q=>!q.answered&&c.mail['r:'+q.pid]!=='ignored'&&Core.playerBy(g,q.pid));
-    if(qs.length)add({id:'r:'+qs[0].pid,key:'r:'+qs[0].pid,who:qs[0].name,act:'open-q',pid:qs[0].id,label:'Answer her',text:'She texted overnight with a question. Answering is free.'});
+    if(qs.length)add({id:'r:'+qs[0].pid,key:'r:'+qs[0].pid,who:qs[0].name,act:'open-q',pid:qs[0].id,label:'Answer her',text:'She texted with a question. Answering is free.'});
   }
   const ro=(g.roster||[]).filter(p=>!(ask&&ask.id===p.id));
   const hurt=ro.filter(p=>p.injured)[0],low=ro.filter(p=>!p.injured&&(p.morale??70)<62).sort((a,b)=>(a.morale??70)-(b.morale??70))[0],tired=ro.filter(p=>!p.injured&&(p.fatigue||0)>=45).sort((a,b)=>(b.fatigue||0)-(a.fatigue||0))[0];
@@ -8326,7 +8380,7 @@ function mail(g){
   if(low)note(low,'low',`She is quiet. Morale is ${Math.round(low.morale)}. The trainers noticed before you did.`,'Walk her to class');
   if(tired)note(tired,'tired',`Her legs are heavy: fatigue ${Math.round(tired.fatigue)}. The trainer wants her out of today's contact work.`,'Hold her out');
   const ng=Coach.nextGame(g),def=Prog.asst(g,'def');
-  if(ng&&g.week<=20&&def&&items.length<3){
+  if(ng&&g.week<=20&&def&&items.length<3&&(Prog.plan(g)[c.day]||{}).type==='pick'&&(c.beat||0)<2){
     const key='s:'+def.role,s=sore(g,key);
     if(s)add({id:key,key:null,who:def.name,act:'mail-do',kind:'smooth',label:'Clear the air',text:'No note on the desk this week. The last one went unread, and your coordinator noticed.'});
     else{let tip='';try{tip=(Coach.scout(g,ng.opp).tips||[])[0]||'';}catch(e){}
@@ -8779,11 +8833,606 @@ function walkOns(g){
 function newSeason(g){
   const pg=P(g),o=pg.off;pg.off=null;pg.fired=null;pg.presser=null;pg.ad=null;pg.warn=null;pg.note=null;pg.weekPlan=null;pg.run=0;pg.sore={};
   pg.seat=(pg.seat||0)*.5;
+  if(typeof Inbox!=='undefined')Inbox.newSeason(g);
   walkOns(g);applySlate(g,o);adCheck(g,null);
 }
 return {snap,moved,apply,seat,snub,sore,soreTalk,soreRecruit,beat,BEATS,startDay,block,home,evening,afterEvening,visitors,mail,mailDo,mailDefer,mailIgnore,staffMail,
   openPresser,pressAnswer,duck,postGame,headline,adView,adOpen,adClose,adAnswer,adCheck,extras,planOn,planToggle,takePlan,endPlan,livePlan,planLines,calls,
   fav,film,noteFor,noteToggle,install,dropSet,worked,stage,stageName,offs,projCost,project,slateOpts,slate,applySlate,prestige,fired,jobs,asstOffers,stint,before,after,week,newSeason};
+})();
+</script>
+<!-- inbox.js -->
+<script>
+/* inbox.js — the program arrives as messages. Staff, players, recruits, other
+ * programs, the media, the athletic director, sponsors and boosters all write,
+ * and every message has a choice in it. Also: your own time each day (two
+ * things, or one recruiting push), sponsor deals and fundraising.
+ * Messages are drawn from a hash of the save and the date, never from the
+ * game's random stream, so opening the inbox cannot change a result.
+ * Real coaches, players and recruits are summarised, never quoted. */
+const Inbox=(()=>{
+'use strict';
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const hs=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>13;h=Math.imul(h,1540483477);return (h^(h>>>15))>>>0;};
+const P=g=>Prog.ensure(g);
+const isHC=g=>g.career!=='asst';
+const last=n=>String(n||'').split(' ').slice(-1)[0];
+const money=n=>Core.money(n);
+const man=(g,id)=>(g.roster||[]).find(p=>p.id===id);
+const DAY=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const abs=g=>Core.wk(g)*7+((g.pg.cal&&g.pg.cal.day)||0);
+const rnd=(g,t)=>hs(`${g.worldSeed||0}|${g.school}|${g.season}|${g.week}|${(g.pg.cal||{}).day||0}|${t}`)/4294967296;
+const pickOf=(g,t,a)=>a[Math.floor(rnd(g,t)*a.length)];
+const TYPES={staff:'Staff',player:'Players',recruit:'Recruits',coach:'Other programs',media:'Media',ad:'Athletic director',sponsor:'Sponsors',booster:'Boosters'};
+const KEEP=36,SLOTS=2;
+
+/* ---------------- what is stored ---------------- */
+function box(g){
+  const pg=P(g),x=pg.inbox=pg.inbox||{items:[],seen:{},n:0,at:null,stamp:''};
+  if(!pg.deals)pg.deals=[];
+  return x;
+}
+/* study time: how caught up she is, 0 to 100. Travel wears it down. An invented game value. */
+const sw=p=>{if(typeof p.sw!=='number')p.sw=66+hs(p.id+'|sw')%27;return p.sw;};
+const swAvg=g=>g.roster.length?Math.round(g.roster.reduce((a,p)=>a+sw(p),0)/g.roster.length):70;
+
+/* ---------------- your own time, every day ---------------- */
+function time(g){
+  const c=P(g).cal;
+  if(!c.time||c.time.day!==c.day)c.time={day:c.day,used:0,rec:false,did:[]};
+  c.tw=c.tw||{};c.solo=c.solo||{};
+  return c.time;
+}
+const dayType=g=>{const p=Prog.plan(g)[P(g).cal.day];return p?p.type:'off';};
+const slots=g=>g.week>=23||dayType(g)==='game'?0:SLOTS;
+const left=g=>Math.max(0,slots(g)-time(g).used);
+function useSlot(g,n){if(left(g)<n)throw Error(n>1?'That takes the whole day, and part of it is already gone.':'You have already used both of today\'s blocks.');time(g).used+=n;}
+
+/* ---------------- effects, always reported before → after ---------------- */
+function numbers(g,ids){
+  const x=g.lx||{},f=g.coach.fam,o={
+    'Chemistry':g.chemistry,'Offense':f.off,'Defense':f.def,'Conditioning':g.coach.cond||0,'Fan approval':x.fan,'Donor support':x.donors,
+    'Attendance':x.home&&x.home.att,'Action points':g.ap};
+  if(isHC(g))o['Job security']=Prog.security(g).v;
+  const avg=k=>g.roster.length?g.roster.reduce((a,p)=>a+(k==='sw'?sw(p):(p[k]??(k==='morale'?70:0))),0)/g.roster.length:0;
+  o['Team morale']=avg('morale');o['Team fatigue']=avg('fatigue');o['Team study time']=avg('sw');
+  for(const id of ids){const p=man(g,id),q=p?null:Core.playerBy(g,id),n=last((p||q||{}).name);
+    if(p){o[`${n}'s morale`]=p.morale??70;o[`${n}'s study time`]=sw(p);o[`${n}'s fatigue`]=p.fatigue||0;}
+    else if(q&&q.meters){o[`${n}'s trust`]=q.meters.trust;o[`${n}'s interest`]=q.meters.interest;}}
+  return o;
+}
+function diff(a,b,cash,extra){
+  const out=[];
+  for(const k in a){const x=Math.round(a[k]),y=Math.round(b[k]);if(x!==y&&Number.isFinite(x)&&Number.isFinite(y))out.push([k,x,y]);}
+  const solo=out.some(o=>/'s /.test(o[0]));
+  const l=out.filter(o=>!(solo&&/^Team /.test(o[0]))).sort((p,q)=>/'s /.test(q[0])-/'s /.test(p[0])).slice(0,4).map(([k,x,y])=>`${k} ${x} → ${y}`);
+  if(cash)l.push(`Budget ${cash>0?'+':'−'}${money(Math.abs(cash))}`);
+  return [...l,...extra].join('. ')+(l.length||extra.length?'.':'');
+}
+const idsIn=fx=>[...new Set((fx||[]).filter(f=>['morale','debt','trust','interest','xp','sw','tired','scout','adv','board','mom'].includes(f[0])).map(f=>f[2]).filter(Boolean))];
+const costOf=fx=>(fx||[]).filter(f=>f[0]==='cost').reduce((a,f)=>a+f[1],0);
+function run(g,fx){
+  const ids=idsIn(fx),a=numbers(g,ids),cash0=g.budget,extra=[],x=g.lx||{};
+  for(const [k,v,id] of fx||[]){
+    const p=id&&(typeof id==='string')?man(g,id):null;
+    if(k==='xp'){if(p&&!p.injured){p.xp=(p.xp||0)+v*Prog.devMult(g);extra.push(`${last(p.name)} gets ${v>=.3?'a real push':'some extra work'} toward her next step`);}}
+    else if(k==='sw'){if(p)p.sw=clamp(sw(p)+v,0,100);}
+    else if(k==='swall')for(const q of g.roster)q.sw=clamp(sw(q)+v,0,100);
+    else if(k==='tired'){if(p)p.fatigue=clamp((p.fatigue||0)+v,0,100);}
+    else if(k==='tiredall')for(const q of g.roster)q.fatigue=clamp((q.fatigue||0)+v,0,100);
+    else if(k==='fan')x.fan=clamp((x.fan??66)+v,0,99);
+    else if(k==='att'&&x.home)x.home.att=clamp(x.home.att+v,30,99);
+    else if(k==='cond')g.coach.cond=clamp((g.coach.cond||0)+v,0,100);
+    else if(k==='off'||k==='def')g.coach.fam[k]=clamp(Math.round((g.coach.fam[k]+v)*10)/10,0,100);
+    else if(k==='film'){const c=P(g).cal;if(c.film<2){c.film+=1;extra.push(`Film on the next opponent: ${c.film} of 2`);}}
+    else if(k==='ap')g.ap=Math.max(0,g.ap+v);
+    else if(k==='cost')Core.tx(g,-v,id||'Program expense');
+    else if(k==='gain')Core.tx(g,v,id||'Program income');
+    else if(k==='nil')Core.tx(g,-v,'NIL support','nil');
+    else if(k==='slot')useSlot(g,v||1);
+    else if(k==='adv'){const q=Core.playerBy(g,id);if(q&&q.meters)Core.delta(q,{adviser:v});extra.push('Her adviser knows you better');}
+    else if(k==='ready'){const q=Core.playerBy(g,id);if(q&&q.rp)q.rp.ready=clamp((q.rp.ready||0)+v,0,100);}
+    else if(k==='scout'){const q=Core.playerBy(g,id);if(q&&q.rp&&(q.rp.scout||0)<3){q.rp.scout=(q.rp.scout||0)+1;q.hiddenUnlocked=true;extra.push(`Scouting on ${last(q.name)}: ${q.rp.scout} of 3`);}}
+    else if(k==='trip')extra.push(send(g,v,id).replace(/\.$/,''));
+    else if(k==='tier'){const q=Core.playerBy(g,id);try{Coach.setTier(g,id,v);extra.push(v==='top'?`${q.name} is on your shortlist`:v==='active'?`${q.name} is on your Active Board`:`${q.name} is back on the watchlist`);}catch(e){extra.push(e.message.replace(/\.$/,''));}}
+    else if(k==='board'){const q=Core.playerBy(g,id);if(q&&q.rp&&q.rp.tier==='watch'){try{Coach.setTier(g,id,'active');extra.push(`${q.name} is on your Active Board`);}catch(e){extra.push('Your Active Board is full, so she stays on the watchlist');}}}
+    else if(k==='touch'){const q=Core.playerBy(g,id);if(q&&q.rp)q.rp.last=Core.wk(g);}
+    else if(k==='short')for(const q of shortlist(g))Core.delta(q,{interest:v});
+    else if(k==='plan'){const o=planFor(g,v.opp),q=g.pg.mailPlan=o&&o.week===g.week?o:{season:g.season,week:g.week,opp:v.opp};q[v.key==='deny'||v.key==='boards'?'def':'off']={key:v.key,id:v.id||'',name:v.name||''};if(v.key==='deny')swapDeny(g);extra.push(v.say);}
+    else if(k==='undeny'){const w=Desk.livePlan(g);if(w&&w.deny&&w.taken)extra.push(`The Monday plan to load up on ${w.deny} is off`);swapDeny(g);const q=g.pg.mailPlan;if(q&&q.season===g.season&&q.week===g.week)delete q.def;}
+    else if(k==='asst'){const q=(P(g).assts||[]).find(z=>z.id===id);if(q){const r=q.rating;q.rating=clamp(r+v,40,95);extra.push(`${q.name} ${r} → ${q.rating}`);}}
+    else if(k==='deal'){box(g);g.pg.deals.push({...v,season:g.season,mood:2,paid:0});extra.push(`${v.name}: ${money(v.amt)} a week for ${v.weeks} weeks`);}
+    else if(k==='dealmood'){const d=g.pg.deals.find(z=>z.id===id);if(d){d.mood+=v;if(d.mood<=0){g.pg.deals=g.pg.deals.filter(z=>z!==d);extra.push(`${d.name} ended the deal`);}else extra.push(`${d.name} is ${d.mood>=3?'delighted':d.mood===2?'happy':'losing patience'}`);}}
+    else if(k==='dealadd'){const d=g.pg.deals.find(z=>z.id===id);if(d){d.weeks+=v;extra.push(`${d.name}: ${d.weeks} weeks left`);}}
+    else if(k==='fund'){g.pg.fund={...v,raised:0,left:10,season:g.season};extra.push(`Campaign open: ${v.name}, goal ${money(v.goal)}`);}
+    else if(k==='raise'){const f=g.pg.fund;if(f){f.raised+=v;extra.push(`${f.name}: ${money(f.raised)} of ${money(f.goal)}`);fundCheck(g);}else Core.tx(g,Math.round(v*.5),'Booster gift');}
+    else if(k==='sched'){const s=Prog.ncSlots(g).filter(i=>!g.schedule[i].picked)[0]??Prog.ncSlots(g)[0];const d=Prog.setGame(g,s,v,id);extra.push(`${v} is on the schedule, ${id==='home'?'at your place':id==='away'?'on the road':'at a neutral site'} (${d.money>=0?'+':'−'}${money(Math.abs(d.money))})`);}
+    else Desk.apply(g,[[k,v,id]]);
+  }
+  return diff(a,numbers(g,ids),g.budget-cash0,extra);
+}
+
+/* the later call on defense replaces the one from the Monday meeting */
+function swapDeny(g){const w=Desk.livePlan(g);if(w){w.deny='';w.taken=false;}}
+/* what you have decided for this opponent, for the strip on the day card */
+function planLines(g){
+  const ng=Coach.nextGame(g),p=ng&&planFor(g,ng.opp),N={boards:['Defense','Crash the glass'],push:['Offense','Push the pace']},out=[];if(!p)return out;
+  if(p.def)out.push(p.def.key==='deny'?['Take away',p.def.name]:N[p.def.key]);
+  if(p.off)out.push(p.off.key==='feature'?['Play through',p.off.name]:p.off.key==='target'?['Attack',p.off.name]:N[p.off.key]);
+  return out;
+}
+/* ---------------- who to write about ---------------- */
+const recruits=g=>(g.prospects||[]).filter(p=>p.rp&&p.meters&&!p.committed&&!p.signedElsewhere&&p.rp.tier!=='watch');
+const shortlist=g=>(g.prospects||[]).filter(p=>p.rp&&p.meters&&!p.committed&&!p.signedElsewhere&&p.rp.tier==='top');
+const oppRoster=n=>((DATA.programs||[]).find(p=>p.school===n)||{roster:[]}).roster;
+const BRANDS=[['Harborline Credit Union','bank'],['Blue Kettle Coffee','coffee'],['Northpoint Sports Drink','drink'],['Redbrick Pizza','food'],['Meridian Auto Group','cars'],['Lantern Grocers','grocery'],['Summit Physical Therapy','health'],['Copperfield Homes','homes'],['Fastbreak Wireless','phones'],['Juniper Dental','health'],['Millrace Hotels','travel'],['Oakline Insurance','insurance']];
+const O=(k,l,n,fx,more)=>({k,l,n,fx,...more});
+const ctx=g=>{
+  const ro=(g.roster||[]).filter(p=>!p.rs),fit=ro.filter(p=>!p.injured),by=(f,a=fit)=>a.slice().sort((x,y)=>f(y)-f(x)||(x.id<y.id?-1:1));
+  const ng=Coach.nextGame(g),game=ng&&g.week<=20&&ng.week===g.week+1?ng:null;
+  return {ro,fit,star:by(p=>p.ovr)[0],second:by(p=>p.ovr)[1],young:by(p=>(p.pot||p.ovr)-p.ovr+(p.cls==='FR'?3:0))[0],
+    any:t=>pickOf(g,t,fit.length?fit:ro),low:by(p=>-(p.morale??70))[0],behind:by(p=>-sw(p),ro)[0],worn:by(p=>p.fatigue||0)[0],
+    role:by(p=>p.ovr)[Math.min(7,Math.max(0,fit.length-1))],ng,game,home:(g.schedule||[]).find(x=>!x.played&&x.home&&!x.neutral),
+    off:Prog.asst(g,'off'),def:Prog.asst(g,'def'),rec:Prog.asst(g,'rec'),pres:g.prestige||3,tight:Math.round(fit.reduce((a,p)=>a+(p.fatigue||0),0)/Math.max(1,fit.length)),
+    recs:recruits(g),top:shortlist(g),year:Core.seasonYear(g),nil:!Core.nilLocked(g),ad:(Front.board(g)||{}).name||'Athletic director'};
+};
+const who=(n,r,x)=>({n,r,...x});
+const AS=(a,r)=>who(a?a.name:r,r);
+
+/* ---------------- the messages ----------------
+   t type, cd weeks before it can come back, w how often, a open to assistants,
+   f builds it or returns null when it does not apply. ig: what ignoring costs. */
+const MAIL=[
+/* staff */
+{k:'gp-def',t:'staff',w:5,cd:1,f:(g,x)=>{if(!x.game)return null;const st=oppRoster(x.game.opp).slice().sort((a,b)=>b.ovr-a.ovr)[0];if(!st)return null;const o=x.game.opp;return {from:AS(x.def,'Defensive coordinator'),s:`How do you want to guard ${o}?`,
+  b:`Coach, I have ${o} broken down. Everything runs through ${st.name}. We can take her away and live with the other four, own the glass, or trust what we do. I need your call before we put it on the floor.`,
+  o:[O('deny',`Take ${last(st.name)} away`,'She gets less. The other four get cleaner looks.',[['plan',{opp:o,key:'deny',id:st.id,name:st.name,say:`Game plan for ${o}: load up on ${st.name}`}]]),
+     O('glass','Send two more to the glass','More second chances. You give up some fast breaks.',[['undeny',1],['plan',{opp:o,key:'boards',say:`Game plan for ${o}: crash the boards`}]]),
+     O('base','Trust our base defense','No wrinkle. The defense sharpens.',[['undeny',1],['def',1.5]])],ig:[]};}},
+{k:'gp-off',t:'staff',w:5,cd:1,f:(g,x)=>{if(!x.game||!x.star)return null;const o=x.game.opp,wk=oppRoster(o).slice().sort((a,b)=>b.ovr-a.ovr).slice(0,5).pop();if(!wk)return null;return {from:AS(x.off,'Offensive coordinator'),s:`Where do we attack ${o}?`,
+  b:`Three ways to go at ${o}. Feed ${x.star.name} until they send help. Hunt ${wk.name}, the softest spot in their five. Or run and never let them set up. Pick one and I will build the shootaround on it.`,
+  o:[O('star',`Run it through ${last(x.star.name)}`,'More touches for your best player.',[['plan',{opp:o,key:'feature',id:x.star.id,name:x.star.name,say:`Game plan for ${o}: play through ${x.star.name}`}]]),
+     O('hunt',`Attack ${last(wk.name)}`,'You go at her on every ball screen.',[['plan',{opp:o,key:'target',id:wk.id,name:wk.name,say:`Game plan for ${o}: attack ${wk.name}`}]]),
+     O('run','Push the pace','More possessions, more tired legs.',[['plan',{opp:o,key:'push',say:`Game plan for ${o}: push the tempo`}]])],ig:[]};}},
+{k:'focus',t:'staff',w:2,cd:2,f:(g,x)=>({from:AS(x.off,'Associate head coach'),s:'Twenty extra minutes this week',b:'We found twenty more minutes of floor time this week. I can put it into our offense, put it into the defense, or send everybody home early. Your call.',
+  o:[O('o','Offense','Offense up.',[['off',2.5],['tiredall',2]]),O('d','Defense','Defense up.',[['def',2.5],['tiredall',2]]),O('r','Send them home','Fresher legs, happier room.',[['tiredall',-5],['team',1]])],ig:[]})},
+{k:'lift',t:'staff',w:2,cd:4,f:(g,x)=>({from:who('Strength coach','Strength and conditioning'),s:'Two mornings in the weight room',b:'I want the team for two 6 a.m. lifts this week. Their legs will hate me now and thank me in February.',
+  o:[O('two','Give her both mornings','Conditioning up. Heavier legs this week.',[['cond',5],['tiredall',5]]),O('one','One morning','Half of each.',[['cond',2.5],['tiredall',2]]),O('no','Not this week','Nothing changes.',[])],ig:[]})},
+{k:'study',t:'staff',w:4,cd:2,a:1,f:(g,x)=>{const p=x.behind;if(!p||sw(p)>76)return null;return {from:who('Academic advisor','Academics'),s:`${p.name} needs study time`,b:`${g.week<5?`${p.name} has a full calendar.`:`Travel has eaten into ${p.name}'s week.`} Her study time is at ${Math.round(sw(p))} of 100. Anyone under 60 in weeks 10 and 20 plays the next game on a minutes limit. I have tutors open this week.`,
+  o:[O('tut','Set up tutoring','She catches up. She loses some free time.',[['sw',14,p.id],['morale',-1,p.id],['cost',400,'Tutoring']]),O('hall','Put the whole team in study hall','Everyone gains a little. Uses one of today\'s blocks.',[['slot',1],['swall',6]]),O('trust','Let her handle it','She likes the trust. The work is still there.',[['morale',2,p.id],['sw',-3,p.id]])],ig:[['sw',-6,p.id]]};}},
+{k:'travel',t:'staff',w:3,cd:3,f:(g,x)=>{if(!x.game||x.game.home)return null;return {from:who('Director of operations','Operations'),s:`Getting to ${x.game.opp}`,b:`Three ways to do the ${x.game.opp} trip. The charter gets us home the same night. Commercial means a 5 a.m. alarm. The bus is cheap and long, and the team always comes off it closer.`,
+  o:[O('ch','Book the charter','Fresh legs. It is not cheap.',[['cost',9000,'Charter flight'],['tiredall',-5]]),O('co','Fly commercial','Costs less, no edge.',[['cost',3000,'Team travel']]),O('bus','Take the bus','Chemistry up. Tired legs, missed study time.',[['cost',900,'Bus'],['chem',1.5],['tiredall',4],['swall',-1]])],ig:[]};}},
+{k:'clinic',t:'staff',w:2,cd:5,f:(g,x)=>{const a=pickOf(g,'cl',P(g).assts||[]);if(!a||a.rating>=92)return null;return {from:AS(a,'Assistant coach'),s:'A coaching clinic next week',b:'There is a two-day clinic I would like to attend. It costs us practice help while I am gone. I will come back better at my job.',
+  o:[O('go','Send her','She improves for good. One quieter week of practice.',[['cost',2500,'Coaching clinic'],['asst',1,a.id],['fam',-.6]]),O('stay','I need you here','Practice stays sharp.',[['fam',.5]])],ig:[]};}},
+{k:'legs',t:'staff',w:3,cd:2,a:1,f:(g,x)=>{if(x.tight<22||!x.worn)return null;return {from:who('Athletic trainer','Sports medicine'),s:'The legs are getting heavy',b:`Average fatigue is ${x.tight}. ${x.worn.name} is carrying the most at ${Math.round(x.worn.fatigue||0)}. I would like a lighter day before somebody pulls something.`,
+  o:[O('light','Lighten practice','Everyone gets fresher. The systems slip a little.',[['tiredall',-7],['fam',-.6]]),O('her',`Just rest ${last(x.worn.name)}`,'She recovers. Practice goes on.',[['tired',-14,x.worn.id]]),O('push','We push through','Sharper. Heavier.',[['fam',1],['tiredall',3]])],ig:[]};}},
+{k:'manager',t:'staff',w:1,cd:8,f:()=>({from:who('Head manager','Student managers'),s:'Can we chart every practice shot?',b:'A few of us want to log every shot in practice and send you a report on Fridays. We need two tablets and pizza.',
+  o:[O('yes','Buy the tablets','A better read on your own offense.',[['cost',900,'Shot-charting tablets'],['off',1.5]]),O('pen','Pencil and paper is fine','Free, and slower.',[['off',.5]]),O('no','Not now','They were excited about it.',[['chem',-.5]])],ig:[]})},
+{k:'clash',t:'staff',w:2,cd:7,f:(g,x)=>{if(!x.off||!x.def)return null;return {from:AS(x.def,'Defensive coordinator'),s:'Practice time, again',b:`${x.off.name} ran twenty minutes over yesterday and my group got the scraps. I am not asking you to pick a favorite. I am asking for a clock.`,
+  o:[O('def','Give her the time back','Defense up, offense down.',[['def',2],['off',-1]]),O('off','Offense comes first','The other way round.',[['off',2],['def',-1]]),O('clock','Put a clock on both','Everybody gets less, and the staff gets along.',[['chem',1.5]])],ig:[['chem',-1]]};}},
+{k:'road',t:'staff',w:4,cd:2,f:(g,x)=>{if(!x.rec||tripBlock(g)||tripOf(g,x.rec.id))return null;const l=x.recs.filter(p=>(p.rp.scout||0)<3&&!trips(g).some(t=>t.pid===p.id)).sort((a,b)=>b.ovr-a.ovr).slice(0,2);if(!l.length)return null;return {from:AS(x.rec,'Recruiting coordinator'),s:'Where should I go this week?',
+  b:`I can be on the road by tonight and back with a report on Monday. ${l.map(p=>p.name).join(' and ')} ${l.length>1?'are':'is'} on your board and we have not seen enough. Or I can work the ${x.rec.region} event and bring back names nobody has called.`,
+  o:[...l.map((p,i)=>O('p'+i,`Go watch ${p.name}`,`${money(TRIP.player)}. A report in your inbox next week.`,[['trip',x.rec.id,p.id]],{cash:TRIP.player})),O('ev',`Work the ${x.rec.region} event`,`${money(TRIP.event)}. Up to three new names, scouted.`,[['trip',x.rec.id,'ev:'+x.rec.region]],{cash:TRIP.event}),O('no','Stay on campus','Nobody travels.',[])],ig:[]};}},
+/* other programs: from the office, never a quote from a real coach */
+{k:'series',t:'coach',w:7,cd:1,f:(g,x)=>{if(!Prog.canEdit(g)||g.week>4)return null;const on=new Set(g.schedule.map(s=>s.opp)),l=(DATA.programs||[]).filter(p=>p.school!==g.school&&p.conference!==g.conference&&!on.has(p.school));if(!l.length)return null;
+  const p=pickOf(g,'ser',l),h=Prog.deal(g,p.school,'home'),a=Prog.deal(g,p.school,'away');if(!a.ok)return null;return {from:who(`${p.school} basketball office`,'Women\'s basketball',{school:p.school}),s:'An open date on our schedule',b:`${p.school} has a hole in its non-conference schedule and is asking whether you want the game. Your chance to win it is about ${Math.round(a.win*100)}% there${h.ok?` and ${Math.round(h.win*100)}% at home`:''}. It would replace one of your open dates.`,
+  o:[...(h.ok?[O('home','Host them',h.note+'.',[['sched',p.school,'home']])]:[]),O('away','Go to their place',a.note+'.',[['sched',p.school,'away']]),O('no','Pass','Your schedule stays as it is.',[])],ig:[]};}},
+{k:'scrim',t:'coach',w:4,cd:9,f:(g,x)=>{if(g.week>4)return null;const p=pickOf(g,'scr',(DATA.programs||[]).filter(q=>q.school!==g.school&&q.conference!==g.conference&&Math.abs((q.prestige||3)-x.pres)<=1));if(!p)return null;return {from:who(`${p.school} basketball office`,'Women\'s basketball',{school:p.school}),s:'Closed scrimmage this weekend?',b:`${p.school} is looking for a closed scrimmage: no fans, no score sent out, two halves and a situations period.`,
+  o:[O('yes','Set it up','Both systems learn fast. Costs legs and a bus.',[['cost',1800,'Scrimmage travel'],['fam',2.5],['tiredall',5]]),O('no','Stay home and practice','Fresh legs.',[['tiredall',-2]])],ig:[]};}},
+{k:'filmswap',t:'coach',w:3,cd:4,f:(g,x)=>{if(!x.game)return null;const l=[...new Set((DATA.programs||[]).filter(p=>p.conference===((DATA.programs.find(q=>q.school===x.game.opp)||{}).conference)&&p.school!==x.game.opp&&p.school!==g.school).map(p=>p.school))];if(!l.length)return null;const s=pickOf(g,'fs',l);return {from:who(`${s} basketball office`,'Video room',{school:s}),s:`Film on ${x.game.opp}`,b:`${s} played ${x.game.opp} recently and is offering a clean cut-up, if your video room sends one of your own games back.`,
+  o:[O('swap','Make the trade','Counts as a film session. Your own sets are out there now.',[['film',1],['off',-.8]]),O('no','Keep ours in the building','Nothing changes.',[])],ig:[]};}},
+{k:'guarantee',t:'coach',w:2,cd:9,f:(g,x)=>{if(g.week<8||g.week>19)return null;const p=pickOf(g,'gt',(DATA.programs||[]).filter(q=>q.school!==g.school&&(q.prestige||3)>=4));if(!p)return null;return {from:who(`${p.school} basketball office`,'Women\'s basketball',{school:p.school}),s:'Tip-off event next November',b:`${p.school} is filling a four-team event for next season and has a spot. They pay a deposit now if you commit.`,
+  o:[O('in','Take the spot','Money today, and fans like a big stage.',[['gain',6000,'Event deposit'],['fan',1]]),O('no','Decline','You keep the date free.',[])],ig:[]};}},
+{k:'speak',t:'coach',w:2,cd:7,f:(g,x)=>{const p=pickOf(g,'sp',(DATA.programs||[]).filter(q=>q.school!==g.school));return {from:who(`${p.school} basketball office`,'Coaching clinic',{school:p.school}),s:'Would you speak at a clinic?',b:`${p.school} is hosting a clinic for high school coaches and has an hour open. A room full of high school coaches is a room full of people who know recruits.`,
+  o:[O('go','Take the hour','Uses one of today\'s blocks. Your shortlist hears about it.',[['slot',1],['short',2],['fan',.5]]),O('send','Send an assistant','A little of the same.',[['short',1]]),O('no','Decline','Your day stays yours.',[])],ig:[]};}},
+/* media */
+{k:'feature',t:'media',w:3,cd:3,f:(g,x)=>{if(!x.star||!x.role||x.star===x.role)return null;return {from:who('The campus paper','Sports desk'),s:`A feature on ${x.star.name}`,b:`We would like to spend a day with ${x.star.name} for the weekend edition. If you would rather we wrote about somebody else, tell us who.`,
+  o:[O('star',`${last(x.star.name)} is the story`,'She enjoys it. The others notice who gets the page.',[['morale',5,x.star.id],['fan',1.5],['chem',-1]]),O('role',`Write about ${last(x.role.name)}`,'A role player gets her day.',[['morale',7,x.role.id],['chem',1.5]]),O('no','No features right now','Nobody is distracted.',[['off',.5]])],ig:[]};}},
+{k:'pod',t:'media',w:3,cd:4,f:()=>({from:who('Full Court Hour','National podcast'),s:'Forty minutes, any topic',b:'We would love to have you on this week. Recruits listen, and so do their parents. Forty minutes, any topic you like.',
+  o:[O('go','Do the show','Uses one of today\'s blocks. Fans and your shortlist hear you.',[['slot',1],['fan',2],['short',2]]),O('asst','Send an assistant','A smaller lift.',[['fan',1]]),O('no','Pass','Your day stays yours.',[])],ig:[]})},
+{k:'mic',t:'media',w:2,cd:6,f:()=>({from:who('Conference network','Broadcast'),s:'Wear a microphone at practice?',b:'We want to put a mic on you for one practice and air four minutes of it before the weekend game.',
+  o:[O('yes','Wear the mic','Fans and donors love it. Practice is a show for a day.',[['fan',3],['donors',1.5],['fam',-1]]),O('part','Warm-ups only','Half the show, none of the cost.',[['fan',1]]),O('no','Practice is closed','Work gets done.',[['fam',.7]])],ig:[]})},
+{k:'minutes',t:'media',w:3,cd:4,f:(g,x)=>{const p=x.role;if(!p||!x.game)return null;return {from:who('Beat writer','Daily paper'),s:`Why isn't ${p.name} playing more?`,b:`I am writing about your bench. Readers keep asking about ${p.name}. Anything on the record?`,
+  o:[O('praise','Praise how she works','She reads it. So does the team.',[['morale',4,p.id]]),O('earn','“She has to earn it”','Practice gets sharper. She reads that too.',[['morale',-5,p.id],['fam',1]]),O('none','No comment','It stays in the building.',[['chem',.5]])],ig:[['fan',-.5]]};}},
+{k:'ballot',t:'media',w:1,cd:20,f:(g,x)=>{if(g.week>4||!x.star)return null;return {from:who('Conference office','Preseason ballot'),s:'Your all-conference ballot',b:'Ballots are due Friday. You may list one of your own players. Last year somebody published every vote.',
+  o:[O('own',`Vote for ${last(x.star.name)}`,'She sees it. So does the league.',[['morale',5,x.star.id],['seat',-1]]),O('fair','Vote for the best players in the league','Nobody can complain.',[['seat',1]])],ig:[]};}},
+{k:'radio',t:'media',w:2,cd:5,f:(g,x)=>({from:who('Local radio','Morning show'),s:'Six minutes at 7:40',b:`We do six minutes with a local coach every week. ${x.home?`We will plug the ${x.home.opp} game.`:'We will plug the program.'}`,
+  o:[O('go','Call in','Attendance up.',[['att',2],['fan',.5]]),O('give','Give away twenty tickets','A bigger bump, for a small cost.',[['cost',400,'Ticket giveaway'],['att',4]]),O('no','Skip it','Nothing changes.',[])],ig:[]})},
+/* players: summaries, not quotes */
+{k:'shots',t:'player',w:4,cd:1,a:1,f:(g,x)=>{const p=x.young;if(!p)return null;return {from:who(p.name,`${p.pos} · ${p.cls}`,{pid:p.id}),s:'Extra shots tonight?',b:`${p.name} wants the gym after practice and is asking if you will rebound for her.`,
+  o:[O('you','Rebound for her yourself','Uses one of today\'s blocks. She gets a real push.',[['slot',1],['xp',.35,p.id],['morale',3,p.id],['tired',3,p.id]]),O('mgr','Send a manager','Some extra work, no cost to you.',[['xp',.12,p.id],['tired',3,p.id]]),O('rest','Tell her to rest','Fresher legs. She wanted the gym.',[['tired',-8,p.id],['morale',-1,p.id]])],ig:[['morale',-2,p.id]]};}},
+{k:'class',t:'player',w:3,cd:2,a:1,f:(g,x)=>{const p=x.any('class');if(!p)return null;return {from:who(p.name,`${p.pos} · ${p.cls}`,{pid:p.id}),s:'A lab that runs into practice',b:`${p.name} has a required lab this week that overlaps the first hour of practice. She is asking what you want her to do.`,
+  o:[O('class','Class first','Study time and trust. You lose an hour of her.',[['sw',9,p.id],['morale',2,p.id],['fam',-.4]]),O('split','Leave the lab early','A bit of both.',[['sw',2,p.id]]),O('prac','Practice first','A sharper week. Less study time.',[['sw',-9,p.id],['morale',-1,p.id],['fam',.6]])],ig:[['sw',-4,p.id],['morale',-1,p.id]]};}},
+{k:'family',t:'player',w:3,cd:3,a:1,f:(g,x)=>{const p=x.any('fam');if(!p||!x.home)return null;return {from:who(p.name,`${p.pos} · ${p.cls}`,{pid:p.id}),s:'Her family is coming to town',b:`${p.name}'s family will be at the ${x.home.opp} game. She is asking for tickets, and whether they can meet you.`,
+  o:[O('din','Have dinner with them','Uses one of today\'s blocks. It means a lot.',[['slot',1],['morale',8,p.id],['debt',-1,p.id]]),O('tix','Leave six tickets','A nice gesture.',[['morale',4,p.id]]),O('rule','Four tickets, like everyone','Fair. She hoped for more.',[['morale',-1,p.id],['chem',.5]])],ig:[['morale',-4,p.id]]};}},
+{k:'closed',t:'player',w:2,cd:6,a:1,f:(g,x)=>{const p=x.fit.filter(q=>q.cls==='SR'||q.cls==='JR').sort((a,b)=>b.ovr-a.ovr)[0];if(!p)return null;return {from:who(p.name,'Team leader',{pid:p.id}),s:'A players-only meeting',b:`${p.name} is asking for the locker room before practice, with no coaches in it.`,
+  o:[O('yes','Give them the room','Chemistry up. She becomes a leader.',[['chem',3],['morale',3,p.id]]),O('sit','Ask to sit in','You hear it. They say less.',[['chem',1],['seat',1]]),O('no','Not now','They will meet anyway.',[['chem',-1.5]])],ig:[['chem',-1]]};}},
+{k:'gear',t:'player',w:1,cd:12,f:(g,x)=>({from:who('The locker room','Your players'),s:'New travel gear',b:'The team put together a list: new bags, new warm-ups, one hoodie everybody actually wants. It arrived with a slideshow.',
+  o:[O('buy','Buy it','Everybody is happy.',[['cost',4500,'Travel gear'],['team',3],['chem',1]]),O('bag','Just the hoodie','Cheaper, still a win.',[['cost',1200,'Team hoodies'],['team',1.5]]),O('no','We have gear','They will live.',[['team',-1]])],ig:[]})},
+{k:'nil',t:'player',w:3,cd:4,f:(g,x)=>{const p=x.star;if(!x.nil||!p)return null;const c=2500+Math.round(p.ovr-60)*150;return {from:who(p.name,`${p.pos} · ${p.cls}`,{pid:p.id}),s:'A local NIL offer',b:`A car dealer wants ${p.name} in an ad and sent paperwork. She is asking for help before she signs anything.`,
+  o:[O('comp','Have compliance read it','Safe, and she feels looked after.',[['morale',3,p.id]]),O('match',`Beat it from the pool (${money(c)})`,'She turns the ad down and stays focused.',[['nil',c],['morale',6,p.id],['fam',.4]]),O('out','Stay out of it','It is her business.',[['morale',-2,p.id]])],ig:[['morale',-3,p.id]]};}},
+{k:'kids',t:'player',w:2,cd:6,a:1,f:(g,x)=>({from:who('The locker room','Your players'),s:'A free clinic for local kids',b:'A group of your players wants to run a Saturday clinic for girls in the neighborhood. They need a gym and a coach in the building.',
+  o:[O('go','Open the gym and show up','Uses one of today\'s blocks. The town remembers.',[['slot',1],['fan',3],['chem',1.5],['att',1.5]]),O('ok','Open the gym','They run it themselves.',[['fan',1.5],['chem',1],['tiredall',1]]),O('no','They need the rest','Fresher legs.',[['tiredall',-2],['chem',-.5]])],ig:[]})},
+{k:'home',t:'player',w:3,cd:4,a:1,f:(g,x)=>{const p=x.fit.filter(q=>q.cls==='FR').sort((a,b)=>(a.morale??70)-(b.morale??70))[0]||null;if(!p)return null;return {from:who(p.name,`${p.pos} · Freshman`,{pid:p.id}),s:'Going home for two days',b:`${p.name} has not been home since move-in and is asking for the weekend.`,
+  o:[O('go','Send her home','She comes back lighter. She misses a workout.',[['morale',8,p.id],['tired',-4,p.id]]),O('bring','Fly her family in','It costs more, and she misses nothing.',[['cost',1400,'Family travel'],['morale',6,p.id]]),O('no','After the next game','She understands. Mostly.',[['morale',-3,p.id]])],ig:[['morale',-4,p.id]]};}},
+/* recruits */
+{k:'tix',t:'recruit',w:4,cd:1,f:(g,x)=>{const p=pickOf(g,'tix',x.recs);if(!p||!x.home||Prog.period(g).key==='dead')return null;return {from:who(p.name,`${p.pos} · class of ${p.cls}`,{rid:p.id}),s:`Can I come to the ${x.home.opp} game?`,b:`${p.name} wants to come to the ${x.home.opp} game and see the building with people in it.`,
+  o:[O('yes','Leave her two tickets','She comes. She remembers.',[['interest',4,p.id],['trust',2,p.id],['touch',1,p.id]]),O('aau','Invite her whole club team','It costs more, and her club coach comes too.',[['cost',1300,'Unofficial visit tickets'],['interest',6,p.id],['trust',2,p.id],['adv',6,p.id],['touch',1,p.id]]),O('no','Another night','She hears a no.',[['interest',-2,p.id]])],ig:[['interest',-4,p.id],['trust',-1,p.id]]};}},
+{k:'rfilm',t:'recruit',w:4,cd:1,f:(g,x)=>{const p=pickOf(g,'rf',x.recs.filter(q=>(q.rp.scout||0)<3));if(!p)return null;return {from:who(p.name,`${p.pos} · class of ${p.cls}`,{rid:p.id}),s:'New film',b:`${p.name} sent her last two games and is asking what you see.`,
+  o:[O('you','Watch it tonight and call her','Uses one of today\'s blocks. You learn a scouting level.',[['slot',1],['scout',1,p.id],['trust',4,p.id],['touch',1,p.id]]),O('staff','Pass it to the staff','A polite answer.',[['trust',1,p.id],['touch',1,p.id]]),O('later','Say you will get to it','She has heard that before.',[['trust',-1,p.id]])],ig:[['trust',-3,p.id],['interest',-2,p.id]]};}},
+{k:'fresh',t:'recruit',w:4,cd:1,f:(g,x)=>{const l=(g.prospects||[]).filter(p=>p.rp&&p.meters&&!p.committed&&!p.signedElsewhere&&p.rp.tier==='watch'&&+p.cls===Core.yb()+g.season&&p.ovr>=62+x.pres*3&&p.ovr<=72+x.pres*5);if(!l.length)return null;const p=pickOf(g,'fr',l);return {from:who(p.name,`${p.pos} · class of ${p.cls}`,{rid:p.id}),s:'She likes your program',b:`${p.name}, a ${p.stars||3}-star ${p.pos}, filled out your questionnaire on her own. She is on your watchlist and nobody on your staff has called her.`,
+  o:[O('yes','Start recruiting her','She joins your Active Board with a head start.',[['board',1,p.id],['interest',7,p.id],['trust',3,p.id],['touch',1,p.id]]),O('note','Send a note','You keep the door open.',[['interest',3,p.id]]),O('no','Not a fit','Your time goes elsewhere.',[])],ig:[['interest',-3,p.id]]};}},
+{k:'role',t:'recruit',w:3,cd:2,f:(g,x)=>{const p=pickOf(g,'rl',x.recs.filter(q=>q.offered||q.rp.tier==='top'));if(!p)return null;return {from:who(p.name,`${p.pos} · class of ${p.cls}`,{rid:p.id}),s:'What would my first year look like?',b:`${p.name} is comparing schools and wants to know, plainly, where she would fit as a freshman.`,
+  o:[O('true','Tell her she would come off the bench','Trust jumps. Interest dips.',[['trust',6,p.id],['interest',-2,p.id],['touch',1,p.id]]),O('sell','Tell her she can start','Interest jumps. She will hold you to it.',[['interest',6,p.id],['trust',-3,p.id],['touch',1,p.id]]),O('work','Walk her through the development plan','A little of both.',[['trust',2,p.id],['interest',2,p.id],['touch',1,p.id]])],ig:[['interest',-4,p.id]]};}},
+{k:'cut',t:'recruit',w:3,cd:3,f:(g,x)=>{const p=pickOf(g,'ct',x.recs.filter(q=>q.offered||q.rp.tier==='top'));if(!p)return null;return {from:who(p.name,`${p.pos} · class of ${p.cls}`,{rid:p.id}),s:'She is cutting her list',b:`${p.name} posts her finalists this weekend. Your staff hears you are on the line.`,
+  o:[O('call','Get on the phone now','One action point. A real jump.',[['ap',-1],['interest',7,p.id],['trust',2,p.id],['ready',6,p.id],['touch',1,p.id]],{ap:1}),O('family','Call her family','One action point. Slower, and it lasts.',[['ap',-1],['trust',5,p.id],['adv',4,p.id],['touch',1,p.id]],{ap:1}),O('wait','Trust the work you have done','No cost. Some risk.',[['interest',1,p.id]])],ig:[['interest',-5,p.id]]};}},
+{k:'chat',t:'recruit',w:2,cd:5,f:(g,x)=>{const c=(g.prospects||[]).filter(p=>p.committed&&p.meters&&p.rp)[0];if(!c||!x.top.length)return null;return {from:who(c.name,'Committed to you',{rid:c.id}),s:'Who else are we getting?',b:`${c.name} is committed and wants to help. She is asking which recruits she should message.`,
+  o:[O('list','Give her your shortlist','Every open shortlist recruit warms up.',[['short',3]]),O('one','Keep it to herself','She stays locked in.',[['trust',4,c.id]])],ig:[]};}},
+{k:'aau',t:'recruit',w:3,cd:3,f:(g,x)=>{const p=pickOf(g,'aa',x.recs);if(!p||Prog.period(g).key==='dead')return null;return {from:who('Club coach',`Coaches ${p.name}`,{rid:p.id}),s:'An open practice is coming up',b:`I coach ${p.name} in the spring. We have an open practice in the next few days and two other staffs are coming to watch her. Thought you should know.`,
+  o:[O('go','Be in the gym','Uses one of today\'s blocks and some travel money.',[['slot',1],['cost',900,'Recruiting travel'],['adv',8,p.id],['interest',4,p.id],['touch',1,p.id]]),O('asst','Send an assistant','You are seen, sort of.',[['cost',900,'Recruiting travel'],['interest',2,p.id],['touch',1,p.id]]),O('no','Skip it','The other two staffs will be there.',[['interest',-1,p.id]])],ig:[['interest',-2,p.id]]};}},
+/* athletic director */
+{k:'extra',t:'ad',w:3,cd:6,f:(g,x)=>{const v=6000+x.pres*2000;return {from:who(x.ad,'Athletic director',{ad:1}),s:'I found some money',b:`Another sport came in under budget and I have ${money(v)} to move before the quarter closes. Tell me where it helps you most and it is yours.`,
+  o:[O('rec','Recruiting travel','Straight into your budget.',[['gain',v,'Athletic department transfer']]),O('acad','Academic support','The whole team catches up.',[['swall',9],['seat',2]]),O('mkt','Marketing','Fuller seats at home.',[['att',5],['fan',2]])],ig:[['seat',-2]]};}},
+{k:'promo',t:'ad',w:3,cd:5,f:(g,x)=>{if(!x.home)return null;return {from:who(x.ad,'Athletic director',{ad:1}),s:`Filling the building for ${x.home.opp}`,b:`Ticket sales for ${x.home.opp} are slower than I want. I will back a promotion if you pick one and put your name on it.`,
+  o:[O('stu','Free pizza for students','Loud, and it costs you.',[['cost',2500,'Student night'],['att',5],['seat',1]]),O('kids','Youth team night','Families come. Some of them have daughters who play.',[['cost',1200,'Youth night'],['att',3],['fan',2]]),O('win','Winning sells tickets','She was hoping for more than that.',[['seat',-2]])],ig:[['seat',-2]]};}},
+{k:'grades',t:'ad',w:3,cd:7,f:(g,x)=>{const a=swAvg(g);return {from:who(x.ad,'Athletic director',{ad:1}),s:`Team study time: ${a}`,b:a>=76?`I just read the study hall report. Your team is at ${a}, one of the best on campus. The president noticed.`:`I just read the study hall report. Your team is at ${a}. I am not worried yet. I would like to know what you plan to do before I am.`,
+  o:a>=76?[O('thank','Pass the praise to the team','They earned it.',[['team',2],['seat',1]]),O('bonus','Ask her for a tutoring budget','You asked at the right time.',[['gain',3000,'Academic support'],['seat',1]])]:[O('hall','Mandatory study hall','Uses one of today\'s blocks.',[['slot',1],['swall',7],['seat',2]]),O('hire','Pay for more tutors','Money instead of time.',[['cost',2500,'Extra tutors'],['swall',6],['seat',1]]),O('fine','Tell her it is handled','She will check again.',[['seat',-1]])],ig:[['seat',-2]]};}},
+{k:'gala',t:'ad',w:2,cd:8,f:(g,x)=>({from:who(x.ad,'Athletic director',{ad:1}),s:'Five minutes at the donor dinner',b:'The donor dinner is this week and people ask for you by name. Five minutes at the microphone and a lap of the room.',
+  o:[O('go','Put on the blazer','Uses one of today\'s blocks. Donors open up.',[['slot',1],['donors',5],['seat',2],['raise',3000]]),O('vid','Send a video','Polite.',[['donors',1.5]]),O('no','I have a team to coach','She will remember that.',[['seat',-3],['fam',.5]])],ig:[['seat',-3],['donors',-2]]})},
+{k:'gym',t:'ad',w:2,cd:7,f:(g,x)=>({from:who(x.ad,'Athletic director',{ad:1}),s:'I need your gym this week',b:'Volleyball has a home match and their floor is being repaired. I would owe you one.',
+  o:[O('give','Give up the gym','You bank some goodwill and lose a practice.',[['seat',3],['fam',-1.2],['tiredall',-3]]),O('trade','Trade for a morning slot','Early alarm, same work.',[['seat',1],['tiredall',2]]),O('no','We need the floor','Practice goes on.',[['seat',-2],['fam',.6]])],ig:[['seat',-2]]})},
+/* sponsors: invented companies */
+{k:'offer',t:'sponsor',w:4,cd:2,f:(g,x)=>{box(g);if(g.pg.deals.length>=3||g.week>19)return null;const have=new Set(g.pg.deals.map(d=>d.name)),l=BRANDS.filter(b=>!have.has(b[0])),b=pickOf(g,'br',l),amt=Math.round((500+x.pres*260+((g.lx||{}).fan||60)*10)/100)*100,w=8+Math.floor(rnd(g,'bw')*5);
+  const d=(k,a,n)=>({id:`d${abs(g)}`,name:b[0],cat:b[1],amt:a,weeks:n});return {from:who(b[0],'Partnerships'),s:'We want to be part of this',b:`We would like our name on your program: ${money(amt)} a week for ${w} weeks. In return we ask for you or your players at an event now and then.`,
+  o:[O('take','Sign it',`${money(amt*w)} over the deal. They will ask for your time.`,[['deal',d('t',amt,w)]]),O('push','Ask for a third more',`Better than even odds. They may walk.`,[],{gamble:[.55+x.pres*.03,[['deal',d('p',Math.round(amt*1.33/100)*100,w)]],'They took the higher number.','They thanked you and moved on.']}),O('no','Decline','Your time stays your own.',[])],ig:[]};}},
+{k:'event',t:'sponsor',w:5,cd:2,f:(g,x)=>{box(g);const d=pickOf(g,'ev',g.pg.deals);if(!d)return null;return {from:who(d.name,'Your sponsor'),s:'An appearance this week',b:pickOf(g,'evb',['We are opening a new location this week and would love to have the program there.','We have a customer night coming up. An hour of your time would make it.','We are filming a short spot for local TV and need a familiar face.']),
+  o:[O('go','Go yourself','Uses one of today\'s blocks. They are thrilled.',[['slot',1],['dealmood',1,d.id],['fan',1]]),O('team','Send three players','They cover it. It costs them an evening.',[['tiredall',1],['swall',-1],['dealmood',0,d.id]]),O('no','Not this week','They are paying for this.',[['dealmood',-1,d.id]])],ig:[['dealmood',-1,d.id]]};}},
+{k:'renew',t:'sponsor',w:9,cd:2,f:(g,x)=>{box(g);const d=g.pg.deals.find(q=>q.weeks<=2);if(!d||g.week>18)return null;return {from:who(d.name,'Your sponsor'),s:'Our deal is almost up',b:`${d.weeks} week${d.weeks===1?'':'s'} left at ${money(d.amt)} a week. ${d.mood>=3?'This has been great for us. We would like to extend, and pay a bonus for it.':'We would extend on the same terms.'}`,
+  o:[O('ext','Extend six weeks',d.mood>=3?'Same rate, plus a bonus today.':'Same rate.',[['dealadd',6,d.id],...(d.mood>=3?[['gain',Math.round(d.amt*1.5/100)*100,`${d.name} signing bonus`]]:[])]),O('end','Let it end','You get your time back.',[])],ig:[]};}},
+/* boosters */
+{k:'camp',t:'booster',w:6,cd:5,f:(g,x)=>{if(g.pg.fund||g.week>13)return null;const s=1+(x.pres-3)*.15,r=v=>Math.round(v*s/1000)*1000;return {from:who('Booster club','President'),s:'What are we raising money for?',b:'The club is ready to run one campaign this season, ten weeks, start to finish. Pick the project and we will start calling. Your face at a few events will decide how it goes.',
+  o:[O('trav','Travel and recruiting',`Goal ${money(r(30000))}. Every dollar goes to your budget as it closes.`,[['fund',{kind:'travel',name:'Travel fund',goal:r(30000)}]]),O('fac','Build something',`Goal ${money(r(55000))}. Reach it and your weakest facility goes up a level.`,[['fund',{kind:'facility',name:'Building campaign',goal:r(55000)}]]),O('acad','Academic center',`Goal ${money(r(24000))}. Reach it and study time stops slipping on road trips.`,[['fund',{kind:'academic',name:'Academic center',goal:r(24000)}]]),O('no','Not this year','The club finds another cause.',[['donors',-2]])],ig:[]};}},
+{k:'push',t:'booster',w:5,cd:1,f:(g,x)=>{const f=g.pg.fund;if(!f)return null;const v=Math.round((1800+(g.lx.donors||60)*32)/100)*100;return {from:who('Booster club','President'),s:`${f.name}: ${money(f.raised)} so far`,b:`We are at ${money(f.raised)} of ${money(f.goal)} with ${f.left} week${f.left===1?'':'s'} to go. I have a list of people who would say yes if you asked them yourself.`,
+  o:[O('call','Work the call list',`Uses one of today's blocks. Worth about ${money(v)}.`,[['slot',1],['raise',v],['donors',1]]),O('din','Host a dinner',`Costs ${money(2000)}. Worth about ${money(Math.round(v*1.5/100)*100)}.`,[['cost',2000,'Donor dinner'],['raise',Math.round(v*1.5/100)*100],['donors',2]]),O('run','Let the club handle it','A little comes in anyway.',[['raise',Math.round(v*.2/100)*100]])],ig:[]};}},
+{k:'plane',t:'booster',w:2,cd:7,f:(g,x)=>({from:who('Longtime donor','Season tickets since 1994'),s:'I would like to travel with the team',b:'I have given to this program for a long time and never asked for much. I would like to be on the next road trip, on the bench if there is room.',
+  o:[O('yes','Bring him along','Donors talk to each other. The team gets quieter.',[['donors',5],['chem',-2]]),O('suite','Offer the best seats at home','A good compromise.',[['cost',1200,'Donor hospitality'],['donors',3]]),O('no','The bench is for the team','Your players hear about it.',[['donors',-4],['chem',2]])],ig:[['donors',-3]]})},
+{k:'why',t:'booster',w:2,cd:6,f:(g,x)=>{const p=x.role;if(!p)return null;return {from:who('Longtime donor','Courtside'),s:`About ${p.name}`,b:`I watch every game and I cannot work out why ${p.name} does not play more. A few of us were talking about it.`,
+  o:[O('explain','Explain it over coffee','Uses one of today\'s blocks. He leaves a believer.',[['slot',1],['donors',4],['raise',1500]]),O('kind','A short, kind answer','He feels heard.',[['donors',1]]),O('shut','The lineup is mine','True. Expensive.',[['donors',-4],['chem',1.5],['morale',1,p.id]])],ig:[['donors',-2]]};}},
+{k:'alum',t:'booster',w:2,cd:9,f:(g,x)=>({from:who('Alumnae group','Former players'),s:'Can we come to a practice?',b:'Eight of us will be in town. We would love to watch practice and buy the team dinner after.',
+  o:[O('talk','Let them talk to the team','Chemistry and donors up.',[['chem',2],['donors',2],['fam',-.5]]),O('play','Put them on the scout team','Somebody will pull a hamstring. The players will love it.',[['fam',1],['team',2],['donors',1]]),O('no','Bad week for it','They have long memories.',[['donors',-2]])],ig:[['donors',-2]]})}
+];
+const BYKEY=Object.fromEntries(MAIL.map(m=>[m.k,m]));
+
+/* ---------------- a new day ---------------- */
+const lockedOut=(g,m)=>!isHC(g)&&!(m.a||(m.t==='recruit'&&!Leg.asstLocked(g,'recruit')));
+const live=g=>g.week<23&&!(typeof Desk!=='undefined'&&Desk.fired(g));
+function fill(g){
+  const x=box(g),c=P(g).cal,st=`${g.season}:${g.week}:${c.day}`;
+  if(x.stamp===st||!live(g))return x;
+  const now=abs(g),gap=x.at===null?1:now-x.at;x.stamp=st;x.at=now;
+  /* on a day you lived, silence is an answer. On days you skipped, the staff covered for you. */
+  for(const it of x.items)if(it.st==='open'&&it.exp<=now){
+    if(gap>1){it.st='staff';it.out='You were not at your desk. Your staff sent a polite answer.';}
+    else{it.st='late';const l=run(g,it.ig||[]);it.out=`You never answered. ${l||'They moved on.'}`;}
+  }
+  const wkDone={};for(const it of x.items)if(it.week===g.week&&it.season===g.season)wkDone[it.t]=(wkDone[it.t]||0)+1;
+  const c0=ctx(g),aw=Core.wk(g),n=c.day===0?4:c.day>=5?2:3,used=new Set();
+  let open=x.items.filter(i=>i.st==='open').length;
+  const order=MAIL.filter(m=>!lockedOut(g,m)&&!(aw-(x.seen[m.k]??-99)<m.cd)&&!x.items.some(i=>i.key===m.k&&i.st==='open'))
+    .map(m=>[m,(.15+rnd(g,m.k))*m.w/(1+2.2*(wkDone[m.t]||0))]).sort((a,b)=>b[1]-a[1]);
+  let made=0;
+  for(const [m] of order){
+    if(made>=n||open>=9)break;
+    if(used.has(m.t))continue;
+    let r=null;try{r=m.f(g,c0);}catch(e){r=null;}
+    if(!r)continue;
+    used.add(m.t);x.seen[m.k]=aw;made++;open++;
+    x.items.unshift({id:`i${++x.n}`,key:m.k,t:m.t,from:r.from,s:r.s,b:r.b,o:r.o,ig:r.ig||[],season:g.season,week:g.week,day:c.day,exp:now+(m.k.startsWith('gp-')?Math.max(1,6-c.day):c.day>=4?3:2),st:'open'});
+  }
+  /* keep the open ones and a short history. A closed message only keeps its text. */
+  const o=x.items.filter(i=>i.st==='open'),d=x.items.filter(i=>i.st!=='open').slice(0,KEEP-o.length);
+  for(const i of d){delete i.o;delete i.ig;}
+  const keep=new Set([...o,...d]);x.items=x.items.filter(i=>keep.has(i));
+  return x;
+}
+const list=g=>fill(g).items;
+const open=g=>list(g).filter(i=>i.st==='open');
+/* why an answer is not available right now */
+function blocked(g,opt){
+  const c=costOf(opt.fx)||opt.cash||0;
+  const tr=(opt.fx||[]).find(f=>f[0]==='trip');if(tr){const w=tripBlock(g)||(tripOf(g,tr[1])?'She is already on the road.':'');if(w)return w;}
+  if(c&&g.budget<c)return `You need ${money(c)}.`;
+  const n=(opt.fx||[]).find(f=>f[0]==='nil');if(n&&g.nilPool<n[1])return 'The NIL pool is short.';
+  if(opt.ap&&g.ap<opt.ap)return 'No action points left.';
+  const s=(opt.fx||[]).find(f=>f[0]==='slot');if(s&&left(g)<(s[1]||1))return dayType(g)==='game'?'It is game day.':'Your day is full.';
+  const dm=(opt.fx||[]).find(f=>f[0].startsWith('deal')&&f[0]!=='deal');if(dm&&!(g.pg.deals||[]).some(d=>d.id===dm[2]))return 'That deal is over.';
+  const p=(opt.fx||[]).find(f=>['morale','xp','sw','tired'].includes(f[0])&&f[2]);if(p&&!man(g,p[2]))return 'She is no longer on the team.';
+  if((opt.fx||[]).some(f=>f[0]==='sched')&&!Prog.canEdit(g))return 'The schedule is locked.';
+  return '';
+}
+function answer(g,id,key){
+  const it=list(g).find(i=>i.id===id);if(!it||it.st!=='open')throw Error('That message is already handled.');
+  const o=it.o.find(q=>q.k===key);if(!o)throw Error('Pick one of the answers.');
+  const no=blocked(g,o);if(no)throw Error(no);
+  let l='';
+  if(o.gamble){const [p,fx,yes,nah]=o.gamble,w=rnd(g,'gam'+id)<p;l=(w?yes:nah)+' '+(w?run(g,fx):'');}
+  else l=run(g,o.fx);
+  it.st='done';it.pick=o.l;it.out=l.trim()||'Sent. Nothing else changes.';it.read=1;
+  box(g).acted=Core.wk(g);
+  Core.log(g,`${it.from.n}: ${o.l}. ${it.out}`);
+  return it.out;
+}
+const read=(g,id)=>{const it=list(g).find(i=>i.id===id);if(it)it.read=1;return it;};
+const unread=g=>live(g)?open(g).filter(i=>!i.read).length:0;
+
+/* ---------------- things to do with your day ----------------
+   d player, t team, p program, r recruiting (takes the whole day). */
+const WORK={
+  solo:{g:'d',who:1,l:'Individual workout',n:'Her weak spot, one on one. A real push.',max:4,gym:1,fx:(g,p)=>[['xp',.35/(1+(g.pg.cal.solo[p.id]||0)*.6),p.id],['tired',3,p.id]]},
+  shots:{g:'d',who:1,l:'Extra shots after practice',n:'You rebound, she shoots. Some growth, and she likes the time.',max:3,gym:1,fx:(g,p)=>[['xp',.22/(1+(g.pg.cal.solo[p.id]||0)*.6),p.id],['morale',2,p.id],['tired',2,p.id]]},
+  film1:{g:'d',who:1,l:'Watch film together',n:'Her clips. A little growth, a sharper team, no tired legs.',max:3,fx:(g,p)=>[['xp',.16,p.id],['fam',.5]]},
+  meal:{g:'d',who:1,l:'Eat with her',n:'No basketball. Morale up, old promises forgiven a little.',max:3,fx:(g,p)=>[['morale',5,p.id],['debt',-1,p.id]]},
+  tutor:{g:'d',who:1,l:'Send her to tutoring',n:'Study time up 12.',max:3,fx:(g,p)=>[['sw',12,p.id],['cost',250,'Tutoring']]},
+  walk:{g:'d',who:1,l:'Walk her to class',n:'Ten minutes that matter. Morale and study time.',max:3,fx:(g,p)=>[['morale',3,p.id],['sw',4,p.id]]},
+  rehab:{g:'d',who:1,hurt:1,l:'Sit with her in rehab',n:'She is hurt, and she should not be alone in there.',max:3,fx:(g,p)=>[['morale',7,p.id],['chem',.5]]},
+  hall:{g:'t',l:'Run study hall',n:'The whole team catches up.',max:2,fx:()=>[['swall',5]]},
+  dinner:{g:'t',l:'Team dinner at your house',n:'Chemistry up. You cook.',max:1,fx:()=>[['cost',600,'Team dinner'],['chem',2.5],['team',1]]},
+  lift:{g:'t',l:'Join the team lift',n:'Conditioning up, legs a bit heavier.',max:2,gym:1,fx:()=>[['cond',3],['tiredall',2]]},
+  yoga:{g:'t',l:'Recovery session',n:'Pool, stretch, home. Everybody fresher.',max:2,fx:()=>[['tiredall',-5]]},
+  lead:{g:'t',l:'Coffee with your captains',n:'You hear what the room is saying.',max:1,fx:()=>[['chem',1.5]]},
+  board:{g:'t',l:'Staff meeting',n:'Two hours on the whiteboard. Both systems sharper.',max:2,fx:()=>[['fam',1.2]]},
+  sponsor:{g:'p',l:'Call a sponsor',n:'A company writes back tomorrow with an offer.',max:1,fx:()=>[['donors',.5]],after:g=>{const x=box(g);x.seen.offer=-99;x.nudge='offer';return g.pg.deals.length>=3?'You already have three sponsors, the most you can serve.':'Expect an email tomorrow.';}},
+  booster:{g:'p',l:'Lunch with a booster',n:'Donors warm up. Money moves.',max:2,fx:g=>[['donors',2.5],['raise',Math.round((900+((g.lx||{}).donors||60)*22)/100)*100]]},
+  quad:{g:'p',l:'Hand out tickets on campus',n:'Fuller seats at the next home game.',max:2,fx:()=>[['att',2.5],['fan',1]]},
+  notes:{g:'r',l:'Handwritten notes to your shortlist',n:'Interest up with every shortlist recruit.',max:1,fx:g=>[['short',4]],need:g=>shortlist(g).length?'':'Your shortlist is empty.'},
+  phones:{g:'r',l:'Work the phones all day',n:'Two more action points.',max:3,fx:()=>[['ap',2]]},
+  road:{g:'r',l:'Go watch a recruit play',n:'You see your least-scouted shortlist recruit in person: a scouting level and trust.',max:2,fx:g=>{const p=target(g);return p?[['scout',1,p.id],['trust',4,p.id],['interest',3,p.id],['touch',1,p.id],['cost',1200,'Recruiting travel']]:[];},need:g=>Prog.period(g).key==='dead'?'Dead period: no travel.':target(g)?'':'Add recruits to your shortlist first.'},
+  host:{g:'r',l:'Call every parent on your shortlist',n:'Trust up with every shortlist recruit.',max:1,fx:g=>shortlist(g).slice(0,7).flatMap(p=>[['trust',3,p.id],['touch',1,p.id]]),need:g=>shortlist(g).length?'':'Your shortlist is empty.'}
+};
+const target=g=>shortlist(g).slice().sort((a,b)=>(a.rp.scout||0)-(b.rp.scout||0)||b.ovr-a.ovr)[0]||null;
+/* six or so a day: the menu changes, but what the team needs is always on it */
+function menu(g){
+  const c=P(g).cal,ty=dayType(g),t=time(g);if(!slots(g))return [];
+  const need=new Set();
+  if(g.roster.some(p=>sw(p)<68))need.add('tutor');
+  if(g.roster.some(p=>p.injured))need.add('rehab');
+  if(g.pg.fund)need.add('booster');
+  need.add('solo');need.add('meal');
+  const all=Object.entries(WORK).filter(([k,a])=>{
+    if(a.hurt&&!g.roster.some(p=>p.injured))return false;
+    if(a.gym&&ty==='off')return false;
+    if(!isHC(g)&&(a.g==='p'||a.g==='t'&&Leg.asstLocked(g,'practice')||a.g==='r'&&Leg.asstLocked(g,'recruit')))return false;
+    return true;});
+  const sc=([k])=>(need.has(k)||t.did.includes(k)?10:0)+rnd(g,'menu'+k);
+  const take=(gr,n)=>all.filter(([,a])=>a.g===gr).sort((a,b)=>sc(b)-sc(a)).slice(0,n);
+  const out=[...take('d',4),...take('t',2),...take('p',2),...take('r',2)].map(([k,a])=>{
+    const n=c.tw[k]||0;let off='';
+    if(left(g)<(a.g==='r'?SLOTS:1))off=a.g==='r'&&t.used===1?'Takes the whole day':'Your day is full';
+    else if(n>=a.max)off=`${a.max} a week is plenty`;
+    else if(a.need)off=a.need(g);
+    return {k,l:a.l,n:a.n,g:a.g,who:!!a.who,off,did:t.did.filter(z=>z===k).length};
+  });
+  return out;
+}
+function people(g){
+  const x=ctx(g),out=[],seen=new Set(),add=(p,w)=>{if(p&&!seen.has(p.id)&&out.length<4){seen.add(p.id);out.push({id:p.id,name:p.name,why:w});}};
+  if(x.behind&&sw(x.behind)<68)add(x.behind,`study time ${Math.round(sw(x.behind))}`);
+  if(x.low&&(x.low.morale??70)<66)add(x.low,`morale ${Math.round(x.low.morale)}`);
+  add(x.young,'most room to grow');add(x.ro.find(p=>p.injured),'hurt');add(x.star,'your best player');add(x.second,'carries a lot');add(x.role,'end of the rotation');
+  return out;
+}
+const whom=g=>{const c=P(g).cal;return man(g,c.who)||man(g,(people(g)[0]||{}).id)||null;};
+const setWho=(g,id)=>{if(man(g,id))P(g).cal.who=id;};
+function doWork(g,key){
+  const a=WORK[key],m=menu(g).find(z=>z.k===key);
+  if(!a||!m)throw Error('That is not on today\'s list.');
+  if(m.off)throw Error(m.off+'.');
+  const c=P(g).cal,t=time(g);let p=null;
+  if(a.who){p=a.hurt?(whom(g)&&whom(g).injured?whom(g):g.roster.find(q=>q.injured)):whom(g);if(!p)throw Error('Pick a player first.');if(a.gym&&p.injured)throw Error(`${p.name} is hurt. Pick someone else, or sit with her in rehab.`);}
+  const fx=a.fx(g,p),cost=costOf(fx);if(cost&&g.budget<cost)throw Error(`You need ${money(cost)}.`);
+  useSlot(g,a.g==='r'?SLOTS:1);
+  const l=run(g,fx)+(a.after?' '+a.after(g):'');
+  if(a.gym&&p)c.solo[p.id]=(c.solo[p.id]||0)+1;
+  c.tw[key]=(c.tw[key]||0)+1;t.did.push(key);box(g).acted=Core.wk(g);
+  c.note=`${a.l}${p?`: ${p.name}`:''}. ${l}`;Core.log(g,c.note);
+  return c.note;
+}
+/* sitting down with a player costs one of your two blocks instead of an action point */
+function sit(g,id){
+  const ask=Prog.dueAsk(g);
+  if(ask&&ask.id===id){Prog.openRoom(g,id);return;}
+  if(left(g)<1)throw Error('You have already used both of today\'s blocks.');
+  Prog.callIn(g,id,true);useSlot(g,1);time(g).did.push('sit');box(g).acted=Core.wk(g);
+}
+function media(g){
+  const c=P(g).cal,p=g.pg.presser;
+  if(p&&p.status==='open')return;
+  if(c.n.media)throw Error('Once a week is plenty.');
+  useSlot(g,1);Desk.openPresser(g,null);c.n.media=1;time(g).did.push('media');
+}
+/* end the day: the staff runs the practice block if you never picked one */
+function endDay(g){
+  const c=P(g).cal,p=Prog.plan(g)[c.day];let ran='';
+  if(p.type==='game')throw Error('Play the game first.');
+  if(p.type==='off')throw Error('The week is over. Go to Monday.');
+  if(g.pg.room&&g.pg.room.talk)throw Error('Finish the conversation first.');
+  if((c.beat||0)<2){
+    let k=p.def||'practice';if(k==='recruit'&&!isHC(g))k='practice';
+    if(Prog.ACTS[k].max&&(c.n[k]||0)>=Prog.ACTS[k].max)k='practice';
+    Prog.doDay(g,k);ran=`Your staff ran ${Prog.ACTS[k].label.toLowerCase()}. `;
+  }
+  c.out='';Prog.endDay(g);
+  if(ran)c.note=ran+(c.note||'');
+  nudge(g);
+}
+/* you called a company yesterday: they write back */
+function nudge(g){
+  const x=box(g);if(!x.nudge)return;const k=x.nudge;delete x.nudge;
+  fill(g);if(x.items.some(i=>i.key===k&&i.st==='open'))return;
+  const m=BYKEY[k],r=m.f(g,ctx(g));if(!r)return;
+  x.seen[k]=Core.wk(g);x.items.unshift({id:`i${++x.n}`,key:k,t:m.t,from:r.from,s:r.s,b:r.b,o:r.o,ig:r.ig||[],season:g.season,week:g.week,day:g.pg.cal.day,exp:abs(g)+3,st:'open'});
+}
+
+/* ---------------- assistants on the road ----------------
+   Send a coach to watch one recruit, or to work an event in a region. She is gone
+   until the week turns and files a report. Better coaches misjudge less, and a coach
+   on her own ground knows more people. Every grade is an invented game value. */
+const TRIP={player:1100,event:2200};
+const staffOf=g=>P(g).assts||[];
+const trips=g=>(P(g).trips||[]).filter(t=>t.season===g.season&&t.week===g.week&&staffOf(g).some(a=>a.id===t.aid));
+const tripOf=(g,aid)=>trips(g).find(t=>t.aid===aid)||null;
+const regionOf=p=>Prog.regionOfState(p.state);
+const scoutable=p=>!!(p&&p.rp&&p.meters&&!p.committed&&!p.signedElsewhere&&Number.isFinite(+p.cls));
+function tripBlock(g){
+  if(g.week>=23)return 'Scouting trips start again next season.';
+  if(!live(g))return 'You are not coaching this team any more.';
+  if(!isHC(g)&&Leg.asstLocked(g,'recruit'))return 'The head coach sends the staff out.';
+  return Prog.period(g).key==='dead'?'Dead period: nobody travels this week.':'';
+}
+function send(g,aid,to){
+  const no=tripBlock(g);if(no)throw Error(no);
+  const a=staffOf(g).find(x=>x.id===aid);if(!a)throw Error('Pick a coach first.');
+  if(tripOf(g,aid))throw Error(`${a.name} is already on the road this week.`);
+  const ev=String(to||'').startsWith('ev:'),p=ev?null:Core.playerBy(g,to),reg=ev?String(to).slice(3):'';
+  if(ev?!Coach.REGIONS.includes(reg):!scoutable(p))throw Error('Pick a recruit or an event.');
+  if(p&&trips(g).some(t=>t.pid===p.id))throw Error(`Somebody is already going to see ${p.name}.`);
+  if(ev&&trips(g).some(t=>t.reg===reg))throw Error('One coach at that event is enough.');
+  const c=ev?TRIP.event:TRIP.player;
+  if(g.budget<c)throw Error(`The trip costs ${money(c)}.`);
+  Core.tx(g,-c,ev?`Scouting trip: ${reg} event`:`Scouting trip: ${p.name}`);
+  /* practice misses her while she is gone */
+  if(a.role==='off'||a.role==='def')g.coach.fam[a.role]=clamp(g.coach.fam[a.role]-1,0,100);
+  P(g).trips=[...trips(g),{aid,pid:p?p.id:'',reg,season:g.season,week:g.week}];
+  const l=`${a.name} is going to ${ev?`the ${reg} event`:`watch ${p.name}`}. Her report will be in your inbox next week.`;
+  Core.log(g,l);return l;
+}
+/* what this coach believes: the truth, bent by how good she is and what she already knows */
+function evaluate(g,a,p){
+  Coach.prime(p);const home=regionOf(p)===a.region,seen=(p.rp.evals||[]).filter(e=>e.aid===a.id).length;
+  const err=Math.max(.6,(98-a.rating)/7-(home?1:0)-seen*.8),u=t=>hs(`${a.id}|${p.id}|${seen}|${t}`)/4294967296*2-1;
+  const now=Math.round(clamp(p.ovr+u('now')*err,45,99)),top=Math.max(now,Math.round(clamp(p.pot+u('pot')*err*1.5,45,99)));
+  const at=Coach.ATTRS.map(([k,l])=>[l,p.attr[k]+u(k)*err*1.4]).sort((x,y)=>y[1]-x[1]);
+  const lvl=62+(g.prestige||3)*4.5,fit=now>=lvl+7?'top':now>=lvl-3||top>=lvl+9?'yes':now>=lvl-9?'maybe':'no';
+  return {aid:a.id,by:a.name,now,top,err:Math.max(1,Math.round(err)),plus:[at[0][0],at[1][0]],minus:at[at.length-1][0],fit,season:g.season,week:g.week};
+}
+const VERDICT={top:'Go get her. She would change your team.',yes:'She can play for you.',maybe:'Keep watching. She is close.',no:'Spend your time somewhere else.'};
+const TRAIT={'Perimeter D':'perimeter defense','Interior D':'interior defense','Basketball IQ':'basketball IQ'};
+const trait=l=>TRAIT[l]||String(l).toLowerCase();
+const line=e=>`${e.now} now, ${e.top} at her ceiling, give or take ${e.err}. Best at ${trait(e.plus[0])} and ${trait(e.plus[1])}. Weakest at ${trait(e.minus)}. ${VERDICT[e.fit]}`;
+function look(g,a,p){
+  const e=evaluate(g,a,p);p.rp.evals=[...(p.rp.evals||[]),e].slice(-3);
+  if((p.rp.scout||0)<3)p.rp.scout=(p.rp.scout||0)+1;p.hiddenUnlocked=true;
+  if(p.rp.tier!=='watch'){Core.delta(p,{trust:regionOf(p)===a.region?3:2});p.rp.last=Core.wk(g);}
+  return e;
+}
+/* the week has turned: everybody is home, and the reports are filed */
+function reports(g){
+  const pg=P(g),l=(pg.trips||[]).filter(t=>t.season===g.season&&t.week<g.week),x=box(g);if(!l.length)return;
+  pg.trips=[];
+  for(const t of l){
+    const a=staffOf(g).find(q=>q.id===t.aid);if(!a)continue;
+    let s='',b='',o=[];
+    if(t.pid){
+      const p=Core.playerBy(g,t.pid);
+      if(!p||!p.rp||p.signedElsewhere){Core.log(g,`${a.name} came home early: ${p?p.name:'the recruit'} is off the board.`);continue;}
+      const e=look(g,a,p);s=`Report: ${p.name}`;b=`I saw ${p.name} play twice. ${line(e)}`;
+      o=p.committed?[O('ok','File it','Good to know.',[])]:[O('top','Put her on the shortlist','She moves to the front of your list.',[['tier','top',p.id]]),...(p.rp.tier==='watch'?[O('act','Start recruiting her','She joins your Active Board.',[['tier','active',p.id]])]:[]),O('ok','File it','You have the report either way.',[]),...(p.rp.tier!=='watch'?[O('drop','Drop her to the watchlist','You free up a spot.',[['tier','watch',p.id]])]:[])];
+    }else{
+      const yr=Core.yb()+g.season,lv=62+(g.prestige||3)*4;
+      const c=(g.prospects||[]).filter(p=>scoutable(p)&&p.rp.tier==='watch'&&regionOf(p)===t.reg&&(+p.cls===yr||+p.cls===yr+1)&&p.ovr>=lv-8&&p.ovr<=lv+10)
+        .map(p=>[p,(p.ovr-lv)*.02+(p.rp.scout?-.6:0)+hs(`${a.id}|${g.week}|${g.season}|${p.id}`)/4294967296]).sort((m,n)=>n[1]-m[1]).slice(0,3).map(m=>m[0]);
+      if(!c.length){s=`${t.reg} event`;b='I watched every court for two days. Nobody there is right for us that we do not already know about.';o=[O('ok','Thanks for looking','Nothing changes.',[]),O('team','Bring notes back for practice','She saw a drill worth stealing.',[['fam',1]])];}
+      else{const r=c.map(p=>[p,look(g,a,p)]).sort((m,n)=>n[1].top+n[1].now-m[1].top-m[1].now),n=c.length;
+        s=`${n} name${n===1?'':'s'} from the ${t.reg} event`;b=r.map(([p,e],i)=>`${i+1}. ${p.name}, ${p.pos}, class of ${p.cls}. ${line(e)}`).join('\n');
+        o=[O('one',`Start with ${r[0][0].name}`,'She joins your Active Board with a head start.',[['board',1,r[0][0].id],['interest',4,r[0][0].id]]),...(n>1?[O('all',`Recruit all ${n===2?'two':'three'}`,'Everyone joins your Active Board, if there is room.',r.map(([p])=>['board',1,p.id]))]:[]),O('ok','File it','They stay on your watchlist, scouted.',[])];}
+    }
+    x.items.unshift({id:`i${++x.n}`,key:'report',t:'staff',from:who(a.name,Prog.ROLES[a.role]||'Assistant coach'),s,b,o,ig:[],season:g.season,week:g.week,day:0,exp:abs(g)+4,st:'open'});
+    Core.log(g,`${a.name} is back from the road. ${s}.`);
+  }
+}
+/* ---------------- money that comes in every week ---------------- */
+function fundCheck(g){
+  const f=g.pg.fund;if(!f)return;
+  if(f.kind==='travel'){const v=f.raised-(f.paid||0);if(v>0){Core.tx(g,v,'Travel fund gifts');f.paid=f.raised;}}
+  if(f.raised<f.goal)return;
+  let l='';
+  if(f.kind==='facility'){const t=(g.facilities||[]).filter(z=>z.level<5).sort((a,b)=>a.level-b.level)[0];if(t){t.level+=1;l=`${t.name} goes to level ${t.level}.`;}else{Core.tx(g,Math.round(f.goal*.6),'Building campaign');l='Every facility is already at the top level, so the money goes to your budget.';}}
+  else if(f.kind==='academic'){g.pg.acad=g.season;l='Study time will not slip on road trips for the rest of the season.';}
+  else l='All of it is in your budget.';
+  if(g.lx)g.lx.donors=clamp(g.lx.donors+4,0,99);
+  Core.log(g,`${f.name} hit its goal of ${money(f.goal)}. ${l}`);g.pg.funded=(g.pg.funded||[]).concat({name:f.name,season:g.season}).slice(-6);g.pg.fund=null;
+}
+function week(g,res){
+  reports(g);
+  const x=box(g),pg=g.pg,liveWeek=x.acted===Core.wk(g)-1;
+  if(g.week<=23){
+    for(const d of pg.deals.slice()){Core.tx(g,d.amt,`${d.name} sponsorship`);d.paid+=d.amt;d.weeks-=1;if(d.weeks<=0){pg.deals=pg.deals.filter(z=>z!==d);Core.log(g,`${d.name} finished its deal: ${money(d.paid)} in all.`);}}
+    const f=pg.fund;
+    if(f){const w=((res&&res.games)||[]).some(z=>z.result==='W');f.left-=1;f.raised+=Math.round((g.lx.donors||60)*(w?20:13)/100)*100;fundCheck(g);
+      if(pg.fund&&f.left<=0){if(f.kind!=='travel'){const v=Math.round(f.raised*.5);Core.tx(g,v,`${f.name}, unfinished`);Core.log(g,`${f.name} closed at ${money(f.raised)} of ${money(f.goal)}. Half of it comes to your budget.`);}else Core.log(g,`Travel fund closed at ${money(f.raised)}.`);pg.fund=null;}}
+    /* study time: road weeks cost some. If you were not at your desk, the staff keeps everyone above water. */
+    const away=((res&&res.games)||[]).some(z=>!z.home);
+    for(const p of g.roster){let v=sw(p);if(pg.acad!==g.season)v-=(away?4.6:2.4)+(v>85?2:0)+(hs(p.id+'|'+g.season)%3)*.5;else v+=.5;if(!liveWeek&&v<66)v+=4;p.sw=clamp(v,0,100);}
+    if(g.week===10||g.week===20){
+      const l=g.roster.filter(p=>sw(p)<60&&!p.rs);
+      for(const p of l){p.restrict=1;}
+      if(l.length){Desk.seat(g,-2);Core.log(g,`${g.week===10?'Midterms':'Finals'}: ${l.map(p=>p.name).slice(0,3).join(', ')} ${l.length>1?'are':'is'} short on study time and will play the next game on a 16-minute limit.`);}
+      for(const p of g.roster)p.sw=clamp(sw(p)+8,0,100);
+    }
+  }
+}
+function newSeason(g){
+  const x=box(g);for(const i of x.items)if(i.st==='open'){i.st='staff';i.out='The season ended before you answered.';delete i.o;delete i.ig;}
+  x.seen={};x.at=null;x.stamp='';delete x.nudge;g.pg.fund=null;g.pg.deals=[];g.pg.mailPlan=null;
+}
+/* the game plan you picked, read by the match engine */
+function planFor(g,opp){
+  const p=g.pg&&g.pg.mailPlan;
+  return p&&p.season===g.season&&p.opp===opp&&g.week-p.week<=1?p:null;
+}
+function applyPlan(g,us,them,opp){
+  const pl=planFor(g,opp),out=[];if(!pl)return '';
+  for(const p of [pl.def,pl.off]){
+    if(!p)continue;
+    const t=them.p.find(q=>q.id===p.id||q.name===p.name);
+    if(p.key==='deny'&&t){us.gp.deny=t.id;out.push(`load up on ${t.name}`);}
+    else if(p.key==='target'&&t){us.gp.target=t.id;out.push(`go at ${t.name}`);}
+    else if(p.key==='feature'&&us.p.some(q=>q.id===p.id)){us.gp.feature=p.id;out.push(`play through ${p.name}`);}
+    else if(p.key==='boards'){us.adj.boards='crash';out.push('crash the boards');}
+    else if(p.key==='push'){us.adj.tempo='push';out.push('push the tempo');}
+  }
+  return out.length?`Your game plan: ${out.join(', and ')}.`:'';
+}
+/* one line each for the game's own QA */
+function qa(g){
+  const out=[],ok=(t,c,d)=>out.push([!!c,t,d||'']);
+  const h=JSON.parse(JSON.stringify(g));
+  try{
+    const bad=[],types=new Set();let built=0;
+    for(let w=1;w<=20;w++){h.week=w;h.pg.cal=null;P(h);const x=ctx(h);for(const m of MAIL){let r;try{r=m.f(h,x);}catch(e){bad.push(m.k+': '+e.message);continue;}if(!r)continue;built++;types.add(m.t);if(!r.o||r.o.length<2||r.o.some(o=>!o.l||!o.n&&o.n!==''))bad.push(m.k+' has no real choice');if(/undefined|NaN|null/.test(JSON.stringify([r.s,r.b,r.o.map(o=>[o.l,o.n]),r.from])))bad.push(m.k+' has a gap in its text');}}
+    ok('Every inbox message builds with at least two answers',!bad.length,bad.slice(0,3).join('; ')||`${built} built from ${MAIL.length} kinds`);
+  }catch(e){ok('Inbox builds',false,e.message);}
+  try{
+    const k=JSON.parse(JSON.stringify(g));k.week=6;k.pg.cal=null;P(k);
+    if(!Object.keys(WORK).length)throw Error('no actions');
+    const a=k.simSeed;fill(k);
+    ok('Opening the inbox does not touch the random stream',k.simSeed===a);
+    ok('Two blocks of your own time a day',slots(k)===2&&menu(k).length>=4,`${menu(k).length} choices today`);
+  }catch(e){ok('Daily actions open',false,e.message);}
+  try{
+    const k=JSON.parse(JSON.stringify(g)),gm=(k.schedule||[]).find(x=>!x.played)||{opp:'UConn'},st=oppRoster(gm.opp)[0],me=k.roster.find(p=>!p.injured);
+    P(k);run(k,[['plan',{opp:gm.opp,key:'deny',id:st.id,name:st.name,say:'d'}]]);run(k,[['plan',{opp:gm.opp,key:'feature',id:me.id,name:me.name,say:'o'}]]);
+    ok('An offensive plan does not erase the defensive one',!!(k.pg.mailPlan.def&&k.pg.mailPlan.off));
+  }catch(e){ok('Game plans by email',false,e.message);}
+  try{
+    const k=JSON.parse(JSON.stringify(g));k.week=6;k.pg.cal=null;k.pg.trips=[];if(k.pg.inbox)k.pg.inbox.items=[];k.budget=1e6;P(k);if(!isHC(k))k.asst.focus='recruit';
+    const p=(k.prospects||[]).find(scoutable),a=staffOf(k),was=p.rp.scout||0;send(k,a[0].id,p.id);if(a[1])send(k,a[1].id,'ev:Southeast');k.week=7;k.pg.cal=null;P(k);reports(k);
+    ok('Assistants come back with a report',k.pg.inbox.items.filter(i=>i.key==='report').length===Math.min(2,a.length)&&(p.rp.scout||0)===Math.min(3,was+1)&&(p.rp.evals||[]).length>0,`${p.name}: ${p.rp.evals.slice(-1)[0].now} by ${a[0].name}`);
+  }catch(e){ok('Assistants come back with a report',false,e.message);}
+  ok('Shortlist holds seven',Coach.TOP_MAX===7);
+  return out;
+}
+return {TRIP,VERDICT,trait,trips,tripOf,tripBlock,send,evaluate,line,regionOf,scoutable,reports,TYPES,DAY,MAIL,WORK,list,open,unread,answer,read,blocked,menu,doWork,people,whom,setWho,sit,media,endDay,time,left,slots,dayType,fill,week,newSeason,applyPlan,planFor,planLines,qa,sw,swAvg,live,run,shortlist};
 })();
 </script>
 <!-- ui.js -->
@@ -8803,7 +9452,7 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const money=Core.money;
 const sg=n=>n>0?'+'+n:String(n);
 const hash=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
-const pips=n=>Array.from({length:4},(_,i)=>`<i class="pip${i<n?' on':''}"></i>`).join('');
+const pips=n=>`<b class="apn">${n}</b>`+Array.from({length:6},(_,i)=>`<i class="pip${i<n?' on':''}"></i>`).join('');
 const tier=v=>v>=90?'t-elite':v>=82?'t-gold':v>=74?'t-silver':v>=66?'t-bronze':'t-low';
 const ovr=(v,sm)=>`<span class="ovr ${tier(v||0)}${sm?' sm':''}"><b>${v||'—'}</b><i>OVR</i></span>`;
 const rate=v=>`<span class="rate ${tier(v)}">${v}</span>`;
@@ -9439,6 +10088,8 @@ function onChange(e){
   const el=e.target;
   if(el&&el.dataset&&el.dataset.act==='alloc'&&G){Leg.setAlloc(G,el.dataset.key,+el.value);save();render();return;}
   if(el&&el.dataset&&el.dataset.actChange==='asst-role'&&G&&el.value){try{toast(Front.reassign(G,el.dataset.id,el.value));save();render();}catch(err){toast(err.message,true);render();}return;}
+  if(el&&el.dataset&&el.dataset.trip&&G){tripPick[el.dataset.trip]=el.value;render();return;}
+  if(el&&el.id==='workwho'&&G&&el.value){Inbox.setWho(G,el.value);save();render();return;}
   if(!el||el.id!=='save-file')return;
   const file=el.files&&el.files[0];
   el.value='';
@@ -9586,7 +10237,7 @@ function headerHTML(){
   return `<header class="top"><span class="top-mono" aria-hidden="true">${esc(initials(G.school))}</span><div class="top-grid">
     <div class="id">${crest(G.school,true)}
       <div style="min-width:0"><h1>${esc(G.school)}</h1>
-      <p class="meta"><span class="phase${live?' live':''}">${esc(ph)}</span><span>${esc(G.manager)}</span><span>${esc(Core.seasonLabel(G))}</span>${G.career==='asst'?'<span class="badge">Assistant</span>':''}${G.week<24?`<span>${esc(Prog.morning(G).day)} ${esc(Desk.beat(G).label.toLowerCase())}</span>`:''}<span>Week ${G.week}/${Sim.WEEKS}</span><b>${G.record.w}–${G.record.l}</b></p></div>
+      <p class="meta"><span class="phase${live?' live':''}">${esc(ph)}</span><span>${esc(G.manager)}</span><span>${esc(Core.seasonLabel(G))}</span>${G.career==='asst'?'<span class="badge">Assistant</span>':''}${G.week<24?`<span>${esc(Prog.morning(G).full)}</span>`:''}<span>Week ${G.week}/${Sim.WEEKS}</span><b>${G.record.w}–${G.record.l}</b></p></div>
     </div>
     <div class="controls">
       ${out&&G.week<24?`<button class="primary" data-act="fired-go">Skip to the carousel ▸</button>`:waiting?`<button class="primary" data-act="game">${Sim.pendingGame(G)?'Sim next game ▸':'Continue ▸'}</button>${Sim.pendingGame(G)&&G.career!=='asst'?'<button class="livebtn" data-act="t-live">● Coach it live</button>':''}`
@@ -9609,6 +10260,7 @@ function headerHTML(){
   ${tickerHTML()}`;
 }
 Object.assign(ICONS,{
+  inbox:'<path d="M4 5h16l1 9v5H3v-5z"/><path d="M3 14h5l1.500 2.500h5L16 14h5"/>',
   legacy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM17 6h3a3 3 0 01-3 3M7 6H4a3 3 0 003 3"/>',
   media:'<path d="M4 5h13v14H6a2 2 0 01-2-2zM17 9h3v8a2 2 0 01-2 2M8 9h5M8 13h5"/>',
   qa:'<path d="M9 12l2 2 4-4M5 4h14v16H5z"/>',
@@ -9620,9 +10272,10 @@ Object.assign(ICONS,{
   schedule:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8 14h3M8 17.5h7"/>',
   program:'<path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9.5 21v-6h5v6M9 10.5h.01M15 10.5h.01"/>'
 });
-const TABS=[['hub','Hub'],['board','Recruit'],['roster','Roster'],['tactics','Tactics'],['schedule','Schedule'],['analytics','Data'],['media','Media'],['legacy','Legacy'],['coach','Coach'],['carousel','Carousel'],['promises','Promises'],['program','Program'],['postseason','Brackets'],['history','History'],['qa','QA']];
+const TABS=[['hub','Hub'],['inbox','Inbox'],['board','Recruit'],['roster','Roster'],['tactics','Tactics'],['schedule','Schedule'],['analytics','Data'],['media','Media'],['legacy','Legacy'],['coach','Coach'],['carousel','Carousel'],['promises','Promises'],['program','Program'],['postseason','Brackets'],['history','History'],['qa','QA']];
 const PAGES={
   hub:['Coach\'s <em>desk</em>','Next opponent, where your edge comes from, and what needs you this week.'],
+  inbox:['Your <em>inbox</em>','Everybody who wants something from the program. What you answer, and what you let go, runs the place.'],
   board:['Recruiting <em>war room</em>','Discover, evaluate, court, close, retain. You cannot chase everyone: who you leave on the watchlist is a decision.'],
   roster:['Your <em>roster</em>','Set the five who start. Tap a player to talk: playing time, her role, or what is on her mind.'],
   tactics:['Tactics <em>&amp; practice</em>','Systems are scored against the players on your floor. New systems take weeks of practice to learn.'],
@@ -9643,7 +10296,7 @@ function railHTML(){
   return `<aside class="rail">
     ${crest(G.school)}
     <nav aria-label="Sections">${TABS.map(([k,label])=>
-      `<button class="${tab===k?'active':''}" data-act="tab" data-tab="${k}" ${tab===k?'aria-current="page"':''}>${icon(k)}${label}${k==='promises'&&open?`<span class="dot">${open}</span>`:''}</button>`).join('')}</nav>
+      `<button class="${tab===k?'active':''}" data-act="tab" data-tab="${k}" ${tab===k?'aria-current="page"':''}>${icon(k)}${label}${k==='promises'&&open?`<span class="dot">${open}</span>`:k==='inbox'&&mailCount()?`<span class="dot">${mailCount()}</span>`:''}</button>`).join('')}</nav>
     <div class="util">
       <button data-act="export" title="Save your career to a file">${icon('save')}Save</button>
       <button data-act="import-open" title="Load a career from a save file">${icon('load')}Load</button>
@@ -9783,8 +10436,8 @@ function tacticsHTML(){
   <section class="split">
     <div>${sec('Pace')}${optGroup('pace',Coach.PACES,G.tactics.pace)}</div>
     <div>${sec('Rotation depth')}
-      <div class="seg big" role="group" aria-label="Rotation depth">${[7,8,9,10].map(n=>`<button class="${c.depth===n?'active':''}" data-act="depth" data-val="${n}">${n}</button>`).join('')}</div>
-      <p class="hint">A short bench keeps your best players on the floor (${sgn((8-7)*.45)} at seven) and wears them down ${Math.round((8.5/7-1)*100)}% faster. Ten deep keeps legs and benchwarmers happy and costs you ${sgn((8-10)*.45)} unless your bench is good.</p>
+      <div class="seg big" role="group" aria-label="Rotation depth">${[7,8,9,10,11].map(n=>`<button class="${c.depth===n?'active':''}" data-act="depth" data-val="${n}">${n}</button>`).join('')}</div>
+      <p class="hint">A short bench keeps your best players on the floor (${sgn((8-7)*.45)} at seven) and wears them down ${Math.round((8.5/7-1)*100)}% faster. Eleven dresses six off the bench: fresher legs, happier benchwarmers, and it costs you ${sgn((8-11)*.45)} unless your bench is good.</p>
     </div>
   </section>${playbookHTML()}`;
 }
@@ -9827,7 +10480,7 @@ function programHTML(){
     return `<article class="card reveal invest"><header><div><p class="kicker">Facility</p><h3>${esc(f.name)}</h3></div><div class="lvl">${Array.from({length:5},(_,i)=>`<i class="${i<f.level?'on':''}"></i>`).join('')}</div></header>
       <p class="meta">Level ${f.level} of 5. ${FAC_NOTE[f.id]||''}</p>
       <div class="row"><button data-act="fac-up" data-id="${f.id}" ${max||G.budget<cost?'disabled':''}>${max?'Top level':`Build level ${f.level+1}`}${max?'':`<small>${money(cost)}</small>`}</button></div></article>`;}).join('');
-  return `${frontOfficeHTML()}${staffHTML()}${sec('Staff departments','paid from the operating budget')}<div class="cards">${staff}</div>
+  return `${frontOfficeHTML()}${partnersHTML()}${staffHTML()}${sec('Staff departments','paid from the operating budget')}<div class="cards">${staff}</div>
     ${sec('Facilities','permanent upgrades')}<div class="cards">${fac}</div>
     ${financesHTML()}`;
 }
@@ -9887,7 +10540,7 @@ function playerHTML(){
   const starting=(G.lineup||[]).includes(p.id),met=G.coach.met[p.id]===`${G.season}:${G.week}`;
   const rm=G.pg&&G.pg.room,day=G.pg&&G.pg.cal?G.pg.cal.day:0;
   const waiting=rm&&rm.season===G.season&&rm.week===G.week&&(rm.asks||[]).find(a=>a.id===p.id&&!a.done&&a.shown&&a.day<=day);
-  const slots=rm&&rm.season===G.season&&rm.week===G.week?rm.left:2;
+  const slots=rm&&rm.season===G.season&&rm.week===G.week?rm.left:Core.TALKS;
   const w=Coach.POSW[p.pos]||Coach.POSW.F;
   const rows=Coach.ATTRS.map(([k,l])=>`<button class="arow${p.focus===k?' active':''}" data-act="focus" data-id="${p.id}" data-key="${k}" title="Make this her development focus">
     <span>${esc(l)}${w[k]>=.15?'<em>key</em>':''}</span><span class="track ${mClass(p.attr[k])}"><i style="width:${clamp(p.attr[k],0,100)}%"></i></span><b>${p.attr[k]}</b></button>`).join('');
@@ -9902,7 +10555,7 @@ function playerHTML(){
       <div class="arows">${rows}<p class="hint">${p.focus?`Practice points go to ${p.focus} first.`:'Tap an attribute to make it her development focus.'} “Key” attributes count most toward OVR at ${esc(p.pos)}.</p></div>
     </div>
     <div class="pm-stats"><div><b>${p.games||0}</b><span>Games</span></div><div><b>${Number(p.ppg||0).toFixed(1)}</b><span>PPG</span></div><div><b>${Number(p.rpg||0).toFixed(1)}</b><span>RPG</span></div><div><b>${Number(p.apg||0).toFixed(1)}</b><span>APG</span></div></div>
-    <div class="meters">${bar('Morale',p.morale??70)}${bar('Legs',100-(p.fatigue||0))}</div>
+    <div class="meters">${bar('Morale',p.morale??70)}${bar('Legs',100-(p.fatigue||0))}${bar('Study time',Inbox.sw(p))}</div>
     ${p.honors&&p.honors.length?`<div class="chips tags">${p.honors.slice(-6).map(h=>`<span><b>${esc(h)}</b></span>`).join('')}</div>`:''}${p.rs?'<p class="warn">Redshirting this season: she practices but does not play, and keeps her class.</p>':''}
     ${careerTable(p)}
     <div class="row">
@@ -10002,7 +10655,7 @@ function playerCard(p){
     `<button data-act="promise" data-id="${p.id}" data-kind="${k}">${esc(t.label)}<small>${t.cost?(t.pool==='nil'?money(t.cost)+' NIL':money(t.cost)):'free'}</small></button>`).join('')}</div></details>`;
   const t=tier(v.ovr||0),quiet=abs-(rp.last||abs);
   const tierBtns=rp.portal?'':`<div class="tierrow">
-      <button class="ghost${rp.tier==='top'?' on':''}" data-act="tier" data-id="${p.id}" data-tier="${rp.tier==='top'?'active':'top'}">${rp.tier==='top'?'★ In your Top 5':'☆ Add to Top 5'}</button>
+      <button class="ghost${rp.tier==='top'?' on':''}" data-act="tier" data-id="${p.id}" data-tier="${rp.tier==='top'?'active':'top'}">${rp.tier==='top'?'★ On your shortlist':'☆ Add to shortlist'}</button>
       ${closed?'':`<button class="ghost" data-act="tier" data-id="${p.id}" data-tier="watch">Drop to watchlist</button>`}</div>`;
   return `<article class="card player reveal ${t}${p.signedElsewhere?' closed':''}${rp.tier==='top'?' top5':''}">
     <div class="pc-top ${t}">
@@ -10013,7 +10666,7 @@ function playerCard(p){
     <div class="pc-body">
       <div class="pc-status">${planTag(p.id)}${fourpn(p)}${statusBadge(p)}${at&&!closed?`<span class="${left<=2?'neg':''}">Decides S${at.season} W${at.week}</span>`:''}${soft&&at?`<span>Signs S${at.season} W${at.week}</span>`:''}<span>Intel ${intelPips(p)}</span>${closed?'':`<span>Contacts ${used.length}/2</span>`}</div>
       <p class="intelline">${v.arch?`<b>${esc(a.label)}.</b> ${esc(a.line)}`:'Nothing reliable on what drives her yet.'}</p>
-      ${p.signedElsewhere?'':momentumHTML(p)+battleHTML(p)}
+      ${p.signedElsewhere?'':evalHTML(p)+momentumHTML(p)+battleHTML(p)}
       ${p.signedElsewhere?'':wantsHTML(p)}
       ${closed?'':`<div class="meters">${bar('Trust',p.meters.trust)}${bar('Interest',p.meters.interest)}${bar('Fit',p.meters.fit)}</div>`}
       ${issue&&!p.offered?`<p class="warn">${esc(issue)}</p>`:''}
@@ -10044,11 +10697,26 @@ function classPanel(){
     <div class="cstats"><div><b>${c.mine.length}</b><span>Commits</span></div><div><b>${c.mine.length?Math.round(c.avg):'—'}</b><span>Avg OVR</span></div><div><b>${c.mine.length?c.classFit:'—'}</b><span>Class fit</span></div><div><b>${c.keeper==null?'—':c.keeper+'%'}</b><span>Promises kept</span></div></div>
   </div>`;
 }
+/* assistants on the road */
+const tripPick={};
+function roadHTML(){
+  const as=PGS().assts||[];if(G.week>=23||Desk.fired(G)||!as.length||G.career==='asst'&&Leg.asstLocked(G,'recruit'))return '';
+  const no=Inbox.tripBlock(G),rs=G.prospects.filter(p=>Inbox.scoutable(p)&&p.rp.tier!=='watch').sort((a,b)=>(b.rp.tier==='top')-(a.rp.tier==='top')||b.ovr-a.ovr);
+  return `<details class="card roadc" ${roadOpen?'open':''}><summary data-act="road-tog"><span><b>Send your assistants out</b><small>${no?esc(no):Inbox.trips(G).length?`${Inbox.trips(G).length} on the road, back next week`:'They watch recruits and bring back a report. No action points.'}</small></span></summary>
+    <ul class="road">${as.map(a=>{const t=Inbox.tripOf(G,a.id),p=t&&t.pid?Core.playerBy(G,t.pid):null,v=tripPick[a.id]||'';
+      return `<li><div><b>${esc(a.name)}</b><small>${esc(Prog.ROLES[a.role]||'Assistant')} · eye ${a.rating} · knows the ${esc(a.region)}</small></div>${t?`<p class="meta">On the road: ${t.pid?`watching ${esc(p?p.name:'a recruit')}`:`the ${esc(t.reg)} event`}. Report next week.</p>`:`<div class="roadgo"><select data-trip="${esc(a.id)}" aria-label="Where to send ${esc(a.name)}" ${no?'disabled':''}><option value="">Choose a trip…</option><optgroup label="Work an event, ${money(Inbox.TRIP.event)}">${Coach.REGIONS.map(r=>`<option value="ev:${esc(r)}" ${v==='ev:'+r?'selected':''}>${esc(r)}${r===a.region?' (her ground)':''}</option>`).join('')}</optgroup>${rs.length?`<optgroup label="Watch a recruit, ${money(Inbox.TRIP.player)}">${rs.map(q=>`<option value="${esc(q.id)}" ${v===q.id?'selected':''}>${esc(q.name)} · ${esc(posLabel(q))} · intel ${q.rp.scout||0}/3</option>`).join('')}</optgroup>`:''}</select><button data-act="trip-go" data-id="${esc(a.id)}" ${no||!v?'disabled':''}>Send her</button></div>`}</li>`;}).join('')}</ul>
+    <p class="hint">A better eye means a closer grade. A coach on her own ground is closer still. Coordinators who travel cost you a little practice. Grades are game values, not real evaluations.</p></details>`;
+}
+let roadOpen=false;
+function evalHTML(p){
+  const e=(p.rp.evals||[]).slice(-1)[0];if(!e)return '';
+  return `<div class="evalc"><p><b>${esc(e.by)}'s report</b><small>${e.season===G.season?'':'Season '+e.season+', '}week ${e.week}</small></p><div class="evn"><span>Now <b>${e.now}</b></span><span>Ceiling <b>${e.top}</b></span><span>Give or take <b>${e.err}</b></span></div><p class="meta">Best at ${esc(Inbox.trait(e.plus[0]))} and ${esc(Inbox.trait(e.plus[1]))}. Weakest at ${esc(Inbox.trait(e.minus))}. ${esc(Inbox.VERDICT[e.fit])}</p></div>`;
+}
 function boardHTML(){
   const open=p=>!p.committed&&!p.signedElsewhere;
   const hs=G.prospects,top=hs.filter(p=>p.rp.tier==='top'&&!p.signedElsewhere),act=hs.filter(p=>p.rp.tier==='active'&&!p.signedElsewhere&&open(p));
   const mine=hs.filter(p=>p.committed),watch=hs.filter(p=>p.rp.tier==='watch');
-  const tabs=[['top',`Top 5`,`${top.length}/${Coach.TOP_MAX}`],['active','Active board',`${Coach.activeCount(G)}/${Coach.BOARD_MAX}`],['watch','Watchlist',watch.filter(open).length],['portal','Portal',G.portal.filter(open).length],['class','My class',mine.length]];
+  const tabs=[['top',`Shortlist`,`${top.length}/${Coach.TOP_MAX}`],['active','Active board',`${Coach.activeCount(G)}/${Coach.BOARD_MAX}`],['watch','Watchlist',watch.filter(open).length],['portal','Portal',G.portal.filter(open).length],['class','My class',mine.length]];
   const nav=`<div class="seg tiers" role="tablist">${tabs.map(([k,l,n])=>`<button class="${boardTier===k?'active':''}" data-act="board-tier" data-val="${k}">${l}<small>${n}</small></button>`).join('')}</div>`;
   const chip=(group,val,label)=>`<button class="chip${(group==='view'?boardView:group==='pos'?boardPos:boardSort)===val?' active':''}" data-act="board-${group}" data-val="${val}">${label}</button>`;
   let body='';
@@ -10078,14 +10746,14 @@ function boardHTML(){
     if(boardSort==='race')list.sort((a,b)=>Coach.race(G,b).lead-Coach.race(G,a).lead);
     if(boardSort==='interest')list.sort((a,b)=>(b.rp.mom||0)-(a.rp.mom||0));
     if(boardSort==='deadline')list.sort((a,b)=>dl(a)-dl(b));
-    const empty={top:'Pin up to five class-builders from your Active Board. Top 5 recruits gain momentum 25% faster.',active:'Your Active Board is empty. Add recruits from the Watchlist.',portal:'Nobody in the portal right now.',class:'No commitments yet.'}[boardTier];
+    const empty={top:'Pin up to seven class-builders from your Active Board. Shortlist recruits gain momentum 25% faster, and your inbox and daily calls work on them first.',active:'Your Active Board is empty. Add recruits from the Watchlist.',portal:'Nobody in the portal right now.',class:'No commitments yet.'}[boardTier];
     body=`<div class="toolbar">
       <div class="grp"><span class="lbl">Pos</span>${chip('pos','all','Any')}${['PG','G','Wing','F','C'].map(p=>chip('pos',p,p)).join('')}</div>
       <div class="grp"><span class="lbl">Sort</span>${chip('sort','race','Race')}${chip('sort','deadline','Deadline')}${chip('sort','interest','Momentum')}${chip('sort','ovr','OVR')}</div>
     </div>
     ${list.length?`<div class="cards" style="margin-top:14px">${list.map(playerCard).join('')}</div>`:`<p class="empty" style="margin-top:14px">${empty}</p>`}`;
   }
-  return classPanel()+nav+body;
+  return classPanel()+roadHTML()+nav+body;
 }
 function fitCard(){
   const ng=Coach.nextGame(G),f=Coach.fitScore(G,ng&&G.week<=20?ng.opp:null);
@@ -10370,18 +11038,65 @@ function creatorHTML(){
 }
 /* ================= the desk: day, podium, director, offseason ================= */
 const DAY_BTN=(k,a,c)=>{const full=a.max&&(c.n[k]||0)>=a.max;return `<button data-act="day" data-key="${k}" ${full?'disabled':''}><b>${esc(a.label)}</b><small>${full?`${a.max} of ${a.max} this week`:esc(DAY_NOTE[k]||a.note)}</small></button>`;};
-const DAY_NOTE={practice:'Both ends sharper. Heavier legs.',film:'Leaves a scouting note for game day.',recover:'Fresh legs for everyone.',recruit:'One more action point, and the week\'s calls.',team:'Morale and chemistry.',skill:'Your four youngest get extra work.'};
-function mailHTML(box){
-  return box.length?`<ul class="inbox morning">${box.map(it=>`<li class="${it.sore?'sore':''}"><span class="when">${esc(it.who)}</span><p>${esc(it.text)}${it.sore?` <em>${esc(it.sore)}</em>`:''}</p>
-    <div class="mailrow"><button data-act="${it.act}" data-id="${esc(it.act==='mail-do'?it.id:it.pid||it.id)}">${esc(it.label)}</button><button class="ghost" data-act="mail-defer" data-id="${esc(it.id)}">Later</button><button class="ghost" data-act="mail-ignore" data-id="${esc(it.id)}">Ignore</button></div></li>`).join('')}</ul>`
-    :'<p class="meta">Quiet morning. Nothing on the desk.</p>';
+const DAY_NOTE={practice:'Both ends sharper. Heavier legs.',film:'Leaves a scouting note for game day.',recover:'Fresh legs for everyone.',recruit:'Two more action points, and the week\'s calls.',team:'Morale and chemistry.',skill:'Your four youngest get extra work.'};
+/* one list out of two sources: the living items (a player at the door, a recruit's text) and the inbox */
+let mailSel='',mailFilter='open',dayTab='mail';
+const LEG_T=k=>k==='ad'?'ad':k.startsWith('r:')?'recruit':k.startsWith('s:')?'staff':'player';
+const LEG_S=(k,it)=>k==='ad'?'Ten minutes, please':k.startsWith('r:')?'A question for you':k.startsWith('p:')?'She wants to see you':k.startsWith('hurt')?'In the training room':k.startsWith('low')?'She has gone quiet':k.startsWith('tired')?'Heavy legs':it.kind==='smooth'?'About my last note':'Scouting note';
+function messages(){
+  const pg=PGS();if(!Inbox.live(G))return Inbox.list(G).map(i=>({...i}));
+  let meet=null;try{meet=Prog.meeting(G);}catch(e){meet=null;}
+  const legacy=meet?[]:Desk.mail(G).map(it=>({id:'desk:'+it.id,legacy:it,t:LEG_T(it.id),from:{n:it.who,r:it.id==='ad'?'Athletic director':LEG_T(it.id)==='recruit'?'Recruit':LEG_T(it.id)==='staff'?'Your staff':'Your roster',ad:it.id==='ad'},s:LEG_S(it.id,it),b:it.text+(it.sore?' '+it.sore:''),st:'open',season:G.season,week:G.week,day:(f=>f[it.id]??(f[it.id]=pg.cal.day))(pg.cal.first=pg.cal.first||{})}));
+  return [...legacy,...Inbox.list(G)];
+}
+const mailCount=()=>{try{return G.week<23&&!Desk.fired(G)?messages().filter(m=>m.st==='open').length:0;}catch(e){return 0;}};
+function mailFace(m){
+  const f=m.from;
+  if(f.school)return `<span class="mav">${crest(f.school)}</span>`;
+  if(m.t==='ad')return `<span class="mav">${face(f.n,G.school,50)}</span>`;
+  return `<span class="mav t-${m.t}">${esc(initials(f.n))}</span>`;
+}
+const mailWhen=m=>m.season===G.season&&m.week===G.week?(m.day===PGS().cal.day?'Today':Inbox.DAY[m.day]||''):`${m.season===G.season?'':'S'+m.season+' '}W${m.week}`;
+function mailBody(m){
+  if(m.legacy){const it=m.legacy;
+    return `<p class="mtext">${esc(m.b)}</p><div class="roomopts"><button data-act="${it.act}" data-id="${esc(it.act==='mail-do'?it.id:it.pid||it.id)}"><b>${esc(it.label)}</b><small>${it.act==='room-open'?'Opens the conversation. Free.':it.act==='open-q'?'Opens the conversation. Free.':it.act==='ad-open'?'Opens the meeting.':'Takes a few minutes, not a block of your day.'}</small></button>
+      <button data-act="mail-defer" data-id="${esc(it.id)}"><b>Tomorrow</b><small>It comes back in the morning.</small></button><button data-act="mail-ignore" data-id="${esc(it.id)}"><b>Ignore it</b><small>It will come up again.</small></button></div>`;}
+  if(m.st!=='open')return `<p class="mtext">${esc(m.b)}</p><p class="mout"><b>${m.pick?esc(m.pick):m.st==='late'?'No answer':'Handled by your staff'}</b>${esc(m.out||'')}</p>${messages().some(x=>x.st==='open')?'<div class="row"><button data-act="mail-next">Next message ▸</button></div>':''}`;
+  const left=m.exp-(Core.wk(G)*7+PGS().cal.day);
+  return `<p class="mtext">${esc(m.b)}</p><div class="roomopts">${m.o.map(o=>{const no=Inbox.blocked(G,o);return `<button data-act="mail-ans" data-id="${esc(m.id)}" data-key="${esc(o.k)}" ${no?'disabled':''}><b>${esc(o.l)}</b><small>${no?`<em>${esc(no)}</em> `:''}${esc(o.n)}</small></button>`;}).join('')}</div>
+    <p class="hint">${left<=1?'Needs an answer today.':`Can wait ${left-1} more day${left===2?'':'s'}.`}${(m.ig||[]).length?' Silence will cost you something.':''}</p>`;
+}
+function mailRows(list){
+  return `<ul class="mlist">${list.map(m=>{const on=m.id===mailSel;return `<li class="${m.st==='open'?(m.read?'':'new'):'done'}${on?' on':''}"><button class="mrow" data-act="mail-open" data-id="${esc(m.id)}" aria-expanded="${on}">${mailFace(m)}<span class="mmain"><i>${esc(m.from.n)}<small>${esc(m.from.r||Inbox.TYPES[m.t]||'')}</small></i><b>${esc(m.s)}</b>${on?'':`<em>${esc(m.st==='open'?m.b:(m.pick?m.pick+'. ':'')+(m.out||''))}</em>`}</span><time>${esc(mailWhen(m))}</time></button>${on?`<div class="mbody">${mailBody(m)}</div>`:''}</li>`;}).join('')}</ul>`;
+}
+function mailHTML(){
+  const all=messages(),l=all.filter(m=>m.st==='open'||m.id===mailSel);
+  return l.length?mailRows(l):'<p class="meta">Nothing left to answer today.</p>';
+}
+function inboxHTML(){
+  const all=messages(),cnt=k=>all.filter(m=>k==='open'?m.st==='open':m.t===k).length;
+  const l=all.filter(m=>m.id===mailSel||(mailFilter==='open'?m.st==='open':mailFilter==='all'?true:m.t===mailFilter));
+  const sel=l.find(m=>m.id===mailSel)||l[0],closed=!Inbox.live(G);
+  return `<div class="chips mfilter"><button class="chip${mailFilter==='open'?' active':''}" data-act="mail-filter" data-key="open">Needs an answer ${cnt('open')}</button><button class="chip${mailFilter==='all'?' active':''}" data-act="mail-filter" data-key="all">Everything</button>${Object.entries(Inbox.TYPES).filter(([k])=>cnt(k)).map(([k,n])=>`<button class="chip${mailFilter===k?' active':''}" data-act="mail-filter" data-key="${k}">${esc(n)} ${cnt(k)}</button>`).join('')}</div>
+    ${closed?'<p class="meta" style="margin-top:14px">The inbox is quiet until next season tips off. Old messages stay here.</p>':''}
+    <section class="mailpage"><article class="card mcol">${l.length?mailRows(l):`<p class="meta">${mailFilter==='open'?'All answered. New messages arrive every day you run yourself.':'Nothing here yet.'}</p>`}</article>
+    <article class="card mread">${sel?`<header><div class="mhead">${mailFace(sel)}<div><p class="kicker">${esc(sel.from.n)} · ${esc(sel.from.r||'')}</p><h2>${esc(sel.s)}</h2></div></div></header>${mailBody(sel)}`:'<p class="meta">Pick a message to read it.</p>'}</article></section>
+    ${closed?'':`<div class="row"><button class="primary" data-act="tab" data-tab="hub">Back to your day ▸</button></div>`}${partnersHTML()}`;
+}
+/* sponsors and the campaign: what is signed, what it pays, what they want */
+function partnersHTML(){
+  const d=PGS().deals||[],f=PGS().fund;if(G.career==='asst')return '';
+  const mood=m=>m>=3?['good','Delighted']:m===2?['good','Happy']:['bad','Losing patience'];
+  return `${sec('Sponsors and fundraising','offers come by email')}<div class="cards three">
+    ${d.map(x=>`<article class="card reveal"><header><div><p class="kicker">Sponsor</p><h3>${esc(x.name)}</h3></div><span class="badge ${mood(x.mood)[0]}">${mood(x.mood)[1]}</span></header><p class="meta">${money(x.amt)} a week, ${x.weeks} week${x.weeks===1?'':'s'} left. ${money(x.paid)} paid so far.</p></article>`).join('')||`<article class="card reveal"><p class="kicker">Sponsors</p><h3>None signed</h3><p class="meta">Companies write to you every couple of weeks. To speed it up, call one from “Your time” on the hub. Three at most.</p></article>`}
+    <article class="card reveal"><p class="kicker">Fundraising</p>${f?`<h3>${esc(f.name)}</h3><p class="meta">${money(f.raised)} of ${money(f.goal)}, ${f.left} week${f.left===1?'':'s'} left.</p><div class="meters">${bar('Raised',clamp(f.raised/f.goal*100,0,100))}</div>`:`<h3>No campaign running</h3><p class="meta">The booster club writes when it is ready to run one. You choose what it pays for.</p>`}<p class="hint">Donor support ${Math.round(G.lx.donors)} of 100. Dinners, lunches and winning raise it.</p></article></div>`;
 }
 function noteHTML(opp){
   const n=Desk.noteFor(G,opp);if(!n)return '';
   return `<div class="note"><p><b>Scouting note.</b> ${esc(n.opp)} lives on the ${esc(n.short)}. ${esc(n.covName)} bothers it.</p><button class="chip${n.use?' active':''}" data-act="note-use">${n.use?'In the game plan':'Add to the game plan'}</button></div>`;
 }
 function planStrip(){
-  const l=Desk.planLines(G);if(!l.length)return '';
+  const l=[...Desk.planLines(G),...Inbox.planLines(G)];if(!l.length)return '';
   return `<div class="planstrip">${l.map(([a,b])=>`<span><i>${esc(a)}</i>${esc(b)}</span>`).join('')}</div>`;
 }
 function meetingHTML(m){
@@ -10399,36 +11114,49 @@ function meetingHTML(m){
     </ul>
     <details class="why"><summary>What each coach said</summary><ul class="inbox morning">${m.lines.map(l=>`<li><span class="when">${esc(l.role)} · ${esc(l.who)}</span><p>${esc(l.text)}</p></li>`).join('')}</ul></details>`;
 }
+function practiceTab(c){
+  const asst=G.career==='asst',bt=c.beat||0;
+  if(bt>=2){const k=c.log[c.day];return `<p class="meta"><b>${esc((Prog.ACTS[k]||{label:'Practice'}).label)}</b> is done for today.</p>`;}
+  const own=asst?Object.entries(Prog.ACTS).filter(([k])=>!Leg.asstLocked(G,asstArea('day',{dataset:{key:k}}))):Object.entries(Prog.ACTS);
+  const inst=G.coach.installing,sets=G.coach.sets||{},def=Prog.plan(G)[c.day].def||'practice';
+  return `<p class="meta">What the team does this afternoon. Pick one, or leave it and ${asst?esc(G.asst.hc):'your staff'} runs ${esc(Prog.ACTS[def].label.toLowerCase())}.</p><div class="acts">${own.map(([k,a])=>DAY_BTN(k,a,c)).join('')}</div>
+    ${asst?'':`<p class="hint">${inst?`Practice is installing <b>${esc(Match.PLAYS[inst].name)}</b>${sets[inst]===1?', one more session to go':''}.`:'Practice can also install a new set.'} <button class="linkb" data-act="tab" data-tab="tactics">${inst?'Change it':'Pick a set'}</button></p>`}`;
+}
+function timeTab(){
+  const m=Inbox.menu(G),left=Inbox.left(G),c=PGS().cal,who=Inbox.whom(G),ppl=Inbox.people(G),rm=Prog.roomOf(G),asst=G.career==='asst';
+  const ask=Prog.dueAsk(G),free=ask&&who&&ask.id===who.id,met=who&&rm.met&&rm.met[who.id],pr=G.pg.presser&&G.pg.presser.status==='open';
+  const btn=w=>`<button data-act="work" data-key="${w.k}" ${w.off?'disabled':''}><b>${esc(w.l)}${w.did?' <i class="tick">✓</i>':''}</b><small>${w.off&&w.off!=='Your day is full'?`<em>${esc(w.off.replace(/\.$/,''))}.</em> `:''}${esc(w.n)}</small></button>`;
+  const grp=g=>m.filter(w=>w.g===g).map(btn).join('');
+  const chips=ppl.map(p=>`<button class="chip${who&&who.id===p.id?' active':''}" data-act="work-who" data-id="${esc(p.id)}">${esc(p.name)}<small>${esc(p.why)}</small></button>`).join('');
+  const sit=who?`<button data-act="work-sit" ${!free&&(left<1||met||rm.left<1)?'disabled':''}><b>Sit down and talk</b><small>${free?'She asked to see you. Free.':met?'You already talked this week.':`Her minutes, her role, her head. ${rm.left} of ${Core.TALKS} talks left this week.`}</small></button>`:'';
+  return `<div class="tleft"><span class="blocks">${[0,1].map(i=>`<i class="${i<left?'on':''}"></i>`).join('')}</span><p><b>${left===2?'Two blocks of your own time':left===1?'One block left':'Your day is full'}</b>${left===2?' Spend them on two of these, or give the whole day to recruiting.':left===1?' Pick one more, or go home.':' End the day when you are ready.'}</p></div>
+    <h3 class="subh">With a player</h3><div class="chips wchips">${chips}<label class="chip wsel"><span class="sr">Another player</span><select id="workwho" aria-label="Choose another player">${`<option value="">Someone else…</option>`+G.roster.slice().sort((a,b)=>b.ovr-a.ovr).map(p=>`<option value="${esc(p.id)}" ${who&&who.id===p.id&&!ppl.some(z=>z.id===p.id)?'selected':''}>${esc(p.name)}${p.injured?' (hurt)':''}</option>`).join('')}</select></label></div><div class="acts">${grp('d')}${sit}</div>
+    ${grp('t')||grp('p')||!asst?`<h3 class="subh">For the program</h3><div class="acts">${grp('t')}${grp('p')}${asst?'':`<button data-act="work-media" ${left<1&&!pr||c.n.media||pr?'disabled':''}><b>Talk to the media</b><small>${pr?'They are waiting on you above.':c.n.media?'Once a week is plenty.':'One question, on the record.'}</small></button>`}</div>`:''}
+    ${grp('r')?`<h3 class="subh">Recruiting <small>takes the whole day</small></h3><div class="acts">${grp('r')}<button data-act="road-open"><b>Send your assistants out</b><small>${Inbox.tripBlock(G)?esc(Inbox.tripBlock(G)):Inbox.trips(G).length?`${Inbox.trips(G).length} on the road.`:'They watch recruits and report back.'} Takes none of your time.</small></button></div>`:''}`;
+}
 function dayCard(){
-  const pg=PGS(),c=pg.cal,pl=Prog.plan(G),today=pl[c.day];
+  const pg=PGS(),c=pg.cal,pl=Prog.plan(G);
   if(G.week>=23||Sim.queuedTournament(G))return '';
   if(Desk.fired(G))return '';
-  const mo=Prog.morning(G),bt=Desk.beat(G),asst=G.career==='asst';
+  const mo=Prog.morning(G),bt=Desk.beat(G);
   let meet=null;try{meet=Prog.meeting(G);}catch(e){meet=null;}
   const lab=p=>p.done?(Prog.ACTS[p.done]?Prog.ACTS[p.done].label:p.done==='game'?'Game':'Off'):p.type==='game'?'Game':p.type==='off'?'Off':'—';
-  const box=meet?[]:Desk.mail(G);
+  const n=mailCount(),work=bt.k!=='game'&&bt.k!=='off',tl=Inbox.left(G);
+  if(dayTab==='team'&&!work||dayTab==='time'&&bt.k==='game')dayTab='mail';
   let body='';
-  if(meet)body=meetingHTML(meet);
-  else if(bt.k==='off')body=`${mailHTML(box)}<div class="row"><button class="primary" data-act="week">On to Monday ▸</button></div>`;
-  else if(bt.k==='game'){const ng=Coach.nextGame(G);body=`${box.length?mailHTML(box):''}<p class="meta">${ng?`Tonight: ${ng.home?'':'at '}${esc(ng.opp)}.`:'Tournament week.'} The week closes after the game.</p>${ng?noteHTML(ng.opp):''}<div class="row">${canCoachLive()?`<button class="primary" data-act="live-start">Coach it live ▸</button>`:''}<button data-act="week">Sim the game ▸</button></div>`;}
-  else if(bt.k==='morning')body=`${mailHTML(box)}<div class="row"><button class="primary" data-act="beat-go">${box.length?'Leave the rest, start the day ▸':'Start the day ▸'}</button></div>`;
-  else if(bt.k==='afternoon'){
-    const own=asst?Object.entries(Prog.ACTS).filter(([k])=>!Leg.asstLocked(G,asstArea('day',{dataset:{key:k}}))):Object.entries(Prog.ACTS);
-    const inst=G.coach.installing,sets=G.coach.sets||{};
-    body=`<p class="meta">One block of work this afternoon.</p><div class="acts">${own.map(([k,a])=>DAY_BTN(k,a,c)).join('')}</div>
-      ${asst?`<div class="row"><button data-act="day-hc">${esc(G.asst.hc)} runs the afternoon ▸</button></div>`:`<p class="hint">${inst?`Practice is installing <b>${esc(Match.PLAYS[inst].name)}</b>${sets[inst]===1?', one more session to go':''}.`:'Practice can also install a new set.'} <button class="linkb" data-act="tab" data-tab="tactics">${inst?'Change it':'Pick a set'}</button></p>`}`;
-  }else{
-    const vis=Desk.visitors(G),rm=Prog.roomOf(G),pr=G.pg.presser&&G.pg.presser.status==='open';
-    body=`<p class="meta">The gym is quiet. One thing before you leave, or none.</p>
-      <div class="roomopts">${vis.map(v=>{const free=/Free\.$/.test(v.why),no=!free&&(rm.left<1||G.ap<1);return `<button data-act="eve-player" data-id="${esc(v.id)}" ${no?'disabled':''}><b>Sit with ${esc(v.name)}</b><small>${esc(v.why)}${free?'':no?rm.left<1?' No talks left this week.':' No action points left.':` 1 AP, ${rm.left} talk${rm.left===1?'':'s'} left.`}</small></button>`;}).join('')}
-      ${asst?'':`<button data-act="eve-media" ${c.n.media&&!pr?'disabled':''}><b>Talk to the media</b><small>${pr?'They are still waiting on you about the game.':c.n.media?'Once a week is plenty.':'One question, on the record.'}</small></button>`}</div>
-      <div class="row"><button class="primary" data-act="eve-home">Go home ▸</button></div>`;
+  if(meet)body=meetingHTML(meet)+(n?`<p class="hint">${n} message${n===1?'':'s'} waiting after the meeting.</p>`:'');
+  else{
+    const tabs=[['mail','Inbox',n?String(n):'✓'],...(work?[['team','Practice',(c.beat||0)>=2?'✓':'1']]:[]),...(bt.k==='game'?[]:[['time','Your time',tl?String(tl):'✓']])];
+    body=`<div class="seg dayseg" role="tablist">${tabs.map(([k,l,x])=>`<button role="tab" aria-selected="${dayTab===k}" class="${dayTab===k?'active':''}" data-act="day-tab" data-key="${k}">${l}<i class="${x==='✓'?'ok':''}">${x}</i></button>`).join('')}</div>
+      <div class="daybody">${dayTab==='team'?practiceTab(c):dayTab==='time'?timeTab():mailHTML()}</div>`;
+    if(bt.k==='game'){const ng=Coach.nextGame(G);body+=`<p class="meta">${ng?`Tonight: ${ng.home?'':'at '}${esc(ng.opp)}.`:'Tournament week.'} The week closes after the game.</p>${ng?noteHTML(ng.opp):''}<div class="row">${canCoachLive()?`<button class="primary" data-act="live-start">Coach it live ▸</button>`:''}<button data-act="week">Sim the game ▸</button></div>`;}
+    else if(bt.k==='off')body+=`<div class="row"><button class="primary" data-act="week">On to Monday ▸</button></div>`;
+    else body+=`<div class="row dayend"><button class="primary" data-act="day-end">End ${esc(mo.full)} ▸</button><small>${[tl?`${tl} block${tl===1?'':'s'} of your time unused`:'',(c.beat||0)<2?'staff runs practice':'','+1 action point tomorrow'].filter(Boolean).join(' · ')}</small></div>`;
   }
-  const beats=['morning','afternoon','evening'].includes(bt.k)&&!meet?`<ol class="beats">${Desk.BEATS.map((b,i)=>`<li class="${i===bt.i?'now':i<bt.i?'done':''}">${b}</li>`).join('')}</ol>`:'';
-  return `<article class="card daycard bt-${meet?'morning':bt.k} reveal"><header><div><p class="kicker">${meet?'Staff meeting':esc(bt.label)} · ${esc(mo.date)}</p><h2 class="dayclock">${esc(mo.full)}, ${esc(bt.time)}</h2></div><span class="badge">${G.ap} AP</span></header>
-    ${mo.note&&!meet?`<p class="whyline">${esc(mo.note)}</p>`:''}${beats}${meet?'':planStrip()}${body}
-    <ol class="days">${pl.map(p=>`<li class="${p.now?'now':''}${p.done?' done':''} ${p.type}"><span>${p.day}</span><b>${esc(lab(p))}</b></li>`).join('')}</ol>
-    ${bt.k==='game'||bt.k==='off'?'':`<div class="row"><button class="ghost" data-act="week">Staff, finish the week</button></div>`}</article>`;
+  return `<article class="card daycard bt-${meet?'morning':bt.k} reveal"><header><div><p class="kicker">${meet?'Staff meeting':bt.k==='game'?'Game day':bt.k==='off'?'Off day':'Week '+G.week} · ${esc(mo.date)}</p><h2 class="dayclock">${esc(mo.full)}</h2></div><span class="badge">${G.ap} AP</span></header>
+    ${mo.note&&!meet?`<p class="whyline">${esc(mo.note)}</p>`:''}${meet?'':planStrip()}${body}
+    <ol class="days">${pl.map(p=>`<li class="${p.now?'now':''}${p.done?' done':''} ${p.type==='game'?'gday':p.type}"><span>${p.day}</span><b>${esc(lab(p))}</b></li>`).join('')}</ol>
+    ${work||meet?`<div class="row"><button class="ghost" data-act="week">Staff, finish the week</button></div>`:''}</article>`;
 }
 /* ---- the podium ---- */
 function podiumHTML(){
@@ -10619,12 +11347,21 @@ function installHTML(){
     <p class="hint">The first session costs offense familiarity, the same as any new install. A team can carry three.${Object.keys(s).length?` ${Object.keys(s).map(k=>`<button class="linkb" data-act="drop-set" data-key="${k}">Drop ${esc(Match.PLAYS[k].name)}</button>`).join(' ')}`:''}</p></article>`;
 }
 const DESK_ACTS={
-  'beat-go':()=>{Desk.startDay(G);},
   day:el=>{Desk.block(G,el.dataset.key);},
   'day-hc':()=>{const c=G.pg.cal,k=Prog.plan(G)[c.day].def||'practice';Desk.block(G,Prog.ACTS[k].max&&(c.n[k]||0)>=Prog.ACTS[k].max?'practice':k);},
-  'eve-home':()=>{Desk.home(G);},
-  'eve-player':el=>{const a=Prog.dueAsk(G);Desk.evening(G,'player');if(a&&a.id===el.dataset.id)Prog.openRoom(G,el.dataset.id);else{try{Prog.callIn(G,el.dataset.id);}catch(e){G.pg.cal.out='';throw e;}}},
-  'eve-media':()=>{Desk.evening(G,'media');const p=G.pg.presser;if(!p||p.status!=='open'){Desk.openPresser(G,null);}G.pg.cal.n.media=1;},
+  'day-tab':el=>{dayTab=el.dataset.key;},
+  'day-end':()=>{Inbox.endDay(G);mailSel='';dayTab='mail';},
+  'mail-open':el=>{const id=el.dataset.id;mailSel=mailSel===id?'':id;if(mailSel&&!id.startsWith('desk:'))Inbox.read(G,id);},
+  'mail-ans':el=>{mailSel=el.dataset.id;return Inbox.answer(G,el.dataset.id,el.dataset.key);},
+  'mail-next':()=>{const m=messages().find(x=>x.st==='open'&&x.id!==mailSel);mailSel=m?m.id:'';if(m&&!m.legacy)Inbox.read(G,m.id);},
+  'mail-filter':el=>{mailFilter=el.dataset.key;mailSel='';},
+  work:el=>Inbox.doWork(G,el.dataset.key),
+  'work-who':el=>{Inbox.setWho(G,el.dataset.id);},
+  'road-open':()=>{tab='board';roadOpen=true;scrollTo({top:0});},
+  'road-tog':()=>{roadOpen=!roadOpen;},
+  'trip-go':el=>{const l=Inbox.send(G,el.dataset.id,tripPick[el.dataset.id]);delete tripPick[el.dataset.id];return l;},
+  'work-sit':()=>{const p=Inbox.whom(G);if(!p)throw Error('Pick a player first.');Inbox.sit(G,p.id);},
+  'work-media':()=>{Inbox.media(G);},
   'press-a':el=>Desk.pressAnswer(G,el.dataset.key),
   'press-duck':()=>Desk.duck(G),
   'mail-do':el=>Desk.mailDo(G,el.dataset.id),
@@ -10882,7 +11619,7 @@ const PRD=[
   ['Rivalries: two conference rivals plus one out-of-conference rival per school','built'],['Start-year picker: any recruiting class from 2015 to 2026, or today','built'],['Big 12 with real 2026-27 rosters','built'],['The American and the SoCon with made-up rosters','built'],
   ['Historic recruiting classes 2015 to 2025 load year by year','built'],['Full top 100 for the classes of 2015, 2016, 2017 and 2018','built'],['Real head coaches at every program, with coaching impact','built'],['NIL locked before 2022, unlocked from 2022','built'],
   ['Career mode: assistant to head coach, separate legacies','built'],['4PN signup link-out (no email stored)','built'],['Developer QA tab','built'],
-  ['2014-15 rosters for 64 programs and the 2014-15 conferences','built'],['2014-15 rosters for the other 62 programs (generated for now)','pending'],['The day as three beats: morning mail, afternoon work, evening','built'],['Press conferences, AD check-ins, five kinds of player talk','built'],['Monday plan: starter, doghouse, calls, take-away','built'],['One plain sentence per possession; installable sets; scouting note','built'],['Athletic director goals, ultimatums and season reviews','built'],['League-wide coaching carousel, coaching tree, staff moves','built'],['Offseason by weeks, firing, leaving, assistant jobs, résumé','built'],['Historic rosters for start years other than 2014','pending'],
+  ['2014-15 rosters for 64 programs and the 2014-15 conferences','built'],['2014-15 rosters for the other 62 programs (generated for now)','pending'],['The day runs through your inbox: staff, players, recruits, other programs, media, AD, sponsors and boosters','built'],['Two blocks of your own time a day, or one recruiting push','built'],['Sponsor deals and fundraising campaigns','built'],['Assistants scout recruits and events, and file reports','built'],['Seven-player shortlist, six players off the bench','built'],['Press conferences, AD check-ins, five kinds of player talk','built'],['Monday plan: starter, doghouse, calls, take-away','built'],['One plain sentence per possession; installable sets; scouting note','built'],['Athletic director goals, ultimatums and season reviews','built'],['League-wide coaching carousel, coaching tree, staff moves','built'],['Offseason by weeks, firing, leaving, assistant jobs, résumé','built'],['Historic rosters for start years other than 2014','pending'],
   ['2018 class from a PN/4PN file (current file is ESPN)','pending'],
   ['Real email capture on a back end','pending'],['Assistant can be let go after bad reviews','pending']];
 const genProg=()=>{const p=(DATA.programs||[]).find(x=>x.school===G.school);return !!(p&&p.gen);};
@@ -11140,7 +11877,7 @@ function render(){
     World.apply(G);Coach.ensure(G);Prog.ensure(G);
     G.coach.book=Match.checkBook(G.coach.book,G.tactics.offense);
     screen='game:'+CID+':'+tab;
-    const bodies={hub:hubHTML,board:boardHTML,roster:rosterHTML,tactics:tacticsHTML,schedule:scheduleHTML,analytics:analyticsHTML,coach:coachHTML,carousel:carouselHTML,legacy:legacyHTML,media:mediaHTML,qa:qaHTML,promises:promisesHTML,program:programHTML,postseason:postseasonHTML,history:historyHTML};
+    const bodies={hub:hubHTML,inbox:inboxHTML,board:boardHTML,roster:rosterHTML,tactics:tacticsHTML,schedule:scheduleHTML,analytics:analyticsHTML,coach:coachHTML,carousel:carouselHTML,legacy:legacyHTML,media:mediaHTML,qa:qaHTML,promises:promisesHTML,program:programHTML,postseason:postseasonHTML,history:historyHTML};
     const body=asstBanner()+(bodies[tab]||hubHTML)();
     const fresh=screen!==lastScreen;
     app.innerHTML=`<div class="app" style="${teamVars(G.school)}">${railHTML()}<div class="main">${headerHTML()}${pageHead()}<main class="${fresh?'enter':''}">${body}</main></div></div>${fileInputHTML()}`;
@@ -11163,10 +11900,11 @@ function render(){
 
 /* ---------------- events ---------------- */
 /* assistant career: which area an action belongs to */
-const ASST_ACTS={recruit:'action open-q answer checkin nil offer pitch promise talk tier board-tier visit-open close-rec',practice:'practice focus task',
+const ASST_ACTS={recruit:'action open-q answer checkin nil offer pitch promise talk tier board-tier visit-open close-rec trip-go',practice:'practice focus task',
   games:'live-start t-live lineup bench insert depth rs',schedule:'slate-set slate-site slate-plan slate-pick pick-go',money:'staff-up fac-up coll alloc asst-hire asst-go asst-match asst-back asst-assoc asst-role stance plea ret press realign ctrl diff'};
 function asstArea(act,el){
   if(act==='tactic')return el.dataset.kind==='defense'?'defense':'offense';
+  if(act==='day-hc')return null;
   if(act==='day')return el.dataset.key==='recruit'?'recruit':el.dataset.key==='film'&&G.asst.focus==='def'?'defense':'practice';
   if(['off-fac','off-slate'].includes(act))return 'money';
   if(['pl-inst','drop-set'].includes(act))return 'offense';
@@ -11206,7 +11944,7 @@ function onClick(e){
       G=Core.create(DATA.programs.findIndex(p=>p.school==='Georgia Tech'),'Demo Coach');Coach.ensure(G);Prog.ensure(G);Prog.create(G,'Demo Coach','recruiter');
       for(let i=0;i<4;i++)Sim.nextWeek(G);
       const t=G.prospects.find(p=>p.fan)||G.prospects.find(p=>p.rp&&p.rp.tier!=='watch'&&!p.committed&&!p.signedElsewhere);
-      if(t){G.ap=8;const tryIt=f=>{try{f();}catch(e){}G.recruitLog={};};tryIt(()=>{if(t.rp.tier==='watch')Coach.setTier(G,t.id,'active');});tryIt(()=>Coach.act(G,t.id,'scout'));tryIt(()=>Coach.act(G,t.id,'scout'));tryIt(()=>Coach.pitch(G,t.id,t.rp.priorities[0]));tryIt(()=>Coach.offer(G,t.id));G.ap=4;}
+      if(t){G.ap=8;const tryIt=f=>{try{f();}catch(e){}G.recruitLog={};};tryIt(()=>{if(t.rp.tier==='watch')Coach.setTier(G,t.id,'active');});tryIt(()=>Coach.act(G,t.id,'scout'));tryIt(()=>Coach.act(G,t.id,'scout'));tryIt(()=>Coach.pitch(G,t.id,t.rp.priorities[0]));tryIt(()=>Coach.offer(G,t.id));G.ap=Core.AP_WEEK;}
       CID=Careers.create(localStorage,G);tab='hub';save();render();scrollTo({top:0});
       toast('Demo career loaded: week 5 at Georgia Tech, one recruit mid-recruitment. Try a pitch, a live game and the Media desk.');
     }catch(e){toast(e.message||String(e),true);}
@@ -11352,7 +12090,7 @@ function onClick(e){
   if(act==='room-open'){try{Prog.openRoom(G,el.dataset.id);playerModal=null;save();render();}catch(e){toast(e.message,true);}return;}
   if(act==='room-answer'){try{const msg=Prog.answerRoom(G,el.dataset.key);playerModal=null;Desk.afterEvening(G);save();render();if(msg)toast(msg);}catch(e){toast(e.message,true);}return;}
   if(act==='room-close'){Prog.closeRoom(G);const n=Desk.afterEvening(G);save();render();if(n)scrollTo({top:0});return;}
-  if(DESK_ACTS[act]){try{const r=DESK_ACTS[act](el)||'';const n=Desk.afterEvening(G);save();render();if(r)toast(r);if(n||['beat-go','day','eve-home','day-hc'].includes(act))scrollTo({top:0});}catch(e){toast(e.message||String(e),true);}return;}
+  if(DESK_ACTS[act]){try{const r=DESK_ACTS[act](el)||'';const n=Desk.afterEvening(G);save();render();if(r)toast(r);if(n||['day-end'].includes(act))scrollTo({top:0});}catch(e){toast(e.message||String(e),true);}return;}
   if(act==='ret'){try{const msg=Prog.retPitch(G,el.dataset.id,el.dataset.key);save();render();toast(msg);}catch(e){toast(e.message,true);}return;}
   if(act==='skill')return run(()=>Prog.learn(G,el.dataset.key),'Skill learned.');
   if(act==='asst-match'){try{const msg=Prog.matchOffer(G,el.dataset.id);save();render();toast(msg);}catch(e){toast(e.message,true);}return;}
@@ -11505,7 +12243,7 @@ function onClick(e){
   }
   if(act==='board-tier'){boardTier=el.dataset.val;render();return;}
   if(act==='watch-cls'){watchCls=el.dataset.val;render();return;}
-  if(act==='tier')return run(()=>{const p=Coach.setTier(G,el.dataset.id,el.dataset.tier);toast(el.dataset.tier==='watch'?`${p.name} moved back to the watchlist.`:el.dataset.tier==='top'?`${p.name} is in your Top 5.`:`${p.name} is on your Active Board.`);});
+  if(act==='tier')return run(()=>{const p=Coach.setTier(G,el.dataset.id,el.dataset.tier);toast(el.dataset.tier==='watch'?`${p.name} moved back to the watchlist.`:el.dataset.tier==='top'?`${p.name} is on your shortlist.`:`${p.name} is on your Active Board.`);});
   if(act==='visit-open'||act==='home-open'){visitModal={id:el.dataset.id,kind:act==='home-open'?'home':'visit',picks:[]};render();return;}
   if(act==='pick'){
     if(!visitModal)return;
